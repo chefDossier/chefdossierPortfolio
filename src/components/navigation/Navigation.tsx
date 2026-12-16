@@ -28,7 +28,7 @@ export default function Navigation() {
   return (
     <> 
       {/* HEADER SLIM & NON-INTRUSIF */}
-      <header className="sticky top-0 w-full bg-white/80 backdrop-blur-md z-[60] border-b border-gray-100">
+      <header className="sticky top-0 w-full bg-white z-[60] border-b border-gray-100">
         <div className="max-w-7xl mx-auto px-6 py-3 flex items-center justify-between">
           <Link href="/" className="flex items-center gap-2">
             <div className="w-8 h-8 rounded-lg bg-black flex items-center justify-center text-white font-black text-[10px]">

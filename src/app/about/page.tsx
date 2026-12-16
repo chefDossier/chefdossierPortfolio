@@ -64,7 +64,7 @@ export default function AboutPage() {
           </div>
           <div className="lg:col-span-5 aspect-square border border-[#FFD700]/20 flex items-center justify-center bg-[#FFD700]/5 rotate-3">
              <div className="relative w-full h-full p-4">
-                <Image src="/me.webp" alt="Portrait de Mounir" fill sizes="(min-width: 1024px) 40vw, 100vw" className="object-cover object-[50%_60%] grayscale hover:grayscale-0 transition-all duration-700" />
+                <Image src="/me.webp" alt="Portrait de Mounir" fill sizes="(min-width: 1024px) 40vw, 100vw" className="object-cover object-[50%_60%] grayscale hover:grayscale-0 transition-[filter] duration-700" />
              </div>
           </div>
         </div>
@@ -116,7 +116,7 @@ export default function AboutPage() {
               <span className="italic text-[#FFD700] font-serif">ingénierie responsable.</span>
             </h2>
             <Link href="/contact" 
-                  className="inline-flex items-center gap-4 text-xs font-bold uppercase tracking-[0.3em] py-6 px-12 border border-[#FFD700] text-[#FFD700] hover:bg-[#FFD700] hover:text-black transition-all duration-300">
+                  className="inline-flex items-center gap-4 text-xs font-bold uppercase tracking-[0.3em] py-6 px-12 border border-[#FFD700] text-[#FFD700] hover:bg-[#FFD700] hover:text-black transition-colors duration-300">
               Démarrer un projet <FiArrowRight size={16} />
             </Link>
          </div>

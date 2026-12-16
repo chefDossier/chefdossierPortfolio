@@ -88,7 +88,7 @@ Tous les boutons d'appel à l'action (« Démarrer un projet », « Discutons-en
 - **Motif signature** : losange (carré `rotate-45` de la couleur d'accent avec un chevron noir) à côté du `<h1>` de chaque page.
 - **Gabarit de page** : header centré (`pt-32 pb-24`) → sections séparées par `border-t border-[accent]/10` → grille `lg:grid-cols-12` (texte 7 / visuel 5, alternance gauche/droite) → CTA final `mailto:`.
 - **Typographie** : titres `font-black`/`font-bold` + `tracking-tighter` ; micro-labels `text-[10px] uppercase tracking-[0.3em] font-bold`.
-- Classes custom disponibles dans `globals.css` : `glass-panel`, `icon-industry`, `custom-scroll`, `no-scrollbar`, `bg-immersive`, `vertical-text`, `reveal-card`.
+- `globals.css` ne contient que la base (couleurs, police Geist, défilement `.custom-scroll`) et la règle `prefers-reduced-motion`. Pas de CSS mort : supprimer toute classe custom qui n'est plus utilisée.
 
 ---
 
@@ -159,7 +159,9 @@ Règles impératives :
 - Images optimisées (WebP/AVIF, dimensions adaptées), éviter `quality={100}`.
 - Minimiser le JavaScript client ; pas de librairie lourde pour un besoin trivial.
 - Une seule librairie d'icônes (`react-icons`) : ne pas en ajouter une autre.
-- Animations en `transform`/`opacity` uniquement.
+- Animations en `transform`/`opacity` uniquement ; transitions ciblées (`transition-colors`, `transition-[filter]`), jamais `transition-all`.
+- Pas de `backdrop-blur` ni de flou lourd (coûteux au rendu, surtout sur un en-tête fixe).
+- Une seule police (Geist via `next/font`, auto-hébergée) : n'en charger aucune autre sans usage réel.
 
 ### 6.7 Sécurité
 - Voir section 4. En plus : pas de `dangerouslySetInnerHTML`, sauf l'unique exception du JSON-LD « Person » dans `layout.tsx` (JSON statique, `<` échappé) ; domaines d'images distants listés explicitement dans `next.config.ts`.

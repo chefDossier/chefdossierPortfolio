@@ -15,7 +15,7 @@ export default function Footer() {
           </h2>
           <Link 
             href="/contact"
-            className="flex items-center gap-3 text-[11px] uppercase tracking-[0.2em] text-black font-bold bg-white/80 backdrop-blur-md px-8 py-3 rounded-full hover:bg-white transition-all duration-300"
+            className="flex items-center gap-3 text-[11px] uppercase tracking-[0.2em] text-black font-bold bg-white/80 px-8 py-3 rounded-full hover:bg-white transition-colors duration-300"
           >
             Discutons de votre projet <FiArrowRight size={14} />
           </Link>
@@ -26,7 +26,7 @@ export default function Footer() {
           
           {/* Branding avec Image */}
           <div className="flex items-center gap-6">
-            <div className="relative w-16 h-16 rounded-full overflow-hidden border border-[#333] grayscale hover:grayscale-0 transition-all duration-500">
+            <div className="relative w-16 h-16 rounded-full overflow-hidden border border-[#333] grayscale hover:grayscale-0 transition-[filter] duration-500">
               <Image 
                 src="/me.webp" 
                 alt="Mounir" 

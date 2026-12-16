@@ -178,7 +178,7 @@ export default function ProjectsPage() {
           </p>
           <Link
             href="/contact"
-            className="inline-flex items-center gap-4 border border-[#00FF66] px-12 py-6 text-xs font-bold uppercase tracking-[0.3em] text-[#00FF66] transition-all duration-300 hover:bg-[#00FF66] hover:text-black"
+            className="inline-flex items-center gap-4 border border-[#00FF66] px-12 py-6 text-xs font-bold uppercase tracking-[0.3em] text-[#00FF66] transition-colors duration-300 hover:bg-[#00FF66] hover:text-black"
           >
             Démarrer une collaboration <FiArrowRight size={16} />
           </Link>

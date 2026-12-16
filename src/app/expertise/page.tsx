@@ -157,7 +157,7 @@ export default function ExpertisePage() {
           </p>
           <Link
             href="/contact"
-            className="inline-flex items-center gap-4 border border-[#FF0033] px-12 py-6 text-xs font-bold uppercase tracking-[0.3em] text-[#FF0033] transition-all duration-300 hover:bg-[#FF0033] hover:text-black"
+            className="inline-flex items-center gap-4 border border-[#FF0033] px-12 py-6 text-xs font-bold uppercase tracking-[0.3em] text-[#FF0033] transition-colors duration-300 hover:bg-[#FF0033] hover:text-black"
           >
             Démarrer une collaboration <FiArrowRight size={16} />
           </Link>

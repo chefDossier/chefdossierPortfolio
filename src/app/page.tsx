@@ -22,7 +22,7 @@ export default function Home() {
     { 
       id: "03", 
       title: "Expertise", 
-      desc: "Full-stack Engineering et modèles prédictifs haute performance.", 
+      desc: "Applications full-stack, sites sur mesure, qualité et mise en production.", 
       href: "/expertise", 
       icon: <FiZap size={40} />,
       tags: ["FULL-STACK", "PERFORMANCE"] 
@@ -61,7 +61,7 @@ export default function Home() {
         {cards.map((card) => (
           <article 
             key={card.id}
-            className="flex flex-col justify-between p-8 bg-[#111111] border border-[#1f1f1f] rounded-[2rem] hover:border-[#0066FF]/50 transition-all duration-300 group hover:shadow-[0_0_30px_-10px_rgba(0,102,255,0.3)]"
+            className="flex flex-col justify-between p-8 bg-[#111111] border border-[#1f1f1f] rounded-[2rem] hover:border-[#0066FF]/50 transition-[border-color,box-shadow] duration-300 group hover:shadow-[0_0_30px_-10px_rgba(0,102,255,0.3)]"
           >
             <div className="space-y-8">
               <div className="flex justify-between items-start">
