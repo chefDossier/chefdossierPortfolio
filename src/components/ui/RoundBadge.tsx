@@ -1,4 +1,4 @@
-/** Badge rond : disque framboise, texte circulaire, losange blanc au centre. Tourne de 180° au survol. */
+/** Badge rond : disque framboise, texte circulaire, losange blanc avec le « M » du monogramme. Tourne de 180° au survol. */
 export default function RoundBadge({ id, className = "" }: { id: string; className?: string }) {
   const pathId = `badge-${id}`;
   return (
@@ -17,7 +17,13 @@ export default function RoundBadge({ id, className = "" }: { id: string; classNa
           DÉVELOPPEUR · ENTREPRENEUR · DOUALA ·
         </textPath>
       </text>
-      <rect x="63" y="63" width="24" height="24" fill="#fff" transform="rotate(45 75 75)" />
+      <rect x="59" y="59" width="32" height="32" fill="#fff" transform="rotate(45 75 75)" />
+      {/* « M » du monogramme (assets/brand/mounir-monogramme.svg), réduit et centré dans le losange. */}
+      <path
+        fill="var(--color-framboise)"
+        transform="translate(59.133 56.232) scale(0.07331)"
+        d="M110.114 392.4V119.6H193.194L216.134 285.915L238.919 119.6H322.774V392.4H272.864V195.86L241.554 392.4H192.574L159.404 195.86V392.4Z"
+      />
     </svg>
   );
 }
