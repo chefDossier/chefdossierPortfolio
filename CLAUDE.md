@@ -123,7 +123,6 @@ Règles impératives :
 | Fichier | Problème |
 |---|---|
 | `data/sustainability.ts` | `LIGHTHOUSE = null` depuis le redesign : relancer PageSpeed Insights (mobile) sur la version en ligne et renseigner les 4 scores. Re-mesurer aussi les poids **en production** après la fusion (les valeurs actuelles viennent du build servi en local, écart constaté ≈ 1 Ko). |
-| `app/page.tsx` | Accueil à +33 Ko par rapport à l'ancien design (budget du brief : +30 Ko) : Anton 12 Ko, portrait 8 Ko, capture Yutys 9 Ko. |
 | `PhoneFrame` | prévu pour une capture mobile de Yutys, masqué tant qu'elle n'existe pas. |
 | Global | README = template par défaut ; pas de CV PDF (en attente d'une version **sans les numéros des références**). |
 
@@ -206,6 +205,7 @@ Règles impératives :
 - **Exercices d'école** (projetjava, projetcplus) : non mis en avant.
 - **Références du CV** : jamais leurs numéros sur le site → « Références sur demande ».
 - **WhatsApp** officiel : 692854104 (confirmé par le CV).
+- **Redesign « Le Bâtisseur » (2026-12-16)** : tous les textes du redesign sont **validés** par Mounir (brief + textes ajoutés à l'implémentation). Le poids de l'accueil (+33 Ko par rapport à l'ancien design, pour un budget de +30 Ko) est **accepté** : ne pas retirer d'image de l'accueil pour regagner ces 3 Ko.
 
 ---
 
