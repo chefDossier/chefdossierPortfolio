@@ -25,7 +25,10 @@ export default function Home() {
     { value: String(PROJECTS.length), label: `projets livrés, dont ${APP_PROJECTS.length} application${APP_PROJECTS.length > 1 ? "s" : ""}` },
     { value: `${SUMMARY.avgKo} Ko`, label: "par page sur ce site" },
     { value: SUMMARY.rating, label: "note d'empreinte carbone" },
-    ...(LIGHTHOUSE ? [{ value: String(LIGHTHOUSE.performance), label: "score de performance mobile" }] : []),
+    // Score Lighthouse s'il a été relevé sur la version en ligne, sinon un autre chiffre vrai.
+    LIGHTHOUSE
+      ? { value: String(LIGHTHOUSE.performance), label: "score de performance mobile" }
+      : { value: "0", label: "traceur ou cookie sur ce site" },
   ];
 
   return (
@@ -53,7 +56,8 @@ export default function Home() {
                     alt="Portrait de Mounir"
                     fill
                     priority
-                    sizes="(min-width: 1024px) 460px, 90vw"
+                    quality={60}
+                    sizes="(min-width: 1024px) 460px, (min-width: 640px) 560px, 360px"
                     className="object-cover object-[50%_30%]"
                   />
                 </div>
@@ -123,7 +127,7 @@ export default function Home() {
               </svg>
               {featuredApp.image && (
                 <Link href={`/projects/${featuredApp.slug}`} aria-label={`Étude de cas ${featuredApp.name}`} className="soulever relative block md:mr-[8%]">
-                  <BrowserFrame src={featuredApp.image} alt={`Aperçu de ${featuredApp.name}`} sizes="(min-width: 1024px) 640px, 92vw" />
+                  <BrowserFrame src={featuredApp.image} alt={`Aperçu de ${featuredApp.name}`} sizes="(min-width: 1024px) 576px, (min-width: 640px) 560px, 360px" />
                 </Link>
               )}
               {/* Capture mobile : le cadre ne s'affiche que lorsqu'elle existera. */}
@@ -153,7 +157,7 @@ export default function Home() {
           <div className="flex flex-wrap items-end justify-between gap-5">
             <div className="flex flex-col gap-3.5">
               <Eyebrow tone="light">03 — Ils m&apos;ont fait confiance</Eyebrow>
-              <h2 data-reveal className="titre-display text-[clamp(40px,5vw,72px)] leading-none">
+              <h2 data-reveal className="titre-display text-[clamp(40px,5vw,72px)] leading-[1.12]">
                 {CLIENT_PROJECTS.length} sites livrés pour des écoles, ONG et entreprises
               </h2>
             </div>
@@ -167,7 +171,7 @@ export default function Home() {
                 <Link href={`/projects/${p.slug}`} className="soulever flex flex-col gap-4">
                   <div className="relative aspect-[16/10] overflow-hidden rounded-2xl bg-biscuit-clair">
                     {p.image && (
-                      <Image src={p.image} alt={`Aperçu du site ${p.name}`} fill sizes="(min-width: 1024px) 400px, (min-width: 640px) 50vw, 92vw" className="object-cover object-top" />
+                      <Image src={p.image} alt={`Aperçu du site ${p.name}`} fill quality={60} sizes="(min-width: 1024px) 400px, (min-width: 640px) 50vw, 92vw" className="object-cover object-top" />
                     )}
                   </div>
                   <div className="flex items-baseline justify-between gap-3">

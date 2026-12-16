@@ -14,7 +14,7 @@ Site vitrine statique, en **français**, sans backend ni base de données.
 | Langage | **TypeScript 5**, mode `strict` |
 | Styles | **Tailwind CSS v4** via `@tailwindcss/postcss` (config CSS-first dans `globals.css`, pas de `tailwind.config.js`) |
 | Icônes | `react-icons` (`fi`, `fa`, `fa6`) — seule librairie d'icônes |
-| Polices | Geist / Geist Mono via `next/font/google` |
+| Polices | Geist (texte) et Anton (titres, une graisse) via `next/font/google`, auto-hébergées |
 | Lint | ESLint 9 (flat config) + `eslint-config-next` (core-web-vitals + typescript) |
 | Gestionnaire de paquets | **pnpm** (`pnpm-lock.yaml`) — ne pas utiliser npm/yarn |
 | Alias d'import | `@/*` → `./src/*` |
@@ -36,39 +36,43 @@ La CI GitHub Actions (`.github/workflows/ci.yml`) lance `pnpm install --frozen-l
 ```
 src/
   app/
-    layout.tsx          # Layout racine : <html lang="fr">, Navigation + <main> scrollable + Footer
-    globals.css         # Tailwind v4, variables CSS, @theme, classes utilitaires custom
-    page.tsx            # Accueil : hero + 3 cartes (À propos / Projets / Expertise) + carte contact
-    about/page.tsx      # À propos : mission, compétences, timeline, CTA — couleur #FFD700 (or)
-    expertise/page.tsx  # Expertise : 3 domaines, processus, CTA — couleur #FF0033 (rouge)
-    projects/page.tsx   # Projets : liste « Applications » + « Réalisations clients » — couleur #00FF66 (vert)
-    projects/[slug]/page.tsx  # Fiche détaillée d'un projet (générée statiquement depuis src/data/projects.ts)
-    projects/[slug]/opengraph-image.tsx  # Image d'aperçu de partage par projet (générée au build)
-    opengraph-image.tsx # Image d'aperçu de partage par défaut (1200×630, générée au build)
-    sitemap.ts · robots.ts  # sitemap.xml (pages + projets) et robots.txt
+    layout.tsx          # <html lang="fr">, polices Geist + Anton, <main> qui défile (Navigation + page + Footer), RevealObserver, JSON-LD
+    globals.css         # Tokens « Le Bâtisseur » (@theme), base, classes du design system (@layer components)
+    page.tsx            # Accueil : héros (portrait en arche + badge), manifeste, Yutys, 3 clients, chiffres, appel final
+    projects/page.tsx   # Projets : application phare (carte noire) + grille des sites clients
+    projects/[slug]/page.tsx · opengraph-image.tsx  # Fiche projet (gabarit unique) + image de partage par projet
+    expertise/page.tsx  # 3 domaines avec illustrations SVG, « Ma méthode », appel final
+    about/page.tsx      # À propos (en-tête clair) : portrait détouré, mission, compétences, expérience / formation
+    contact/page.tsx · actions.ts  # Formulaire « phrase à compléter » + Server Action (API REST Resend, sans SDK)
+    ce-site/page.tsx    # « Comment ce site est construit » : mesures, pratiques, limites, méthode
+    not-found.tsx       # Page 404
+    opengraph-image.tsx # Image de partage par défaut (1200×630, générée au build)
+    icon.svg · apple-icon.png  # Favicon (monogramme) et icône iPhone
+    sitemap.ts · robots.ts
   components/
-    navigation/Navigation.tsx  # "use client" — header blanc + menu plein écran noir
-    navigation/Footer.tsx      # Footer : CTA "Let's Build", réseaux sociaux
+    navigation/Navigation.tsx  # "use client" — barre en pilule ≥ 1024 px, menu plein écran en dessous ; LIGHT_PAGES = en-tête clair
+    navigation/Footer.tsx      # Réseaux, © année · Douala, lien écoconception
+    ui/                        # Composants du design system (voir §3)
+    illustrations/ExpertiseIllustrations.tsx  # 3 SVG inline de la page Expertise
+    contact/ContactForm.tsx    # "use client" : phrase à compléter, useActionState + startTransition, honeypot + délai
+    og/OgParts.tsx             # Logo vectoriel et frise pour les images de partage
   data/
-    socials.ts          # SOURCE UNIQUE : liens sociaux (SOCIALS), CONTACT_EMAIL, CONTACT_MAILTO
-    projects.ts         # SOURCE UNIQUE : projets (PROJECTS). Ajouter un projet = ajouter un objet ici
-  config/site.ts        # SOURCE UNIQUE : URL du site (NEXT_PUBLIC_SITE_URL), nom, titre, description
-  lib/metadata.ts       # pageMetadata() : métadonnées complètes d'une page ; excerpt() : description tronquée au mot
-  data/sustainability.ts # Mesures d'écoconception affichées sur /ce-site (poids, requêtes, CO2e, pratiques, limites)
-  app/ce-site/page.tsx  # « Comment ce site est construit » : chiffres mesurés, pratiques, limites, méthode
-  lib/contact.ts        # Formulaire de contact : types, limites, validateContact() (pur, sans framework)
-  app/contact/page.tsx · actions.ts  # Page /contact + Server Action sendContactMessage (envoi via l'API REST Resend, sans SDK)
-  components/contact/ContactForm.tsx # "use client" : useActionState, envoi via startTransition (pas de reset), honeypot + délai anti-robot
-scripts/measure-weight.mjs  # Mesure du poids des pages via Chrome (sans dépendance) → mettre à jour data/sustainability.ts
-public/                 # logo.png (64 px), me.webp (portrait recadré, sans texte superposé)
-  projects/             # Captures des projets : <slug>.webp, 1440×900, WebP qualité 80 (référencées par `image` dans projects.ts)
+    projects.ts         # SOURCE UNIQUE des projets (shortName, keyStack, studio, client, image…)
+    socials.ts          # SOURCE UNIQUE : réseaux (SOCIALS, avec abréviations IN/GH/IG/WA), CONTACT_EMAIL
+    sustainability.ts   # Mesures affichées sur /ce-site et sur l'accueil (poids, CO2e, Lighthouse, pratiques, limites)
+  config/site.ts        # URL du site, nom court / complet, titre, description
+  lib/metadata.ts       # pageMetadata(), excerpt()
+  lib/contact.ts        # Types, limites, PROJECT_TYPE_PHRASES, validateContact() (pur)
+assets/brand/           # Fichiers sources du logo et du monogramme (SVG + PNG), non servis
+scripts/measure-weight.mjs  # Mesure du poids des pages via Chrome → mettre à jour data/sustainability.ts
+public/
+  me/                   # portrait_framboise.jpg (accueil, JSON-LD) · portrait_nb_detoure_web.webp (À propos, fond transparent)
+  projects/             # Captures des projets : <slug>.webp, 1440×900 (référencées par `image` dans projects.ts)
 ```
 
 ### Particularités de layout
-- Le `body` est en `overflow: hidden` ; **le scroll se fait dans `<main>`** (`custom-scroll`). Tout nouveau contenu doit vivre dans ce conteneur.
-- Header `sticky`, z-index 60 ; menu latéral z-index 100.
-
----
+- Le `body` est en `overflow: hidden` ; **le scroll se fait dans `<main>`** (`custom-scroll`), qui contient aussi l'en-tête (il défile avec la page) et le pied de page.
+- Tout effet lié au défilement observe `<main>` (cf. `RevealObserver`), jamais `window`.
 
 ### Variables d'environnement
 Documentées dans `.env.example` (seul fichier `.env*` commité). En production, à définir dans Vercel.
@@ -118,10 +122,10 @@ Règles impératives :
 
 | Fichier | Problème |
 |---|---|
-| `globals.css` | `@source "../src"` redondant |
-| `app/about/page.tsx` | timeline en données inline dans le JSX ; citation « Mission » encore centrée sur l'IA |
-| `public/me.webp` | photo provisoire (recadrage d'un post réseau social, basse résolution) → à remplacer par un vrai portrait pro. Bouton « Télécharger CV » retiré en attendant un CV PDF **sans les numéros des références** |
-| Global | README = template par défaut ; design général à revoir (décision 2026-12-16) |
+| `data/sustainability.ts` | `LIGHTHOUSE = null` depuis le redesign : relancer PageSpeed Insights (mobile) sur la version en ligne et renseigner les 4 scores. Re-mesurer aussi les poids **en production** après la fusion (les valeurs actuelles viennent du build servi en local, écart constaté ≈ 1 Ko). |
+| `app/page.tsx` | Accueil à +33 Ko par rapport à l'ancien design (budget du brief : +30 Ko) : Anton 12 Ko, portrait 8 Ko, capture Yutys 9 Ko. |
+| `PhoneFrame` | prévu pour une capture mobile de Yutys, masqué tant qu'elle n'existe pas. |
+| Global | README = template par défaut ; pas de CV PDF (en attente d'une version **sans les numéros des références**). |
 
 ---
 
@@ -170,7 +174,9 @@ Règles impératives :
 - Toute évolution notable (nouvelle dépendance, nouvelle image lourde, nouvelle police) : re-mesurer avec `scripts/measure-weight.mjs` et mettre à jour `src/data/sustainability.ts` (les chiffres de /ce-site doivent rester vrais).
 - Animations en `transform`/`opacity` uniquement ; transitions ciblées (`transition-colors`, `transition-[filter]`), jamais `transition-all`.
 - Pas de `backdrop-blur` ni de flou lourd (coûteux au rendu, surtout sur un en-tête fixe).
-- Une seule police (Geist via `next/font`, auto-hébergée) : n'en charger aucune autre sans usage réel.
+- Deux polices seulement (Geist + Anton, via `next/font`, auto-hébergées, Anton en une seule graisse) : n'en ajouter aucune autre.
+- **Images** : toujours `next/image` avec un `sizes` en **pixels** (pas en `vw`), sinon Next ignore les tailles intermédiaires 480/576 px de `next.config.ts` et sert du 640 px. `quality={60}` pour les captures et portraits (qualités autorisées : 60 et 75).
+- **Accents en Anton** : les capitales accentuées (É, À, Ê…) montent très haut. Un titre Anton sur plusieurs lignes dont une ligne peut commencer par une capitale accentuée doit avoir un interligne ≥ 1,1 (ou une marge `mt-[0.14em]` sur la ligne concernée).
 
 ### 6.7 Sécurité
 - Voir section 4. En plus : pas de `dangerouslySetInnerHTML`, sauf l'unique exception du JSON-LD « Person » dans `layout.tsx` (JSON statique, `<` échappé) ; domaines d'images distants listés explicitement dans `next.config.ts`.

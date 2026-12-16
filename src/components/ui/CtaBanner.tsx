@@ -34,7 +34,7 @@ export default function CtaBanner({
       >
         <div className="flex flex-col gap-8">
           {eyebrow && <Eyebrow>{eyebrow}</Eyebrow>}
-          <p data-reveal className={`titre-display leading-[0.95] ${size === "xl" ? "text-[clamp(64px,10vw,150px)]" : "text-[clamp(52px,7vw,104px)]"}`}>
+          <p data-reveal className={`titre-display leading-[1.1] ${size === "xl" ? "text-[clamp(64px,10vw,150px)]" : "text-[clamp(52px,7vw,104px)]"}`}>
             {line1}
             <br />
             <span className="text-framboise">{line2}</span>

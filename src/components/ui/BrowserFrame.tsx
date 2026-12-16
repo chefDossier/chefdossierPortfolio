@@ -19,7 +19,7 @@ export default function BrowserFrame({ src, alt, sizes, priority = false, classN
         <span className="h-[9px] w-[9px] rounded-full bg-blanc" />
       </div>
       <div className="relative aspect-[16/10] bg-noir-4">
-        <Image src={src} alt={alt} fill sizes={sizes} priority={priority} className="object-cover object-top" />
+        <Image src={src} alt={alt} fill sizes={sizes} priority={priority} quality={60} className="object-cover object-top" />
       </div>
     </div>
   );

@@ -74,6 +74,7 @@ function ClientCard({ project, index }: { project: Project; index: number }) {
             src={project.image}
             alt={`Aperçu du site ${project.name}`}
             fill
+            quality={60}
             sizes="(min-width: 1024px) 400px, (min-width: 640px) 50vw, 92vw"
             className="object-cover object-top"
           />

@@ -77,7 +77,8 @@ export default function AboutPage() {
                 alt="Portrait de Mounir"
                 fill
                 priority
-                sizes="(min-width: 1024px) 440px, 92vw"
+                quality={60}
+                sizes="(min-width: 1024px) 440px, (min-width: 640px) 560px, 360px"
                 className="object-cover object-bottom"
               />
             </div>

@@ -38,7 +38,7 @@ export default function SustainabilityPage() {
         <OutlineText className="-bottom-[10%] -right-[2%] hidden text-[clamp(160px,24vw,340px)] md:block">{SUMMARY.rating}</OutlineText>
         <div className="relative mx-auto max-w-7xl px-5 pb-16 pt-16 md:px-12 md:pb-[96px] md:pt-24">
           <div className="flex max-w-[880px] flex-col gap-[22px]">
-            <Eyebrow>Ce site · Mesuré en production le {measuredOn}</Eyebrow>
+            <Eyebrow>Ce site · Mesuré le {measuredOn}</Eyebrow>
             <h1 className="titre-display text-[clamp(64px,10vw,150px)] leading-[0.95]">
               Sobre par <span className="text-framboise">conception.</span>
             </h1>
@@ -141,7 +141,7 @@ export default function SustainabilityPage() {
       {/* ---------- LIMITES + MÉTHODE (noir) ---------- */}
       <section className="bg-noir">
         <div className="mx-auto flex max-w-4xl flex-col gap-8 px-5 pt-[clamp(64px,8vw,112px)] md:px-12">
-          <h2 data-reveal className="titre-display text-[clamp(40px,5vw,72px)]">
+          <h2 data-reveal className="titre-display text-[clamp(40px,5vw,72px)] leading-[1.12]">
             Ce qui reste à améliorer
           </h2>
           <ul className="flex flex-col gap-5">
