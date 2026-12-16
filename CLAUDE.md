@@ -40,14 +40,17 @@ src/
     page.tsx            # Accueil : hero + 3 cartes (À propos / Projets / Expertise) + carte contact
     about/page.tsx      # À propos : mission, compétences, timeline, CTA — couleur #FFD700 (or)
     expertise/page.tsx  # Expertise : 3 domaines, processus, CTA — couleur #FF0033 (rouge)
-    projects/page.tsx   # Projets : Ads Aura, Fiest, Travel Booking — couleur #00FF66 (vert)
+    projects/page.tsx   # Projets : liste « Applications » + « Réalisations clients » — couleur #00FF66 (vert)
+    projects/[slug]/page.tsx  # Fiche détaillée d'un projet (générée statiquement depuis src/data/projects.ts)
   components/
     navigation/Navigation.tsx  # "use client" — header blanc + menu plein écran noir
     navigation/Footer.tsx      # Footer : CTA "Let's Build", réseaux sociaux
   data/
     socials.ts          # SOURCE UNIQUE : liens sociaux (SOCIALS), CONTACT_EMAIL, CONTACT_MAILTO
+    projects.ts         # SOURCE UNIQUE : projets (PROJECTS). Ajouter un projet = ajouter un objet ici
     ui/HeroBackground.tsx      # Fond image /clock.jpg — actuellement NON utilisé
 public/                 # clock.jpg, logo.png, me.jpg, me.jpeg (doublon)
+  projects/             # Captures des projets : <slug>.webp, 1440×900, WebP qualité 80 (référencées par `image` dans projects.ts)
 ```
 
 ### Particularités de layout
@@ -92,7 +95,7 @@ Règles impératives :
 | `app/page.tsx` | carte « Parlons projet » a `cursor-pointer` mais n'est pas un lien |
 | `app/about/page.tsx` | bouton « Télécharger CV » sans action ; timeline en données inline dans le JSX |
 | `Footer.tsx` | « Privacy » / « Terms » sont des `<span>` non fonctionnels |
-| Global | email `mailto:` encore en dur dans `about`, `expertise`, `projects` → utiliser `CONTACT_MAILTO` de `@/data/socials` ; pas de `metadata` (title/description/OpenGraph) ; `lucide-react` inutilisé ; `HeroBackground` inutilisé ; `me.jpg` / `me.jpeg` en doublon ; README = template par défaut |
+| Global | email `mailto:` encore en dur dans `about` et `expertise` → utiliser `CONTACT_MAILTO` de `@/data/socials` ; pas de `metadata` (title/description/OpenGraph) ; `lucide-react` inutilisé ; `HeroBackground` inutilisé ; `me.jpg` / `me.jpeg` en doublon ; README = template par défaut |
 
 ---
 
@@ -155,7 +158,20 @@ Règles impératives :
 
 ---
 
-## 7. Conventions de nommage
+## 7. Décisions de contenu (validées par Mounir le 2026-12-16)
+
+- **Formation** : s'arrête à la **Licence Pro génie logiciel** (JFN Institute, 2024-2025). **Aucun Master** : ne jamais mentionner « Master IA ».
+- **Mankis (2026)** : intitulé = **Full Stack developer** (pas « stagiaire », pas « Software Engineer Intern »).
+- **Positionnement** : développeur **full-stack Next.js / Django** en premier ; IA et Green IT comme orientation, pas comme expertise principale sans projet pour le prouver.
+- **Projets à montrer** : be-bright, divine_care, green_cycle, parfume_Store, et tous les autres projets personnels (yutys, shethrives-global, world-changers, yiafri).
+- **Projets à NE JAMAIS montrer** : tout ce qui concerne **Helep**, **Nexora** (NEXORA, nexora-web, nexora_dashboard) et les **dashboards / panneaux d'admin** (ex. Helep_Admin_PanelV2). Ni **Fiest**, ni **Monya Industrie**, ni **Jet Hotel** (retirés le 2026-12-16), ni **Ads Aura**, ni **Alpixn**.
+- **Exercices d'école** (projetjava, projetcplus) : non mis en avant.
+- **Références du CV** : jamais leurs numéros sur le site → « Références sur demande ».
+- **WhatsApp** officiel : 692854104 (confirmé par le CV).
+
+---
+
+## 8. Conventions de nommage
 
 - Composants : `PascalCase.tsx` (un composant par fichier, export par défaut).
 - Dossiers de routes : `kebab-case` en minuscules.

@@ -4,22 +4,22 @@ import { FiArrowRight, FiCpu, FiCode, FiZap, FiDownload } from 'react-icons/fi';
 
 export default function AboutPage() {
   const skills = [
-    { 
+    {
       id: "01",
-      category: "Architecte Software", 
-      items: ["Next.js & React", "Django Ecosystem", "API Design", "PostgreSQL"], 
+      category: "Frontend & Mobile",
+      items: ["React & Next.js", "TypeScript", "Tailwind CSS", "Flutter & React Native"],
       icon: <FiCode size={80} />,
     },
-    { 
+    {
       id: "02",
-      category: "IA & Intelligence", 
-      items: ["Deep Learning Models", "Predictive Analytics", "Fraud Detection", "Computer Vision"], 
+      category: "Backend & API",
+      items: ["Django & Django REST", "Laravel", "Node.js", "API REST & temps réel"],
       icon: <FiCpu size={80} />,
     },
-    { 
+    {
       id: "03",
-      category: "Green Engineering", 
-      items: ["Optimisation Code-Level", "GreenOps Auditing", "Sustainability Metrics", "Low-Carbon Arch"], 
+      category: "Données & Qualité",
+      items: ["PostgreSQL & MySQL", "Tests (Vitest, pytest)", "CI/CD GitHub Actions", "Docker"],
       icon: <FiZap size={80} />,
     },
   ];
@@ -86,9 +86,11 @@ export default function AboutPage() {
       <section className="py-24 border-t border-[#FFD700]/10">
         <div className="max-w-4xl mx-auto px-6 space-y-12">
           {[
-            { year: "2026 — PRÉSENT", title: "Mankis LLC & Master IA", desc: "Software Engineer Intern. Focalisé sur la détection de fraudes et l'audit GreenOps." },
-            { year: "2024 — 2025", title: "Estuaire Emploi", desc: "Développement de solutions full-stack et optimisation de processus de données." },
-            { year: "2022 — 2024", title: "BTS & Licence Pro", desc: "Spécialisation en Génie Logiciel (ISG & JFN). Architecture distribuée." }
+            { year: "2026 — PRÉSENT", title: "Full Stack Developer — Mankis", desc: "Conception et développement d'applications web et mobiles full-stack." },
+            { year: "2024 — 2025", title: "Licence Pro Génie Logiciel — JFN Institute", desc: "Approfondissement en architecture logicielle et développement d'applications." },
+            { year: "2024 — 2025", title: "Stagiaire développeur — Estuaire Emploi, Douala", desc: "Réalisation d'une plateforme de BTP et d'un site web." },
+            { year: "2023", title: "Stagiaire informaticien — Avenir Voyage, Bafoussam", desc: "Développement d'une plateforme de gestion des réservations." },
+            { year: "2022 — 2024", title: "BTS Génie Logiciel — ISG / ISSAD Douala", desc: "Fondamentaux du développement logiciel et des bases de données." }
           ].map((item, i) => (
             <div key={i} className="grid grid-cols-1 md:grid-cols-12 gap-8 border-t border-[#FFD700]/10 pt-12">
               <div className="md:col-span-3 text-[10px] font-bold text-[#FFD700] tracking-[0.2em] uppercase">{item.year}</div>

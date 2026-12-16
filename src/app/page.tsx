@@ -6,7 +6,7 @@ export default function Home() {
     { 
       id: "01", 
       title: "À propos", 
-      desc: "Ingénieur logiciel spécialisé en IA et systèmes durables (Green IT).", 
+      desc: "Développeur full-stack : du design de l'interface à l'API, jusqu'à la mise en production.", 
       href: "/about", 
       icon: <FiCode size={40} />,
       tags: ["SOFTWARE", "ENGINEERING"] 
@@ -14,10 +14,10 @@ export default function Home() {
     { 
       id: "02", 
       title: "Projets", 
-      desc: "Architecture de solutions, de la prédiction médicale au monitoring énergétique.", 
+      desc: "Applications complètes et sites livrés pour des entreprises, écoles et ONG.", 
       href: "/projects", 
       icon: <FiActivity size={40} />,
-      tags: ["DATA SCIENCE", "IA"] 
+      tags: ["APPLICATIONS", "CLIENTS"] 
     },
     { 
       id: "03", 
