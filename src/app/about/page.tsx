@@ -91,7 +91,7 @@ export default function AboutPage() {
       <section className="py-24 border-t border-[#FFD700]/10">
         <div className="max-w-4xl mx-auto px-6 space-y-12">
           {[
-            { year: "2026 — PRÉSENT", title: "Full Stack Developer — Mankis", desc: "Conception et développement d'applications web et mobiles full-stack." },
+            { year: "2026 — PRÉSENT", title: "Full Stack Developer", desc: "Conception et développement d'applications web et mobiles full-stack." },
             { year: "2024 — 2025", title: "Licence Pro Génie Logiciel — JFN Institute", desc: "Approfondissement en architecture logicielle et développement d'applications." },
             { year: "2024 — 2025", title: "Stagiaire développeur — Estuaire Emploi, Douala", desc: "Réalisation d'une plateforme de BTP et d'un site web." },
             { year: "2023", title: "Stagiaire informaticien — Avenir Voyage, Bafoussam", desc: "Développement d'une plateforme de gestion des réservations." },

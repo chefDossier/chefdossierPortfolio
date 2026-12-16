@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Mounir · Système visuel</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Anton&amp;family=Geist:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+.frise{height:22px;background-image:linear-gradient(135deg,#CD0043 25%,transparent 25%),linear-gradient(225deg,#CD0043 25%,transparent 25%),linear-gradient(315deg,#CD0043 25%,transparent 25%),linear-gradient(45deg,#CD0043 25%,transparent 25%);background-size:22px 22px;background-position:11px 0,11px 0,0 0,0 0}
+.k{font-size:13px;font-weight:700;letter-spacing:2.5px;color:#CD0043}
+.t{width:100%;border-collapse:separate;border-spacing:0;overflow:clip;border:1px solid rgba(14,13,13,.18);border-radius:16px;font-size:14px}
+.t th,.t td{padding:12px 16px;text-align:left;border-bottom:1px solid rgba(14,13,13,.12)}
+.t thead th{background:#0E0D0D;color:#FFFFFF;font-size:12px;letter-spacing:1.5px}
+.t tbody tr:last-child th,.t tbody tr:last-child td{border-bottom:none}
+</style>
+</helmet>
+<div style="width: 1440px; box-sizing: border-box; padding: 64px 72px; background: #FFFFFF; color: #0E0D0D; font-family: Geist, system-ui, sans-serif; display: flex; flex-direction: column; gap: 56px">
+<div style="display: flex; justify-content: space-between; align-items: flex-end">
+<h1 style="margin: 0; font-family: Anton, sans-serif; font-weight: 400; font-size: 96px; line-height: .9">SYSTÈME <span style="color: #CD0043">VISUEL</span></h1>
+<span style="font-size: 16px; color: #5B4D47; max-width: 420px">Direction « Le Bâtisseur » : noir, blanc, framboise et biscuit. Une couleur de marque, des fonds qui alternent, un motif signature.</span>
+</div>
+
+<div style="display: flex; flex-direction: column; gap: 18px">
+<span class="k">COULEURS</span>
+<div style="display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 16px">
+<div style="display: flex; flex-direction: column; gap: 10px"><div style="height: 120px; border-radius: 16px; background: #0E0D0D"></div><b>Noir · #0E0D0D</b><span style="font-size: 13px; color: #5B4D47">Fond principal, texte sur clair</span></div>
+<div style="display: flex; flex-direction: column; gap: 10px"><div style="height: 120px; border-radius: 16px; border: 1px solid rgba(14,13,13,.2); background: #FFFFFF"></div><b>Blanc · #FFFFFF</b><span style="font-size: 13px; color: #5B4D47">Fond alterné, texte sur noir</span></div>
+<div style="display: flex; flex-direction: column; gap: 10px"><div style="height: 120px; border-radius: 16px; background: #CD0043"></div><b>Framboise · #CD0043</b><span style="font-size: 13px; color: #5B4D47">Couleur de marque : boutons (texte blanc), grands titres</span></div>
+<div style="display: flex; flex-direction: column; gap: 10px"><div style="height: 120px; border-radius: 16px; background: #FBCB9A"></div><b>Biscuit · #FBCB9A</b><span style="font-size: 13px; color: #5B4D47">Bandeaux chauds (chiffres, mission), formes décoratives</span></div>
+<div style="display: flex; flex-direction: column; gap: 10px"><div style="height: 120px; border-radius: 16px; background: #FF8AAE"></div><b>Rose · #FF8AAE</b><span style="font-size: 13px; color: #5B4D47">Petits libellés et sur-titres sur noir</span></div>
+<div style="display: flex; flex-direction: column; gap: 10px"><div style="height: 120px; border-radius: 16px; background: #1E1B1B"></div><b>Noir 2 · #1E1B1B</b><span style="font-size: 13px; color: #5B4D47">Cartes et surfaces sur noir</span></div>
+</div>
+<span style="font-size: 14px; color: #5B4D47">Texte secondaire : #E9E4E1 et #B5ADA8 sur noir, #5B4D47 sur blanc. Sur la framboise, le texte est toujours blanc ; en petit texte sur noir, on utilise le rose, jamais la framboise (contraste insuffisant).</span>
+</div>
+
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 40px">
+<div style="display: flex; flex-direction: column; gap: 14px">
+<span class="k">TYPOGRAPHIE</span>
+<span style="font-family: Anton, sans-serif; font-size: 88px; line-height: .9">ANTON · TITRES</span>
+<span style="font-size: 15px; color: #5B4D47">Une seule graisse, toujours en majuscules. Pour le nom, les titres et les chiffres. Ajout d'environ 20 Ko.</span>
+<span style="font-size: 32px; font-weight: 600">Geist · texte, interface</span>
+<span style="font-size: 15px; color: #5B4D47">Déjà auto-hébergée. Graisses 400, 500, 600, 700. Sur-titres : 13-14 px, gras, interlettrage 2,5-3 px. Pas de texte en dessous de 13 px.</span>
+</div>
+<div style="display: flex; flex-direction: column; gap: 14px">
+<span class="k">ÉCHELLE</span>
+<table class="t">
+<thead><tr><th scope="col" style="width: 34%">STYLE</th><th scope="col" style="width: 33%">DESKTOP</th><th scope="col" style="width: 33%">MOBILE</th></tr></thead>
+<tbody>
+<tr><th scope="row">Nom (héros)</th><td>200 px · Anton</td><td>104 px</td></tr>
+<tr><th scope="row">Titre de page</th><td>150-176 px · Anton</td><td>72-88 px</td></tr>
+<tr><th scope="row">Titre de section</th><td>64-88 px · Anton</td><td>40-48 px</td></tr>
+<tr><th scope="row">Chapeau</th><td>21-24 px · Geist 400</td><td>17-19 px</td></tr>
+<tr><th scope="row">Texte</th><td>17-18 px · Geist 400</td><td>16 px</td></tr>
+<tr><th scope="row">Sur-titre</th><td>14 px · Geist 700</td><td>12 px</td></tr>
+</tbody>
+</table>
+</div>
+</div>
+
+<div style="display: flex; flex-direction: column; gap: 18px">
+<span class="k">COMPOSANTS</span>
+<div style="display: flex; flex-wrap: wrap; gap: 28px; align-items: center; padding: 32px; border-radius: 24px; background: #0E0D0D; color: #FFFFFF">
+<span style="padding: 16px 26px; border-radius: 999px; background: #CD0043; color: #FFFFFF; font-weight: 600">Bouton principal →</span>
+<span style="padding: 16px 26px; border-radius: 999px; background: #FFFFFF; color: #0E0D0D; font-weight: 600">Bouton clair →</span>
+<span style="padding: 16px 26px; border-radius: 999px; border: 1.5px solid rgba(255,255,255,.4); font-weight: 600">Bouton contour</span>
+<span style="padding: 7px 14px; border-radius: 999px; border: 1px solid rgba(255,255,255,.25); font-size: 13px">Étiquette techno</span>
+<div style="display: flex; gap: 4px; padding: 6px; border-radius: 999px; background: rgba(255,255,255,.07)"><span style="padding: 10px 18px; border-radius: 999px; background: rgba(255,255,255,.14); font-weight: 600">Page active</span><span style="padding: 10px 18px">Lien</span></div>
+<svg width="110" height="110" viewBox="0 0 150 150" role="img" aria-label="Badge rond"><circle cx="75" cy="75" r="74" fill="#CD0043"></circle><defs><path id="rs" d="M75 75 m-54 0 a54 54 0 1 1 108 0 a54 54 0 1 1 -108 0"></path></defs><text font-family="Geist, sans-serif" font-size="12" font-weight="700" fill="#FFFFFF"><textPath href="#rs" textLength="336" lengthAdjust="spacing">DÉVELOPPEUR · ENTREPRENEUR · DOUALA ·</textPath></text><rect x="63" y="63" width="24" height="24" fill="#FFFFFF" transform="rotate(45 75 75)"></rect></svg>
+<span style="display: flex; align-items: center; gap: 10px"><span style="width: 14px; height: 14px; background: #CD0043; transform: rotate(45deg)"></span>Puce losange</span>
+</div>
+<div class="frise" aria-hidden="true"></div>
+<span style="font-size: 14px; color: #5B4D47">La frise de losanges est le motif signature : elle sépare chaque passage noir → blanc. Elle prolonge le losange de l'ancien site, et rappelle les motifs géométriques des tissus d'Afrique centrale. Elle est dessinée en CSS : 0 Ko d'image.</span>
+</div>
+
+<div style="display: flex; flex-direction: column; gap: 18px">
+<span class="k">ANIMATIONS · CSS UNIQUEMENT, JOUÉES UNE FOIS</span>
+<table class="t">
+<thead><tr><th scope="col" style="width: 22%">ÉLÉMENT</th><th scope="col" style="width: 24%">DÉCLENCHEUR</th><th scope="col" style="width: 34%">PROPRIÉTÉ</th><th scope="col" style="width: 20%">DURÉE · COURBE</th></tr></thead>
+<tbody>
+<tr><th scope="row">Nom du héros</th><td>Chargement de la page</td><td>opacity 0 → 1, translateY 40 px → 0</td><td>800 ms · cubic-bezier(.2,.8,.2,1)</td></tr>
+<tr><th scope="row">Badge rond</th><td>Survol</td><td>rotate 0 → 180°</td><td>900 ms · même courbe</td></tr>
+<tr><th scope="row">Cartes projet, cadres</th><td>Survol</td><td>translateY 0 → −6 px</td><td>300 ms · ease</td></tr>
+<tr><th scope="row">Titres de section</th><td>Entrée dans l'écran (IntersectionObserver sur main)</td><td>opacity, translateY 24 px → 0</td><td>600 ms · même courbe</td></tr>
+<tr><th scope="row">Frise</th><td>Entrée dans l'écran</td><td>background-position décalée de 22 px → 0</td><td>700 ms · ease-out</td></tr>
+</tbody>
+</table>
+<span style="font-size: 14px; color: #5B4D47">Aucune animation en boucle, aucun flou, aucune librairie. Tout est désactivé avec « réduire les animations ».</span>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1800}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

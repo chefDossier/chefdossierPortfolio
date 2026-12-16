@@ -80,19 +80,23 @@ Tous les boutons d'appel à l'action (« Démarrer un projet », « Discutons-en
 
 ---
 
-## 3. Design system (identité visuelle)
+## 3. Design system « Le Bâtisseur » (redesign 2026-12, branche `redesign`)
 
-- **Fond** : noir (`#000` / `--background: #050505`), texte clair (`--foreground: #f9fafb`).
-- **Une couleur d'accent par section** — à respecter strictement :
-  - Accueil : bleu `#0066FF`
-  - Projets : vert `#00FF66`
-  - Expertise : rouge `#FF0033`
-  - À propos : or `#FFD700`
-  - Contact : bleu `#0066FF` · Ce site (écoconception) : émeraude `#10B981`
-- **Motif signature** : losange (carré `rotate-45` de la couleur d'accent avec un chevron noir) à côté du `<h1>` de chaque page.
-- **Gabarit de page** : header centré (`pt-32 pb-24`) → sections séparées par `border-t border-[accent]/10` → grille `lg:grid-cols-12` (texte 7 / visuel 5, alternance gauche/droite) → CTA final `mailto:`.
-- **Typographie** : titres `font-black`/`font-bold` + `tracking-tighter` ; micro-labels `text-[10px] uppercase tracking-[0.3em] font-bold`.
-- `globals.css` ne contient que la base (couleurs, police Geist, défilement `.custom-scroll`) et la règle `prefers-reduced-motion`. Pas de CSS mort : supprimer toute classe custom qui n'est plus utilisée.
+Références : `DESIGN_BRIEF.md` (état des lieux), `design/PROMPT_IMPLEMENTATION.md` (brief du designer), `design/maquettes/*.dc.html` (maquettes, à ouvrir dans un navigateur ; références visuelles, pas du code à copier).
+
+- **Une seule identité** : plus de couleur par section. Fonds alternés noir / blanc, bandeaux biscuit, **frise de losanges framboise** à chaque passage noir → blanc.
+- **Tokens** : tous dans `src/app/globals.css` (bloc `@theme`) → utilitaires `bg-noir`, `text-framboise`, `border-blanc/20`… **Jamais de couleur hexadécimale en dur dans un composant** (sauf survols ponctuels documentés).
+  - `noir #0E0D0D` (fond), `noir-2 #1E1B1B` (cartes sur noir), `noir-3 #171515` (barre des cadres), `noir-4 #2A2626` (fond d'image sur noir), `blanc #FFFFFF`
+  - `framboise #CD0043` (marque : boutons, grands titres, frise), `rose #FF8AAE` (petits libellés sur noir), `biscuit #FBCB9A`, `biscuit-clair #FCE7D2`, `vert-etat #2F6B2F` (badge « En ligne » sur blanc)
+  - Textes secondaires : `texte-noir-2 #E9E4E1`, `texte-noir-3 #B5ADA8` (sur noir) ; `texte-blanc-2 #5B4D47` (sur blanc/biscuit)
+- **Contrastes** : texte toujours blanc sur framboise ; framboise en texte autorisée sur blanc, et sur noir seulement ≥ 24 px ; en petit sur noir → rose ; sur biscuit → noir. **Aucun texte < 13 px.**
+- **Polices** : Geist (texte, interface) ; **Anton** (`font-display`, une graisse, ~12 Ko) pour titres, nom, chiffres, toujours en MAJUSCULES via la classe `.titre-display` (interligne ≥ 0,95 à cause des accents).
+- **Formes** : boutons et étiquettes en pilule ; cartes 24-28 px ; images 16 px ; cadres de navigateur 14-16 px ; portrait en arche.
+- **Composants partagés** (`src/components/ui/`) : `Logo`, `Frise`, `OutlineText` (grand texte en contour décoratif), `RoundBadge`, `BrowserFrame`, `PhoneFrame` (ne rend rien sans capture), `ButtonLink` (primary / light / outline / dark), `TechPill(s)`, `Eyebrow` (sur-titre), `DiamondList`, `CtaBanner`, `RevealObserver` (seul composant d'animation au scroll, monté dans le layout).
+- **En-tête** (`Navigation`) : défile avec la page (il est dans `<main>`), fond noir sauf pages listées dans `LIGHT_PAGES` (fond blanc). Barre en pilule ≥ 1024 px, bouton rond + menu plein écran en dessous.
+- **Animations** : CSS uniquement, jouées une fois, aucune librairie. Classes `.entree` (nom du héros), `.soulever` (survol cartes/cadres), `.badge-tourne`, et `data-reveal` (apparition au scroll, gérée par `RevealObserver` avec `<main>` comme racine). Pas de boucle, pas de flou, pas de parallaxe. Tout est neutralisé par `prefers-reduced-motion`.
+- **Focus clavier** : `outline 3px` rose sur fond noir, framboise sur fond clair (ajouter la classe `surface-claire` aux sections blanches ou biscuit).
+- **Couches CSS** : les classes du design system sont dans `@layer components` pour que les utilitaires Tailwind puissent les surcharger. Pas de CSS mort.
 
 ---
 
@@ -186,7 +190,9 @@ Règles impératives :
 ## 7. Décisions de contenu (validées par Mounir le 2026-12-16)
 
 - **Formation** : s'arrête à la **Licence Pro génie logiciel** (JFN Institute, 2024-2025). **Aucun Master** : ne jamais mentionner « Master IA ».
-- **Mankis (2026)** : intitulé = **Full Stack developer** (pas « stagiaire », pas « Software Engineer Intern »).
+- **RÈGLE ABSOLUE — employeur actuel** : ne jamais mentionner le nom de l'employeur actuel, nulle part (pages, données, métadonnées, docs, maquettes, messages de commit). Le parcours affiche seulement « 2026 — Présent · Full Stack Developer », sans nom d'entreprise.
+- **Yutys** : projet de **Yiafri**, pas un produit personnel de Mounir. Dire « l'application que je développe », jamais « mon produit » ni « créateur de Yutys ».
+- **Positionnement de marque** : « Développeur full-stack · Entrepreneur » (le mot « entrepreneur » est voulu).
 - **Positionnement** : développeur **full-stack Next.js / Django** en premier ; IA et Green IT comme orientation, pas comme expertise principale sans projet pour le prouver.
 - **Projets à montrer** : be-bright, divine_care, green_cycle, parfume_Store, et tous les autres projets personnels (yutys, shethrives-global, world-changers, yiafri).
 - **Projets à NE JAMAIS montrer** : tout ce qui concerne **Helep**, **Nexora** (NEXORA, nexora-web, nexora_dashboard) et les **dashboards / panneaux d'admin** (ex. Helep_Admin_PanelV2). Ni **Fiest**, ni **Monya Industrie**, ni **Jet Hotel** (retirés le 2026-12-16), ni **Ads Aura**, ni **Alpixn**.

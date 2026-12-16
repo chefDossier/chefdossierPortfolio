@@ -1,42 +1,155 @@
 @import "tailwindcss";
 
-:root {
-  --background: #050505;
-  --foreground: #f9fafb;
+/* =========================================================================
+   Design system « Le Bâtisseur » — source unique des tokens (cf. CLAUDE.md §3)
+   Utilitaires générés : bg-noir, text-framboise, border-blanc/20, font-display…
+   ========================================================================= */
+@theme {
+  --color-noir: #0e0d0d;
+  --color-noir-2: #1e1b1b;
+  --color-noir-3: #171515;
+  --color-noir-4: #2a2626;
+  --color-blanc: #ffffff;
+  --color-framboise: #cd0043;
+  --color-rose: #ff8aae;
+  --color-biscuit: #fbcb9a;
+  --color-biscuit-clair: #fce7d2;
+  --color-texte-noir-2: #e9e4e1;
+  --color-texte-noir-3: #b5ada8;
+  --color-texte-blanc-2: #5b4d47;
+  --color-vert-etat: #2f6b2f;
+
+  --ease-batisseur: cubic-bezier(0.2, 0.8, 0.2, 1);
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
+  --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-anton), "Arial Narrow", sans-serif;
 }
 
+@layer base {
 /* --- Base --- */
+html {
+  /* Couleur du contour de focus : rose sur fond noir (par défaut), framboise sur fond clair (.surface-claire). */
+  --focus: var(--color-rose);
+}
+
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: var(--font-sans), ui-sans-serif, system-ui;
+  background: var(--color-noir);
+  color: var(--color-blanc);
+  font-family: var(--font-sans);
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   overflow: hidden; /* Le défilement se fait dans <main> (voir .custom-scroll) */
+}
+
+.surface-claire {
+  --focus: var(--color-framboise);
+}
+
+:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 3px;
+}
+}
+
+/* Classes du design system : dans la couche components, pour que les utilitaires Tailwind puissent les surcharger. */
+@layer components {
+/* Titres en Anton : toujours en majuscules, interligne ≥ 0,95 pour ne pas écraser les accents. */
+.titre-display {
+  font-family: var(--font-display);
+  font-weight: 400;
+  text-transform: uppercase;
+  line-height: 0.95;
 }
 
 /* --- Défilement interne de <main> --- */
 .custom-scroll {
   @apply overflow-y-auto overflow-x-hidden;
   scrollbar-width: thin;
-  scrollbar-color: rgba(255, 255, 255, 0.1) transparent;
+  scrollbar-color: rgba(255, 255, 255, 0.15) transparent;
 }
 
-.custom-scroll::-webkit-scrollbar {
-  width: 3px;
-}
-.custom-scroll::-webkit-scrollbar-thumb {
-  background: rgba(255, 255, 255, 0.1);
-  border-radius: 10px;
+/* --- Motif signature : frise de losanges framboise (0 Ko d'image) --- */
+.frise {
+  --frise-taille: 22px;
+  --frise-decalage: 0px;
+  height: var(--frise-taille);
+  background-image:
+    linear-gradient(135deg, var(--color-framboise) 25%, transparent 25%),
+    linear-gradient(225deg, var(--color-framboise) 25%, transparent 25%),
+    linear-gradient(315deg, var(--color-framboise) 25%, transparent 25%),
+    linear-gradient(45deg, var(--color-framboise) 25%, transparent 25%);
+  background-size: var(--frise-taille) var(--frise-taille);
+  background-position:
+    calc(var(--frise-taille) / 2 + var(--frise-decalage)) 0,
+    calc(var(--frise-taille) / 2 + var(--frise-decalage)) 0,
+    var(--frise-decalage) 0,
+    var(--frise-decalage) 0;
 }
 
-/* --- Sobriété : respecter le réglage « réduire les animations » du système --- */
+/* Grand texte décoratif en contour (BÂTIR, 08, 404…) */
+.texte-contour {
+  font-family: var(--font-display);
+  line-height: 0.8;
+  color: transparent;
+  -webkit-text-stroke: 1px rgb(255 255 255 / 0.11);
+  white-space: nowrap;
+  pointer-events: none;
+  user-select: none;
+}
+
+/* --- Animations (CSS uniquement, jouées une seule fois) --- */
+.soulever {
+  transition: transform 300ms ease;
+}
+.soulever:hover {
+  transform: translateY(-6px);
+}
+
+.badge-tourne {
+  transition: transform 900ms var(--ease-batisseur);
+}
+.badge-tourne:hover {
+  transform: rotate(180deg);
+}
+
+.entree {
+  animation: entree 800ms var(--ease-batisseur) both;
+}
+@keyframes entree {
+  from {
+    opacity: 0;
+    transform: translateY(40px);
+  }
+}
+
+/* Apparition au défilement : RevealObserver ajoute .reveal-attente aux éléments [data-reveal]
+   situés sous l'écran au chargement, puis .reveal-visible quand ils entrent dans l'écran.
+   Les éléments déjà visibles au chargement ne sont jamais masqués (pas de clignotement). */
+.reveal-attente {
+  opacity: 0;
+  transform: translateY(24px);
+  transition:
+    opacity 600ms var(--ease-batisseur),
+    transform 600ms var(--ease-batisseur);
+}
+.reveal-attente.reveal-visible {
+  opacity: 1;
+  transform: none;
+}
+.frise.reveal-attente {
+  opacity: 1;
+  transform: none;
+  --frise-decalage: calc(var(--frise-taille) * -1);
+  transition: background-position 700ms ease-out;
+}
+.frise.reveal-attente.reveal-visible {
+  --frise-decalage: 0px;
+}
+}
+
+/* Sobriété : respecter le réglage « réduire les animations » du système */
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,
@@ -45,5 +158,9 @@ body {
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
+  }
+  .soulever:hover,
+  .badge-tourne:hover {
+    transform: none;
   }
 }

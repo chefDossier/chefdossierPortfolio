@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Mounir · Contact</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Anton&amp;family=Geist:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#0E0D0D}
+a{color:inherit;text-decoration:none}
+button,input,select,textarea{font-family:inherit}
+.trou{font:inherit;color:#CD0043;background:transparent;border:none;border-bottom:3px solid rgba(255,255,255,.35);padding:0 6px 4px;outline:none;transition:border-color .2s}
+.trou::placeholder{color:rgba(255,255,255,.38)}
+.trou:focus{border-bottom-color:#CD0043}
+.trou option{color:#0E0D0D;font-size:18px}
+</style>
+</helmet>
+<div style="background: #0E0D0D; color: #FFFFFF; font-family: Geist, system-ui, sans-serif; overflow: hidden">
+<div style="max-width: 1280px; margin: 0 auto; padding: 24px clamp(20px, 4vw, 48px) 0">
+<nav style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px">
+<a href="Main.dc.html" style="display: flex; align-items: center; gap: 12px"><span aria-hidden="true" style="width: 18px; height: 18px; background: #CD0043; transform: rotate(45deg); display: block"></span><span style="font-family: Anton, sans-serif; font-size: 26px; letter-spacing: 1px">MOUNIR</span></a>
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 4px; padding: 6px; border-radius: 999px; background: rgba(255,255,255,.07)">
+<a href="Projets.dc.html" style="padding: 10px 18px; border-radius: 999px; font-size: 15px; font-weight: 500">Projets</a>
+<a href="Expertise.dc.html" style="padding: 10px 18px; border-radius: 999px; font-size: 15px; font-weight: 500">Expertise</a>
+<a href="Apropos.dc.html" style="padding: 10px 18px; border-radius: 999px; font-size: 15px; font-weight: 500">À propos</a>
+<a href="Contact.dc.html" aria-current="page" style="padding: 10px 20px; border-radius: 999px; font-size: 15px; font-weight: 600; background: #CD0043; color: #FFFFFF">Démarrer un projet</a>
+</div>
+</nav>
+
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 24px; padding: 72px 0 40px">
+<span style="font-size: 14px; font-weight: 700; letter-spacing: 3px; color: #FF8AAE">CONTACT · RÉPONSE SOUS 48 H</span>
+<div style="display: flex; flex-wrap: wrap; gap: 20px; font-size: 15px; font-weight: 600">
+<a href="mailto:mmounirmohamed22@gmail.com" style="border-bottom: 1.5px solid rgba(255,255,255,.4); padding-bottom: 2px">mmounirmohamed22@gmail.com</a>
+<a href="https://wa.me/237692854104" style="border-bottom: 1.5px solid rgba(255,255,255,.4); padding-bottom: 2px">WhatsApp ↗</a>
+</div>
+</div>
+
+<sc-if value="{{notSent}}" hint-placeholder-val="{{ true }}">
+<form style="padding-bottom: 96px">
+<p style="margin: 0; font-size: clamp(30px, 3.6vw, 52px); line-height: 1.55; font-weight: 500; letter-spacing: -0.5px; max-width: 1180px">
+Bonjour Mounir, je m'appelle
+<input class="trou" type="text" aria-label="Votre nom" placeholder="votre nom" size="12">.
+J'aimerais
+<select class="trou" aria-label="Type de projet" style="cursor: pointer"><option>un site vitrine</option><option>une application web</option><option>la refonte de mon site</option><option>autre chose</option></select>.
+Vous pouvez me répondre à
+<input class="trou" type="email" aria-label="Votre adresse email" placeholder="votre@email.com" size="16">.
+</p>
+<label style="display: flex; flex-direction: column; gap: 14px; margin-top: 48px; max-width: 1180px">
+<span style="font-size: 14px; font-weight: 700; letter-spacing: 3px; color: #B5ADA8">MON PROJET EN QUELQUES MOTS</span>
+<textarea rows="4" placeholder="Objectifs, fonctionnalités attendues, délais…" style="padding: 20px 0; border: none; border-top: 1px solid rgba(255,255,255,.2); border-bottom: 3px solid rgba(255,255,255,.35); background: transparent; color: #FFFFFF; font-size: 22px; line-height: 1.5; resize: vertical; outline: none"></textarea>
+</label>
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 28px; margin-top: 48px">
+<button type="button" onClick="{{send}}" class="send" style="display: inline-flex; align-items: center; gap: 18px; padding: 22px 22px 22px 36px; border-radius: 999px; border: none; background: #CD0043; color: #FFFFFF; font-family: Anton, sans-serif; font-size: 30px; letter-spacing: 1px; cursor: pointer">ENVOYER <span aria-hidden="true" style="width: 52px; height: 52px; border-radius: 50%; background: #FFFFFF; color: #CD0043; display: flex; align-items: center; justify-content: center; font-family: Geist, sans-serif; font-size: 24px">→</span></button>
+<span style="font-size: 15px; color: #B5ADA8; max-width: 340px">Aucun engagement. Je reviens vers vous avec une première estimation.</span>
+</div>
+</form>
+</sc-if>
+
+<sc-if value="{{sent}}" hint-placeholder-val="{{ false }}">
+<div style="display: flex; flex-direction: column; gap: 24px; align-items: flex-start; padding: 24px 0 120px">
+<span style="font-family: Anton, sans-serif; font-size: clamp(72px, 10vw, 150px); line-height: .95">MESSAGE <span style="color: #CD0043">REÇU.</span></span>
+<span style="font-size: 22px; color: #E9E4E1; max-width: 640px">Merci ! Je vous réponds en général sous 48 heures, avec une première estimation.</span>
+<button type="button" onClick="{{reset}}" style="padding: 16px 26px; border-radius: 999px; border: 1.5px solid rgba(255,255,255,.4); background: transparent; color: #FFFFFF; font-weight: 600; font-size: 16px; cursor: pointer">Écrire un autre message</button>
+</div>
+</sc-if>
+</div>
+<div style="height: 22px; background-image: linear-gradient(135deg,#CD0043 25%,transparent 25%),linear-gradient(225deg,#CD0043 25%,transparent 25%),linear-gradient(315deg,#CD0043 25%,transparent 25%),linear-gradient(45deg,#CD0043 25%,transparent 25%); background-size: 22px 22px; background-position: 11px 0,11px 0,0 0,0 0" aria-hidden="true"></div>
+<footer style="max-width: 1280px; margin: 0 auto; padding: 28px clamp(20px, 4vw, 48px) 40px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 16px; font-size: 14px; color: #B5ADA8">
+<span>© 2026 Mounir · Douala, Cameroun</span>
+<a href="#" style="display: inline-flex; align-items: center; gap: 8px"><span style="width: 8px; height: 8px; background: #CD0043; transform: rotate(45deg); display: inline-block"></span>Site écoconçu · ≈ 0,025 g CO₂e par visite</a>
+</footer>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1070}}'>
+class Component extends DCLogic {
+  constructor(p) { super(p); this.state = { sent: false }; }
+  renderVals() {
+    return { sent: this.state.sent, notSent: !this.state.sent,
+      send: () => this.setState({ sent: true }), reset: () => this.setState({ sent: false }) };
+  }
+}
+</script>
+</body>
+</html>
