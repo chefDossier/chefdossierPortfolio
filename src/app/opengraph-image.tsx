@@ -1,12 +1,11 @@
 import { ImageResponse } from "next/og";
+import { OG_COLORS, OG_SIZE, OgFrise, OgLogo } from "@/components/og/OgParts";
 import { SITE } from "@/config/site";
 
 // Image d'aperçu par défaut (partage sur LinkedIn, WhatsApp, X…), générée au build.
 export const alt = SITE.title;
-export const size = { width: 1200, height: 630 };
+export const size = OG_SIZE;
 export const contentType = "image/png";
-
-const ACCENT = "#0066FF";
 
 export default function Image() {
   return new ImageResponse(
@@ -18,34 +17,27 @@ export default function Image() {
           display: "flex",
           flexDirection: "column",
           justifyContent: "space-between",
-          background: "#000000",
-          color: "#ffffff",
-          padding: "72px 80px",
+          position: "relative",
+          background: OG_COLORS.noir,
+          color: OG_COLORS.blanc,
+          padding: "70px 80px 90px",
         }}
       >
-        <div style={{ display: "flex", alignItems: "center", gap: 28 }}>
-          <div style={{ width: 56, height: 56, background: ACCENT, transform: "rotate(45deg)" }} />
-          <div style={{ fontSize: 30, letterSpacing: 8, textTransform: "uppercase", color: "#ffffff99" }}>Portfolio</div>
+        <div style={{ display: "flex", fontSize: 26, letterSpacing: 5, color: OG_COLORS.rose }}>
+          {"DÉVELOPPEUR FULL-STACK · ENTREPRENEUR"}
         </div>
 
-        <div style={{ display: "flex", flexDirection: "column", gap: 20 }}>
-          <div style={{ fontSize: 120, fontWeight: 700, letterSpacing: -4, lineHeight: 1 }}>{`${SITE.name}.`}</div>
-          <div style={{ fontSize: 52, color: ACCENT }}>{SITE.jobTitle}</div>
+        <div style={{ display: "flex", flexDirection: "column", gap: 18 }}>
+          <div style={{ display: "flex", fontSize: 34, color: "#E9E4E1" }}>{"Mountessou Nsangou"}</div>
+          <OgLogo width={760} letters={OG_COLORS.framboise} />
         </div>
 
-        <div
-          style={{
-            display: "flex",
-            justifyContent: "space-between",
-            fontSize: 26,
-            color: "#ffffff80",
-            borderTop: "1px solid #ffffff26",
-            paddingTop: 28,
-          }}
-        >
-          <div>Next.js · React · Django</div>
+        <div style={{ display: "flex", justifyContent: "space-between", fontSize: 24, color: OG_COLORS.gris }}>
+          <div>{"Next.js · React · Django · Douala"}</div>
           <div>{SITE.url.replace(/^https?:\/\//, "")}</div>
         </div>
+
+        <OgFrise />
       </div>
     ),
     size,
