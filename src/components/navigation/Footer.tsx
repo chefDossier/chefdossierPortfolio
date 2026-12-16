@@ -2,6 +2,7 @@ import Link from "next/link";
 import Image from "next/image";
 import { FiArrowRight } from "react-icons/fi";
 import { SOCIALS } from "@/data/socials";
+import { SUMMARY } from "@/data/sustainability";
 
 export default function Footer() {
   return (
@@ -60,9 +61,16 @@ export default function Footer() {
 
         {/* Bas de page */}
         <div className="mt-20 pt-8 border-t border-[#1f1f1f] flex flex-col md:flex-row justify-between items-center gap-6">
-          <p className="text-[#333] text-[10px] font-bold uppercase tracking-widest">
-            © 2026 Mounir Industry. All rights reserved.
+          <p className="text-white/40 text-[10px] font-bold uppercase tracking-widest">
+            © {new Date().getFullYear()} Mounir. Tous droits réservés.
           </p>
+          <Link
+            href="/ce-site"
+            className="inline-flex items-center gap-2 text-white/40 text-[10px] font-bold uppercase tracking-widest transition-colors hover:text-[#10B981]"
+          >
+            <span className="h-2 w-2 rounded-full bg-[#10B981]" aria-hidden />
+            Site écoconçu · ≈ {SUMMARY.avgCo2g.toLocaleString("fr-FR")} g CO₂e par visite
+          </Link>
         </div>
       </div>
     </footer>

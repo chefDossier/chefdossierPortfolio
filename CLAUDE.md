@@ -54,9 +54,12 @@ src/
     projects.ts         # SOURCE UNIQUE : projets (PROJECTS). Ajouter un projet = ajouter un objet ici
   config/site.ts        # SOURCE UNIQUE : URL du site (NEXT_PUBLIC_SITE_URL), nom, titre, description
   lib/metadata.ts       # pageMetadata() : métadonnées complètes d'une page ; excerpt() : description tronquée au mot
+  data/sustainability.ts # Mesures d'écoconception affichées sur /ce-site (poids, requêtes, CO2e, pratiques, limites)
+  app/ce-site/page.tsx  # « Comment ce site est construit » : chiffres mesurés, pratiques, limites, méthode
   lib/contact.ts        # Formulaire de contact : types, limites, validateContact() (pur, sans framework)
   app/contact/page.tsx · actions.ts  # Page /contact + Server Action sendContactMessage (envoi via l'API REST Resend, sans SDK)
   components/contact/ContactForm.tsx # "use client" : useActionState, envoi via startTransition (pas de reset), honeypot + délai anti-robot
+scripts/measure-weight.mjs  # Mesure du poids des pages via Chrome (sans dépendance) → mettre à jour data/sustainability.ts
 public/                 # logo.png (64 px), me.webp (portrait recadré, sans texte superposé)
   projects/             # Captures des projets : <slug>.webp, 1440×900, WebP qualité 80 (référencées par `image` dans projects.ts)
 ```
@@ -85,6 +88,7 @@ Tous les boutons d'appel à l'action (« Démarrer un projet », « Discutons-en
   - Projets : vert `#00FF66`
   - Expertise : rouge `#FF0033`
   - À propos : or `#FFD700`
+  - Contact : bleu `#0066FF` · Ce site (écoconception) : émeraude `#10B981`
 - **Motif signature** : losange (carré `rotate-45` de la couleur d'accent avec un chevron noir) à côté du `<h1>` de chaque page.
 - **Gabarit de page** : header centré (`pt-32 pb-24`) → sections séparées par `border-t border-[accent]/10` → grille `lg:grid-cols-12` (texte 7 / visuel 5, alternance gauche/droite) → CTA final `mailto:`.
 - **Typographie** : titres `font-black`/`font-bold` + `tracking-tighter` ; micro-labels `text-[10px] uppercase tracking-[0.3em] font-bold`.
@@ -159,6 +163,7 @@ Règles impératives :
 - Images optimisées (WebP/AVIF, dimensions adaptées), éviter `quality={100}`.
 - Minimiser le JavaScript client ; pas de librairie lourde pour un besoin trivial.
 - Une seule librairie d'icônes (`react-icons`) : ne pas en ajouter une autre.
+- Toute évolution notable (nouvelle dépendance, nouvelle image lourde, nouvelle police) : re-mesurer avec `scripts/measure-weight.mjs` et mettre à jour `src/data/sustainability.ts` (les chiffres de /ce-site doivent rester vrais).
 - Animations en `transform`/`opacity` uniquement ; transitions ciblées (`transition-colors`, `transition-[filter]`), jamais `transition-all`.
 - Pas de `backdrop-blur` ni de flou lourd (coûteux au rendu, surtout sur un en-tête fixe).
 - Une seule police (Geist via `next/font`, auto-hébergée) : n'en charger aucune autre sans usage réel.
