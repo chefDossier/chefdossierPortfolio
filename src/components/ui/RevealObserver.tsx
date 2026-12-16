@@ -22,22 +22,43 @@ export default function RevealObserver() {
     );
     if (pending.length === 0) return;
 
+    const waiting = new Set(pending);
+    const reveal = (el: Element) => {
+      el.classList.add("reveal-visible");
+      waiting.delete(el as HTMLElement);
+      observer.unobserve(el);
+    };
+
     const observer = new IntersectionObserver(
       (entries) => {
-        for (const entry of entries) {
-          if (!entry.isIntersecting) continue;
-          entry.target.classList.add("reveal-visible");
-          observer.unobserve(entry.target);
-        }
+        for (const entry of entries) if (entry.isIntersecting) reveal(entry.target);
       },
       { root, rootMargin: "0px 0px -10% 0px" },
     );
+
+    // Sécurité : un saut de défilement (touche Fin, ancre, défilement très rapide) peut faire passer un élément
+    // au-dessus de l'écran sans qu'il ait jamais croisé la zone observée. On révèle alors tout élément déjà dépassé.
+    let frame = 0;
+    const onScroll = () => {
+      if (frame) return;
+      frame = requestAnimationFrame(() => {
+        frame = 0;
+        const bottom = root.getBoundingClientRect().bottom;
+        for (const el of waiting) if (el.getBoundingClientRect().top < bottom) reveal(el);
+        if (waiting.size === 0) root.removeEventListener("scroll", onScroll);
+      });
+    };
 
     for (const el of pending) {
       el.classList.add("reveal-attente");
       observer.observe(el);
     }
-    return () => observer.disconnect();
+    root.addEventListener("scroll", onScroll, { passive: true });
+    return () => {
+      observer.disconnect();
+      root.removeEventListener("scroll", onScroll);
+      cancelAnimationFrame(frame);
+    };
   }, [pathname]);
 
   return null;

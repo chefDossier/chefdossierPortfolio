@@ -15,6 +15,8 @@ export type Project = {
   role: string;
   highlights: readonly string[];
   stack: readonly string[];
+  /** Sélection courte de la stack, pour les cartes de mise en avant (sinon : 4 premières technos). */
+  keyStack?: readonly string[];
   liveUrl?: string;
   repoUrl?: string;
   /** Capture d'écran 1440×900 en WebP, servie depuis public/ (ex. "/projects/yutys.webp"). */
@@ -41,6 +43,7 @@ export const PROJECTS: readonly Project[] = [
       "Backend Django REST découpé en 9 applications, conteneurisé avec Docker",
     ],
     stack: ["Next.js 16", "TypeScript", "TanStack Query", "Zustand", "Zod", "Django REST", "PostgreSQL", "Channels", "Celery", "Redis", "Docker"],
+    keyStack: ["Next.js 16", "Django REST", "PostgreSQL", "Channels", "Docker"],
     liveUrl: "https://yutysfrontend.vercel.app",
     image: "/projects/yutys.webp",
   },
@@ -149,6 +152,9 @@ export const PROJECTS: readonly Project[] = [
     image: "/projects/yiafri.webp",
   },
 ];
+
+/** Technos à afficher sur une carte de mise en avant. */
+export const keyStackOf = (p: Project): readonly string[] => p.keyStack ?? p.stack.slice(0, 4);
 
 export const getProject = (slug: string): Project | undefined => PROJECTS.find((p) => p.slug === slug);
 

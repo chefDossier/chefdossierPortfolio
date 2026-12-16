@@ -11,6 +11,8 @@ type Props = {
   href?: string;
   /** "stack" : texte puis bouton dessous ; "row" : texte et bouton sur une ligne (desktop). */
   layout?: "stack" | "row";
+  /** "xl" : titre plus grand (accueil). */
+  size?: "lg" | "xl";
 };
 
 /** Appel final en grand (Anton) sur fond noir, avec bouton framboise. */
@@ -21,6 +23,7 @@ export default function CtaBanner({
   buttonLabel = "Démarrer un projet",
   href = "/contact",
   layout = "row",
+  size = "lg",
 }: Props) {
   return (
     <section className="bg-noir">
@@ -31,7 +34,7 @@ export default function CtaBanner({
       >
         <div className="flex flex-col gap-8">
           {eyebrow && <Eyebrow>{eyebrow}</Eyebrow>}
-          <p data-reveal className="titre-display text-[clamp(52px,8vw,150px)] leading-[0.9]">
+          <p data-reveal className={`titre-display leading-[0.95] ${size === "xl" ? "text-[clamp(64px,10vw,150px)]" : "text-[clamp(52px,7vw,104px)]"}`}>
             {line1}
             <br />
             <span className="text-framboise">{line2}</span>
