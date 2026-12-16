@@ -42,7 +42,7 @@ export default function Home() {
           <p className="text-[#888] text-lg md:text-xl font-light">
             Découvrez mes projets en cours et mon approche de <br/> 
             <span className="text-[clamp(2rem,5vw,4rem)] font-light tracking-tighter text-white/90">
-              l'ingénierie <span className="text-[#0066FF]">logicielle</span>
+              l’ingénierie <span className="text-[#0066FF]">logicielle</span>
             </span> 
           </p>
         </div>
@@ -68,7 +68,7 @@ export default function Home() {
                 <div className="text-[#0066FF]">
                   {card.icon}
                 </div>
-                <span className="text-[10px] font-black uppercase text-[#444] tracking-[0.2em]">0{card.id}</span>
+                <span className="text-[10px] font-black uppercase text-[#444] tracking-[0.2em]">{card.id}</span>
               </div>
               
               <h2 className="text-3xl font-bold text-white tracking-tight">{card.title}</h2>

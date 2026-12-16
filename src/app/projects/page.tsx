@@ -1,8 +1,5 @@
 import Link from "next/link";
-import { 
-  FiLayers, FiActivity, FiArrowRight, 
-  FiStar, FiZap, FiGlobe 
-} from 'react-icons/fi';
+import { FiLayers, FiArrowRight, FiStar, FiGlobe } from 'react-icons/fi';
 
 export default function PortfolioShowcase() {
   return (
@@ -67,7 +64,7 @@ export default function PortfolioShowcase() {
             <span className="text-[#00FF66] font-bold uppercase tracking-[0.3em] text-[10px]">03. Logistique Voyage</span>
             <h2 className="text-5xl font-bold tracking-tighter">Travel Booking.</h2>
             <p className="text-white/60 text-lg leading-relaxed border-l-2 border-[#00FF66] pl-6 font-light max-w-lg">
-              Une application de réservation de tickets de voyage destinée au grand public. Développée avec Flutter, il s'agit d'un projet ambitieux pensé pour s'inscrire dans le temps et évoluer avec les besoins des usagers.
+              Une application de réservation de tickets de voyage destinée au grand public. Développée avec Flutter, il s’agit d’un projet ambitieux pensé pour s’inscrire dans le temps et évoluer avec les besoins des usagers.
             </p>
           </div>
           <div className="lg:col-span-5 aspect-square border border-[#00FF66]/20 flex items-center justify-center bg-[#00FF66]/5">
@@ -78,9 +75,9 @@ export default function PortfolioShowcase() {
 
       {/* --- SECTION PROJETS FUTURS --- */}
       <section className="py-24 border-t border-[#00FF66]/10 text-center">
-        <h3 className="text-2xl font-light text-white/50">L'aventure continue...</h3>
+        <h3 className="text-2xl font-light text-white/50">L’aventure continue...</h3>
         <p className="mt-6 text-white/30 max-w-2xl mx-auto">
-          Ces réalisations ne sont qu'une étape. Je travaille actuellement sur de nombreux autres projets futurs qui repoussent les limites de mes compétences techniques pour répondre à des défis technologiques toujours plus complexes.
+          Ces réalisations ne sont qu’une étape. Je travaille actuellement sur de nombreux autres projets futurs qui repoussent les limites de mes compétences techniques pour répondre à des défis technologiques toujours plus complexes.
         </p>
       </section>
 
@@ -88,7 +85,7 @@ export default function PortfolioShowcase() {
       <div className="py-40 text-center border-t border-[#00FF66]/10">
          <div className="max-w-2xl mx-auto px-6">
             <p className="mb-12 text-lg text-white/60 leading-relaxed">
-              Mon approche est guidée par l'innovation constante et l'excellence technique. Que ce soit à travers l'optimisation des flux de données ou le développement d'interfaces fluides, je transforme des concepts complexes en solutions digitales impactantes. Prêt à bâtir l'avenir ?
+              Mon approche est guidée par l’innovation constante et l’excellence technique. Que ce soit à travers l’optimisation des flux de données ou le développement d’interfaces fluides, je transforme des concepts complexes en solutions digitales impactantes. Prêt à bâtir l’avenir ?
             </p>
             <Link href="mailto:mounirmohamed22@gmail.com" 
                   className="inline-flex items-center gap-4 text-xs font-bold uppercase tracking-[0.3em] py-6 px-12 border border-[#00FF66] text-[#00FF66] hover:bg-[#00FF66] hover:text-black transition-all duration-300">

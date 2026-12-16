@@ -18,7 +18,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html lang="fr" className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}>
       {/* On utilise les classes Tailwind définies dans ton @theme */}
-      <body className="h-full bg-red-500 overflow-hidden bg-background text-foreground">
+      <body className="h-full overflow-hidden bg-background text-foreground">
         <div className="relative h-[100dvh] w-full flex flex-col overflow-hidden">
           <Navigation />
           <main className="flex-1 w-full overflow-y-auto custom-scroll flex flex-col">

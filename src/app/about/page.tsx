@@ -37,7 +37,7 @@ export default function AboutPage() {
             <h1 className="text-6xl font-bold tracking-tight">À Propos</h1>
           </div>
           <h2 className="text-[clamp(2rem,5vw,4rem)] font-light tracking-tighter text-white/90">
-            L'Équilibre <span className="text-[#FFD700] italic font-serif">Technique.</span>
+            L’Équilibre <span className="text-[#FFD700] italic font-serif">Technique.</span>
           </h2>
         </div>
         <p className="text-white/40 text-sm font-light tracking-[0.2em] uppercase mt-12">
@@ -51,7 +51,7 @@ export default function AboutPage() {
           <div className="lg:col-span-7 space-y-8">
             <h2 className="text-5xl font-bold tracking-tighter">Mission.</h2>
             <p className="text-white/60 text-lg leading-relaxed border-l-2 border-[#FFD700] pl-6 font-light max-w-lg italic">
-              "Ma mission est de prouver que l'intelligence artificielle la plus puissante peut aussi être la plus sobre."
+              « Ma mission est de prouver que l’intelligence artificielle la plus puissante peut aussi être la plus sobre. »
             </p>
             <button className="flex items-center gap-3 bg-[#FFD700] text-black px-8 py-4 text-[10px] font-bold uppercase tracking-[0.3em] hover:bg-white transition-all">
               <FiDownload size={14} /> Télécharger CV

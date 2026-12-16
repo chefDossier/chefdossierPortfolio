@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { 
-  FiCpu, FiCode, FiZap, FiBarChart2, FiArrowRight 
+  FiCode, FiZap, FiBarChart2, FiArrowRight 
 } from 'react-icons/fi';
 
 export default function ExpertisePage() {

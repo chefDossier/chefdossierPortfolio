@@ -39,4 +39,7 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
-api.js
+
+# pnpm store local
+.pnpm-storev11/
+.pnpm-store*/

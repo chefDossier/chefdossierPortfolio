@@ -1,0 +1,164 @@
+# CLAUDE.md — Mémoire du projet `chefdossier_portfolio`
+
+Portfolio personnel de Mounir (ingénieur logiciel : IA, full-stack, Green IT).
+Site vitrine statique, en **français**, sans backend ni base de données.
+
+---
+
+## 1. Stack technique
+
+| Élément | Version / détail |
+|---|---|
+| Framework | **Next.js 16.2** (App Router, `src/app`) |
+| UI | **React 19.2** — Server Components par défaut |
+| Langage | **TypeScript 5**, mode `strict` |
+| Styles | **Tailwind CSS v4** via `@tailwindcss/postcss` (config CSS-first dans `globals.css`, pas de `tailwind.config.js`) |
+| Icônes | `react-icons` (`fi`, `fa`, `fa6`). `lucide-react` est installé mais **non utilisé** |
+| Polices | Geist / Geist Mono via `next/font/google` |
+| Lint | ESLint 9 (flat config) + `eslint-config-next` (core-web-vitals + typescript) |
+| Gestionnaire de paquets | **pnpm** (`pnpm-lock.yaml`) — ne pas utiliser npm/yarn |
+| Alias d'import | `@/*` → `./src/*` |
+
+### Commandes
+```bash
+pnpm dev      # serveur de dev (http://localhost:3000)
+pnpm build    # build de production — doit passer avant tout commit
+pnpm lint     # ESLint — doit passer sans erreur
+pnpm start    # sert le build
+```
+Il n'y a **pas de tests** pour l'instant. Vérification = `pnpm lint` + `pnpm build` + contrôle visuel.
+
+---
+
+## 2. Structure
+
+```
+src/
+  app/
+    layout.tsx          # Layout racine : <html lang="fr">, Navigation + <main> scrollable + Footer
+    globals.css         # Tailwind v4, variables CSS, @theme, classes utilitaires custom
+    page.tsx            # Accueil : hero + 3 cartes (À propos / Projets / Expertise) + carte contact
+    about/page.tsx      # À propos : mission, compétences, timeline, CTA — couleur #FFD700 (or)
+    expertise/page.tsx  # Expertise : 3 domaines, processus, CTA — couleur #FF0033 (rouge)
+    projects/page.tsx   # Projets : Ads Aura, Fiest, Travel Booking — couleur #00FF66 (vert)
+  components/
+    navigation/Navigation.tsx  # "use client" — header blanc + menu plein écran noir
+    navigation/Footer.tsx      # Footer : CTA "Let's Build", réseaux sociaux
+  data/
+    socials.ts          # SOURCE UNIQUE : liens sociaux (SOCIALS), CONTACT_EMAIL, CONTACT_MAILTO
+    ui/HeroBackground.tsx      # Fond image /clock.jpg — actuellement NON utilisé
+public/                 # clock.jpg, logo.png, me.jpg, me.jpeg (doublon)
+```
+
+### Particularités de layout
+- Le `body` est en `overflow: hidden` ; **le scroll se fait dans `<main>`** (`custom-scroll`). Tout nouveau contenu doit vivre dans ce conteneur.
+- Header `sticky`, z-index 60 ; menu latéral z-index 100.
+
+---
+
+## 3. Design system (identité visuelle)
+
+- **Fond** : noir (`#000` / `--background: #050505`), texte clair (`--foreground: #f9fafb`).
+- **Une couleur d'accent par section** — à respecter strictement :
+  - Accueil : bleu `#0066FF`
+  - Projets : vert `#00FF66`
+  - Expertise : rouge `#FF0033`
+  - À propos : or `#FFD700`
+- **Motif signature** : losange (carré `rotate-45` de la couleur d'accent avec un chevron noir) à côté du `<h1>` de chaque page.
+- **Gabarit de page** : header centré (`pt-32 pb-24`) → sections séparées par `border-t border-[accent]/10` → grille `lg:grid-cols-12` (texte 7 / visuel 5, alternance gauche/droite) → CTA final `mailto:`.
+- **Typographie** : titres `font-black`/`font-bold` + `tracking-tighter` ; micro-labels `text-[10px] uppercase tracking-[0.3em] font-bold`.
+- Classes custom disponibles dans `globals.css` : `glass-panel`, `icon-industry`, `custom-scroll`, `no-scrollbar`, `bg-immersive`, `vertical-text`, `reveal-card`.
+
+---
+
+## 4. Contexte sécurité — IMPORTANT
+
+Le dépôt a été **nettoyé après une infection par malware** (commit initial : *"Security: Initial clean commit after malware removal"*). Ce type d'attaque cible souvent les fichiers de config JS exécutés au build (`postcss.config.mjs`, `next.config.ts`, `eslint.config.mjs`) et des scripts `postinstall`.
+
+Règles impératives :
+- **Surveiller les fichiers de config** : tout code inattendu (`require`, `eval`, `Function(`, `child_process`, `fetch` vers un domaine inconnu, chaînes encodées base64/hex, lignes très longues) dans un fichier de config = alerte, le signaler immédiatement.
+- Vestiges nettoyés le 2026-12-16 : `createRequire` inutilisé dans `postcss.config.mjs`, et entrée `api.js` dans `.gitignore` (qui aurait masqué un fichier malveillant). Si un `api.js` réapparaît, c'est une alerte.
+- Avant d'ajouter une dépendance : vérifier le nom exact (typosquatting), la popularité, le mainteneur, et l'absence de script `postinstall` suspect.
+- Ne jamais committer de secrets ; les `.env*` sont ignorés.
+- Le store pnpm local (`.pnpm-store*/`, ex. `.pnpm-storev11/`) ne doit **jamais** être committé : il est dans `.gitignore`, ne pas retirer cette règle.
+
+---
+
+## 5. Dette technique connue (à corriger au fil de l'eau)
+
+| Fichier | Problème |
+|---|---|
+| `globals.css` | `@source "../src"` redondant |
+| `app/page.tsx` | carte « Parlons projet » a `cursor-pointer` mais n'est pas un lien |
+| `app/about/page.tsx` | bouton « Télécharger CV » sans action ; timeline en données inline dans le JSX |
+| `Footer.tsx` | « Privacy » / « Terms » sont des `<span>` non fonctionnels |
+| Global | email `mailto:` encore en dur dans `about`, `expertise`, `projects` → utiliser `CONTACT_MAILTO` de `@/data/socials` ; pas de `metadata` (title/description/OpenGraph) ; `lucide-react` inutilisé ; `HeroBackground` inutilisé ; `me.jpg` / `me.jpeg` en doublon ; README = template par défaut |
+
+---
+
+## 6. Principes et bonnes pratiques à suivre
+
+### 6.1 Principes généraux
+- **KISS** : la solution la plus simple qui fonctionne. C'est un site vitrine — pas de state manager, pas de backend, pas d'abstraction prématurée.
+- **DRY** : une information = une seule source. Les données répétées (liens sociaux, email, couleurs, navigation) vivent dans `src/lib/` ou `src/data/` et sont importées.
+- **YAGNI** : ne pas ajouter de fonctionnalité/dépendance « au cas où ».
+- **Responsabilité unique** : un composant = un rôle. Au-delà de ~150 lignes ou d'un bloc JSX répété, extraire un composant.
+- **Séparation données / présentation** : les contenus (projets, compétences, timeline, expertises) sont des tableaux typés en dehors du JSX ; le JSX ne fait que les rendre.
+- **Boy-scout rule** : laisser chaque fichier touché un peu plus propre (cf. section 5), sans élargir le périmètre de la tâche.
+
+### 6.2 Next.js / React
+- **Server Components par défaut.** `"use client"` uniquement si nécessaire (état, effets, événements) et sur le plus petit composant possible.
+- Toujours `next/image` pour les images (avec `alt` descriptif, `sizes` si `fill`, `priority` seulement pour l'image above-the-fold).
+- `next/link` pour la navigation interne ; `<a href target="_blank" rel="noopener noreferrer">` pour les liens externes.
+- Chaque page exporte un objet `metadata` (title, description) ; le layout définit `metadata` par défaut + OpenGraph.
+- Clés de liste stables (`key={item.id}`), jamais l'index si la liste peut changer.
+- Pas de logique métier dans les pages : les pages assemblent des composants.
+
+### 6.3 TypeScript
+- `strict` reste activé. **Interdit : `any`**, `@ts-ignore`, assertions `as` non justifiées.
+- Typer les données : `type Project = { id: string; title: string; ... }` et tableaux `as const` / `satisfies` quand pertinent.
+- Props de composants typées via `type Props = {...}`.
+- Imports via l'alias `@/` plutôt que des chemins relatifs profonds.
+
+### 6.4 Styles (Tailwind v4)
+- Utiliser les tokens de `globals.css` (`@theme`) plutôt que des valeurs hex en dur répétées. Toute nouvelle couleur d'accent devient une variable de thème.
+- Pas de CSS inline (`style={{}}`) sauf valeur réellement dynamique.
+- Mobile-first : classes de base pour mobile, puis `md:` / `lg:`.
+- Ordre des classes cohérent (layout → spacing → typo → couleurs → états/transitions).
+- Pas de classes de debug (`bg-red-500`, `test-debug`) dans un commit.
+
+### 6.5 Accessibilité (a11y)
+- HTML sémantique : un seul `<h1>` par page, hiérarchie de titres respectée, `<nav>`, `<main>`, `<section>`, `<article>`.
+- Tout bouton/lien icône-seule a un `aria-label`.
+- Contraste suffisant (WCAG AA) — attention aux gris `#333`/`#444` sur fond noir.
+- Navigation clavier fonctionnelle (focus visible, menu fermable avec `Échap`).
+- Respecter `prefers-reduced-motion` pour les animations.
+
+### 6.6 Performance & Green IT (cohérent avec le positionnement du portfolio)
+- Images optimisées (WebP/AVIF, dimensions adaptées), éviter `quality={100}`.
+- Minimiser le JavaScript client ; pas de librairie lourde pour un besoin trivial.
+- Une seule librairie d'icônes (`react-icons`) ; supprimer `lucide-react` si non utilisé.
+- Animations en `transform`/`opacity` uniquement.
+
+### 6.7 Sécurité
+- Voir section 4. En plus : pas de `dangerouslySetInnerHTML` ; domaines d'images distants listés explicitement dans `next.config.ts`.
+
+### 6.8 Contenu & langue
+- Interface **en français** (`lang="fr"`), ton professionnel. Code (noms de variables, composants) **en anglais**, commentaires en français acceptés.
+- Vérifier l'orthographe et les apostrophes typographiques dans le JSX (échapper ou utiliser `’`).
+
+### 6.9 Git & workflow
+- Avant chaque commit : `pnpm lint` et `pnpm build` passent.
+- Commits petits et atomiques, messages au format **Conventional Commits** : `feat:`, `fix:`, `refactor:`, `style:`, `chore:`, `docs:`.
+- Travailler sur une branche dédiée pour toute fonctionnalité ; `main` reste déployable.
+- Ne jamais committer `node_modules`, `.next`, `.pnpm-store*`, `.env*`.
+
+---
+
+## 7. Conventions de nommage
+
+- Composants : `PascalCase.tsx` (un composant par fichier, export par défaut).
+- Dossiers de routes : `kebab-case` en minuscules.
+- Données : `src/data/<sujet>.ts` (ex. `projects.ts`, `socials.ts`).
+- Utilitaires : `src/lib/<nom>.ts` en `camelCase`.
+- Composants UI réutilisables : `src/components/ui/` ; sections de page : `src/components/sections/`.

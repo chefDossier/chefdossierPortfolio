@@ -1,12 +1,22 @@
 "use client";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import Link from "next/link";
-import { FiMenu, FiGithub, FiLinkedin, FiInstagram, FiX, FiMessageCircle, FiMail } from 'react-icons/fi';
-import { FaTiktok, FaFacebook } from "react-icons/fa6";
 import Image from "next/image";
+import { FiMenu, FiX } from "react-icons/fi";
+import { SOCIALS } from "@/data/socials";
 
 export default function Navigation() {
   const [isSidebarOpen, setIsSidebarOpen] = useState(false);
+
+  // Fermeture du menu avec la touche Échap
+  useEffect(() => {
+    if (!isSidebarOpen) return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setIsSidebarOpen(false);
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, [isSidebarOpen]);
 
   const navItems = [
     { name: "Projets", href: "/projects", color: "text-[#00FF66]" },
@@ -35,7 +45,9 @@ export default function Navigation() {
           </Link>
 
           <button 
-            onClick={() => setIsSidebarOpen(true)} 
+            onClick={() => setIsSidebarOpen(true)}
+            aria-label="Ouvrir le menu"
+            aria-expanded={isSidebarOpen}
             className="p-2 text-black hover:bg-gray-100 rounded-lg transition-colors"
           >
             <FiMenu size={18} />
@@ -48,7 +60,7 @@ export default function Navigation() {
         <div className="h-full max-w-7xl mx-auto flex flex-col p-6 md:p-12">
           <div className="flex justify-between items-center w-full mb-20">
             <span className="text-[10px] font-black uppercase tracking-[0.5em] text-white/40">Menu</span>
-            <button onClick={() => setIsSidebarOpen(false)} className="p-2 hover:bg-white/10 rounded-full transition-colors">
+            <button onClick={() => setIsSidebarOpen(false)} aria-label="Fermer le menu" className="p-2 hover:bg-white/10 rounded-full transition-colors">
               <FiX size={24} className="text-white" />
             </button>
           </div>
@@ -68,14 +80,18 @@ export default function Navigation() {
 
           {/* Socials en blanc/gris pour contraste sur fond noir */}
           <div className="mt-auto flex flex-wrap gap-6 text-white/60">
-            <Link href="https://github.com" className="hover:text-white transition-colors"><FiGithub size={20} /></Link>
-            <Link href="https://linkedin.com" className="hover:text-white transition-colors"><FiLinkedin size={20} /></Link>
-            <Link href="mailto:mounirmohamed22@gmail.com" className="hover:text-white transition-colors"><FiMail size={20} /></Link>
-            <Link href="https://www.instagram.com/momounirchefdoss?igsh=YWJldjkyajBzOXFy" className="hover:text-white transition-colors"><FiInstagram size={20} /></Link>
-            <Link href="https://x.com/MounirKx" className="hover:text-white transition-colors"><FiX size={20} /></Link>
-            <Link href="https://wa.me/237657890993" className="hover:text-white transition-colors"><FiMessageCircle size={20} /></Link>
-            <Link href="https://www.facebook.com/mounir.chefdossier?mibextid=ZbWKwL" className="hover:text-white transition-colors"><FaFacebook size={20} /></Link>
-            <Link href="https://www.tiktok.com/@lifedesigne?_r=1&_t=ZS-9850e8cKBk0" className="hover:text-white transition-colors"><FaTiktok size={20} /></Link>
+            {SOCIALS.map(({ name, href, icon: Icon }) => (
+              <a
+                key={name}
+                href={href}
+                target={href.startsWith("http") ? "_blank" : undefined}
+                rel={href.startsWith("http") ? "noopener noreferrer" : undefined}
+                aria-label={name}
+                className="hover:text-white transition-colors"
+              >
+                <Icon size={20} />
+              </a>
+            ))}
           </div>
         </div>
       </div>
