@@ -1,7 +1,11 @@
 import Link from "next/link";
-import type { IconType } from "react-icons";
-import { FiArrowRight, FiLayers, FiMonitor, FiShield } from "react-icons/fi";
-import { getProject, type Project } from "@/data/projects";
+import { BrowserIllustration, LayersIllustration, ShieldIllustration } from "@/components/illustrations/ExpertiseIllustrations";
+import ButtonLink from "@/components/ui/ButtonLink";
+import Eyebrow from "@/components/ui/Eyebrow";
+import Frise from "@/components/ui/Frise";
+import OutlineText from "@/components/ui/OutlineText";
+import { TechPills } from "@/components/ui/TechPill";
+import { getProject, shortNameOf, type Project } from "@/data/projects";
 import { pageMetadata } from "@/lib/metadata";
 
 export const metadata = pageMetadata({
@@ -16,7 +20,9 @@ type Expertise = {
   title: string;
   description: string;
   tags: readonly string[];
-  icon: IconType;
+  Illustration: () => React.JSX.Element;
+  /** Fond du cadre de l'illustration. */
+  surface: string;
   /** Slugs de src/data/projects.ts qui prouvent cette expertise. */
   proof: readonly string[];
 };
@@ -28,7 +34,8 @@ const EXPERTISES: readonly Expertise[] = [
     description:
       "Des applications complètes, du frontend à l'API : authentification, rôles utilisateurs, paiements et portefeuille, notifications en temps réel, interface multilingue.",
     tags: ["Next.js", "React", "TypeScript", "Django REST", "PostgreSQL"],
-    icon: FiLayers,
+    Illustration: LayersIllustration,
+    surface: "bg-noir",
     proof: ["yutys"],
   },
   {
@@ -37,7 +44,8 @@ const EXPERTISES: readonly Expertise[] = [
     description:
       "Des sites rapides, responsives et soignés pour des entreprises, écoles et ONG : présentation de l'activité, formulaires de contact, dons, blog, contenus bilingues.",
     tags: ["Next.js", "React", "TypeScript", "Tailwind CSS", "Framer Motion"],
-    icon: FiMonitor,
+    Illustration: BrowserIllustration,
+    surface: "bg-framboise",
     proof: ["be-bright", "divine-care", "she-thrives", "world-changers"],
   },
   {
@@ -46,7 +54,8 @@ const EXPERTISES: readonly Expertise[] = [
     description:
       "Un code fiable et maintenable : typage strict, validation des données, tests automatisés, intégration continue, conteneurisation et déploiement.",
     tags: ["TypeScript strict", "Zod", "Vitest", "pytest", "GitHub Actions", "Docker"],
-    icon: FiShield,
+    Illustration: ShieldIllustration,
+    surface: "bg-biscuit",
     proof: ["yutys"],
   },
 ];
@@ -62,107 +71,84 @@ const proofProjects = (slugs: readonly string[]): Project[] =>
 
 export default function ExpertisePage() {
   return (
-    <div className="relative min-h-screen bg-black font-sans text-white selection:bg-[#FF0033]/20">
-      {/* HEADER */}
-      <header className="mx-auto max-w-7xl px-6 pb-24 pt-32 text-center">
-        <div className="flex flex-col items-center justify-center gap-6">
-          <div className="mb-8 flex items-center gap-4">
-            <div className="flex h-16 w-16 rotate-45 items-center justify-center bg-[#FF0033]">
-              <div className="h-8 w-8 -rotate-45 border-l-2 border-t-2 border-black" />
-            </div>
-            <h1 className="text-6xl font-bold tracking-tight">Expertise</h1>
+    <>
+      {/* ---------- EN-TÊTE ---------- */}
+      <section className="relative overflow-hidden bg-noir">
+        <OutlineText className="-bottom-[8%] -right-[2%] hidden text-[clamp(160px,24vw,340px)] md:block">SAVOIR-FAIRE</OutlineText>
+        <div className="relative mx-auto max-w-7xl px-5 pb-16 pt-16 md:px-12 md:pb-[104px] md:pt-24">
+          <div className="flex max-w-[860px] flex-col gap-[22px]">
+            <Eyebrow>Expertise · Next.js · React · Django</Eyebrow>
+            <h1 className="titre-display text-[clamp(64px,10vw,150px)] leading-[0.98]">
+              Du besoin
+              {/* Marge avant la 2e ligne : l'accent du « À » en Anton monte jusqu'à la ligne du dessus. */}
+              <span className="mt-[0.14em] block text-framboise">à la mise en ligne.</span>
+            </h1>
           </div>
-          <p className="text-[clamp(2rem,5vw,4rem)] font-light tracking-tighter text-white/90">
-            Du besoin à la <span className="text-[#FF0033]">mise en ligne.</span>
-          </p>
-        </div>
-        <p className="mt-12 text-sm font-light uppercase tracking-[0.2em] text-white/40">
-          Développement full-stack Next.js · React · Django
-        </p>
-      </header>
-
-      {/* EXPERTISES */}
-      {EXPERTISES.map((item, index) => {
-        const Icon = item.icon;
-        const reversed = index % 2 !== 0;
-        return (
-          <section
-            key={item.id}
-            className={`border-t border-[#FF0033]/10 py-24 ${reversed ? "bg-[#FF0033]/2" : ""}`}
-          >
-            <div className="mx-auto grid max-w-7xl grid-cols-1 items-center gap-16 px-6 lg:grid-cols-12">
-              <div className={`space-y-8 lg:col-span-7 ${reversed ? "lg:order-2" : ""}`}>
-                <span className="text-[10px] font-bold uppercase tracking-[0.3em] text-[#FF0033]">{item.id}</span>
-                <h2 className="text-5xl font-bold tracking-tighter">{item.title}</h2>
-                <p className="max-w-lg border-l-2 border-[#FF0033] pl-6 text-lg font-light leading-relaxed text-white/60">
-                  {item.description}
-                </p>
-                <ul className="flex flex-wrap gap-3 pl-6" aria-label="Technologies">
-                  {item.tags.map((tag) => (
-                    <li
-                      key={tag}
-                      className="rounded-sm border border-[#FF0033]/20 px-3 py-1 text-[10px] font-bold uppercase tracking-widest text-[#FF0033]/70"
-                    >
-                      {tag}
-                    </li>
-                  ))}
-                </ul>
-                <div className="space-y-3 pl-6">
-                  <p className="text-[10px] font-bold uppercase tracking-[0.3em] text-white/40">Voir en pratique</p>
-                  <ul className="flex flex-wrap gap-x-6 gap-y-2">
-                    {proofProjects(item.proof).map((project) => (
-                      <li key={project.slug}>
-                        <Link
-                          href={`/projects/${project.slug}`}
-                          className="inline-flex items-center gap-2 text-sm text-white/80 underline-offset-4 transition-colors hover:text-[#FF0033] hover:underline"
-                        >
-                          {project.name} <FiArrowRight size={12} />
-                        </Link>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-              </div>
-              <div
-                className={`flex aspect-square items-center justify-center border border-[#FF0033]/20 bg-[#FF0033]/5 lg:col-span-5 ${reversed ? "lg:order-1" : ""}`}
-              >
-                <Icon size={80} className="text-[#FF0033]" aria-hidden />
-              </div>
-            </div>
-          </section>
-        );
-      })}
-
-      {/* PROCESSUS */}
-      <section className="border-t border-[#FF0033]/10 py-24">
-        <div className="mx-auto max-w-5xl px-6 text-center">
-          <h2 className="mb-16 text-3xl font-bold">Ma méthode</h2>
-          <ol className="grid grid-cols-1 gap-8 md:grid-cols-3">
-            {PROCESS.map((step, i) => (
-              <li key={step.title} className="border border-[#FF0033]/10 p-8 text-left transition-colors hover:border-[#FF0033]/50">
-                <div className="mb-4 text-xl font-bold text-[#FF0033]">{String(i + 1).padStart(2, "0")}</div>
-                <h3 className="mb-3 text-sm font-bold uppercase tracking-widest">{step.title}</h3>
-                <p className="text-sm font-light leading-relaxed text-white/60">{step.desc}</p>
-              </li>
-            ))}
-          </ol>
         </div>
       </section>
 
-      {/* CTA FINAL */}
-      <div className="border-t border-[#FF0033]/10 py-40 text-center">
-        <div className="mx-auto max-w-2xl px-6">
-          <p className="mb-12 text-lg leading-relaxed text-white/60">
-            Un site ou une application à construire ? Parlons de votre projet.
-          </p>
-          <Link
-            href="/contact"
-            className="inline-flex items-center gap-4 border border-[#FF0033] px-12 py-6 text-xs font-bold uppercase tracking-[0.3em] text-[#FF0033] transition-colors duration-300 hover:bg-[#FF0033] hover:text-black"
-          >
-            Démarrer une collaboration <FiArrowRight size={16} />
-          </Link>
+      <Frise />
+
+      {/* ---------- 3 DOMAINES (blanc) ---------- */}
+      <section className="surface-claire bg-blanc text-noir">
+        <div className="mx-auto flex max-w-7xl flex-col gap-[clamp(64px,8vw,104px)] px-5 py-14 md:px-12 md:py-[clamp(64px,8vw,112px)]">
+          {EXPERTISES.map(({ id, title, description, tags, Illustration, surface, proof }, index) => (
+            <article key={id} className="flex flex-col items-center gap-10 lg:flex-row lg:gap-14">
+              <div
+                className={`flex aspect-[5/4] w-full min-w-0 items-center justify-center rounded-[28px] lg:flex-[1_1_360px] ${surface} ${
+                  index % 2 === 1 ? "lg:order-last" : ""
+                }`}
+              >
+                <Illustration />
+              </div>
+              <div className="flex min-w-0 flex-col gap-[18px] lg:flex-[1.3_1_440px]">
+                <span className="font-display text-[28px] leading-none text-framboise">{id}</span>
+                <h2 data-reveal className="titre-display text-[clamp(40px,4.4vw,64px)]">
+                  {title}
+                </h2>
+                <p className="text-[17px] leading-relaxed text-texte-blanc-2 md:text-lg">{description}</p>
+                <TechPills items={tags} tone="light" />
+                <div className="flex flex-wrap items-center gap-2.5 pt-1.5">
+                  <span className="text-[13px] font-bold uppercase tracking-[2px]">En pratique</span>
+                  {proofProjects(proof).map((p) => (
+                    <Link
+                      key={p.slug}
+                      href={`/projects/${p.slug}`}
+                      className="inline-flex items-center gap-2 rounded-full bg-noir px-4 py-2.5 text-sm font-semibold text-blanc transition-colors hover:bg-framboise"
+                    >
+                      {shortNameOf(p)} →
+                    </Link>
+                  ))}
+                </div>
+              </div>
+            </article>
+          ))}
         </div>
-      </div>
-    </div>
+      </section>
+
+      {/* ---------- MA MÉTHODE + APPEL (noir) ---------- */}
+      <section className="bg-noir">
+        <div className="mx-auto flex max-w-7xl flex-col gap-12 px-5 pb-14 pt-[clamp(72px,9vw,120px)] md:px-12">
+          <h2 data-reveal className="titre-display text-[clamp(48px,6vw,88px)]">
+            Ma méthode
+          </h2>
+          <ol className="grid grid-cols-1 gap-6 md:grid-cols-3">
+            {PROCESS.map((step, i) => (
+              <li key={step.title} className="flex flex-col gap-3.5 rounded-3xl bg-noir-2 p-8">
+                <span className="font-display text-[64px] leading-none text-rose">{String(i + 1).padStart(2, "0")}</span>
+                <h3 className="text-[22px] font-bold">{step.title}</h3>
+                <p className="text-base leading-relaxed text-texte-noir-2">{step.desc}</p>
+              </li>
+            ))}
+          </ol>
+          <div className="flex flex-wrap items-center justify-between gap-6 border-t border-blanc/[0.14] pt-10">
+            <p className="titre-display text-[clamp(36px,4vw,56px)] leading-none">Un site ou une app à construire ?</p>
+            <ButtonLink href="/contact" size="lg">
+              Démarrer un projet
+            </ButtonLink>
+          </div>
+        </div>
+      </section>
+    </>
   );
 }
