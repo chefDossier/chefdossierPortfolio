@@ -32,7 +32,7 @@ const personJsonLd = {
   alternateName: SITE.name,
   jobTitle: SITE.jobTitle,
   url: SITE.url,
-  image: `${SITE.url}/me.webp`,
+  image: `${SITE.url}/me/portrait_framboise.jpg`,
   sameAs: SOCIALS.filter((s) => s.href.startsWith("http")).map((s) => s.href),
 };
 

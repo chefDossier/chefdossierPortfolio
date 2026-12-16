@@ -9,11 +9,12 @@ export default function Eyebrow({
   className = "",
 }: {
   children: React.ReactNode;
-  tone?: "dark" | "light" | "neutral";
+  /** dark : sur fond noir (rose) · light : sur blanc (framboise) · neutral : gris sur noir · ink : noir sur biscuit. */
+  tone?: "dark" | "light" | "neutral" | "ink";
   as?: "span" | "p" | "h2";
   className?: string;
 }) {
-  const color = tone === "dark" ? "text-rose" : tone === "light" ? "text-framboise" : "text-texte-noir-3";
+  const color = { dark: "text-rose", light: "text-framboise", neutral: "text-texte-noir-3", ink: "text-noir" }[tone];
   return (
     <Tag className={`text-[13px] font-bold uppercase tracking-[2.5px] md:text-sm md:tracking-[3px] ${color} ${className}`}>
       {children}

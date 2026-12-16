@@ -47,14 +47,14 @@ export default function Home() {
                 ))}
               </ul>
               <div className="relative min-w-0 flex-1">
-                <div className="relative aspect-[4/4.4] max-h-[620px] w-full overflow-hidden rounded-[180px_180px_20px_20px] bg-noir-2 md:aspect-[4/5] md:rounded-[240px_240px_24px_24px]">
+                <div className="relative aspect-[4/4.4] max-h-[620px] w-full overflow-hidden rounded-[180px_180px_20px_20px] bg-framboise md:aspect-[4/5] md:rounded-[240px_240px_24px_24px]">
                   <Image
-                    src="/me.webp"
+                    src="/me/portrait_framboise.jpg"
                     alt="Portrait de Mounir"
                     fill
                     priority
                     sizes="(min-width: 1024px) 460px, 90vw"
-                    className="object-cover object-[50%_35%]"
+                    className="object-cover object-[50%_30%]"
                   />
                 </div>
                 <RoundBadge

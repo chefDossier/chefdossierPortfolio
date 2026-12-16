@@ -1,7 +1,8 @@
-import Link from "next/link";
-import { pageMetadata } from "@/lib/metadata";
 import Image from "next/image";
-import { FiArrowRight, FiCpu, FiCode, FiZap } from 'react-icons/fi';
+import CtaBanner from "@/components/ui/CtaBanner";
+import Eyebrow from "@/components/ui/Eyebrow";
+import Frise from "@/components/ui/Frise";
+import { pageMetadata } from "@/lib/metadata";
 
 export const metadata = pageMetadata({
   title: "À propos",
@@ -10,117 +11,133 @@ export const metadata = pageMetadata({
   path: "/about",
 });
 
-export default function AboutPage() {
-  const skills = [
-    {
-      id: "01",
-      category: "Frontend & Mobile",
-      items: ["React & Next.js", "TypeScript", "Tailwind CSS", "Flutter & React Native"],
-      icon: <FiCode size={80} />,
-    },
-    {
-      id: "02",
-      category: "Backend & API",
-      items: ["Django & Django REST", "Laravel", "Node.js", "API REST & temps réel"],
-      icon: <FiCpu size={80} />,
-    },
-    {
-      id: "03",
-      category: "Données & Qualité",
-      items: ["PostgreSQL & MySQL", "Tests (Vitest, pytest)", "CI/CD GitHub Actions", "Docker"],
-      icon: <FiZap size={80} />,
-    },
-  ];
+const SKILLS = [
+  { id: "01", category: "Frontend & Mobile", items: ["React & Next.js", "TypeScript", "Tailwind CSS", "Flutter & React Native"] },
+  { id: "02", category: "Backend & API", items: ["Django & Django REST", "Laravel", "Node.js", "API REST & temps réel"] },
+  { id: "03", category: "Données & Qualité", items: ["PostgreSQL & MySQL", "Tests (Vitest, pytest)", "CI/CD GitHub Actions", "Docker"] },
+] as const;
 
+type Etape = { period: string; title: string; detail: string };
+
+// Règle absolue (CLAUDE.md §7) : le poste actuel s'affiche sans nom d'entreprise.
+const EXPERIENCE: readonly Etape[] = [
+  { period: "2026 — Présent", title: "Full Stack Developer", detail: "Conception et développement d'applications web et mobiles full-stack." },
+  { period: "2024 — 2025", title: "Stagiaire développeur · Estuaire Emploi, Douala", detail: "Réalisation d'une plateforme de BTP et d'un site web." },
+  { period: "2023", title: "Stagiaire informaticien · Avenir Voyage, Bafoussam", detail: "Développement d'une plateforme de gestion des réservations." },
+];
+
+const FORMATION: readonly Etape[] = [
+  { period: "2024 — 2025", title: "Licence Pro Génie Logiciel", detail: "JFN Institute" },
+  { period: "2022 — 2024", title: "BTS Génie Logiciel", detail: "ISG / ISSAD Douala" },
+];
+
+function Parcours({ title, steps }: { title: string; steps: readonly Etape[] }) {
   return (
-    <div className="relative bg-[#000000] text-white min-h-screen font-sans selection:bg-[#FFD700]/20">
-      
-      {/* HEADER */}
-      <header className="max-w-7xl mx-auto px-6 pt-32 pb-24 text-center">
-        <div className="flex flex-col items-center justify-center gap-6">
-          <div className="flex items-center gap-4 mb-8">
-            <div className="w-16 h-16 bg-[#FFD700] flex items-center justify-center rotate-45">
-              <div className="w-8 h-8 border-t-2 border-l-2 border-black rotate-[-45deg]"></div>
-            </div>
-            <h1 className="text-6xl font-bold tracking-tight">À Propos</h1>
-          </div>
-          <h2 className="text-[clamp(2rem,5vw,4rem)] font-light tracking-tighter text-white/90">
-            L’Équilibre <span className="text-[#FFD700] italic font-serif">Technique.</span>
-          </h2>
-        </div>
-        <p className="text-white/40 text-sm font-light tracking-[0.2em] uppercase mt-12">
-          Engineering the future
-        </p>
-      </header>
+    <div className="flex min-w-0 flex-col">
+      <h2 data-reveal className="titre-display mb-6 text-[clamp(40px,4.4vw,60px)]">
+        {title}
+      </h2>
+      <ol>
+        {steps.map((step) => (
+          <li key={`${step.period}-${step.title}`} className="flex flex-wrap gap-x-6 gap-y-2 border-t border-blanc/[0.16] py-[22px]">
+            <span className="shrink-0 basis-[150px] text-[13px] font-bold uppercase tracking-[2px] text-rose">{step.period}</span>
+            <span className="flex min-w-0 flex-[1_1_220px] flex-col gap-1.5">
+              <span className="text-xl font-semibold">{step.title}</span>
+              <span className="text-texte-noir-2">{step.detail}</span>
+            </span>
+          </li>
+        ))}
+      </ol>
+    </div>
+  );
+}
 
-      {/* HERO SECTION */}
-      <section className="py-24 border-t border-[#FFD700]/10">
-        <div className="max-w-7xl mx-auto px-6 grid grid-cols-1 lg:grid-cols-12 gap-16 items-center">
-          <div className="lg:col-span-7 space-y-8">
-            <h2 className="text-5xl font-bold tracking-tighter">Mission.</h2>
-            <p className="text-white/60 text-lg leading-relaxed border-l-2 border-[#FFD700] pl-6 font-light max-w-lg italic">
-              « Ma mission est de prouver que l’intelligence artificielle la plus puissante peut aussi être la plus sobre. »
+export default function AboutPage() {
+  return (
+    <>
+      {/* ---------- EN-TÊTE (blanc) ---------- */}
+      <section className="surface-claire bg-blanc text-noir">
+        <div className="mx-auto flex max-w-7xl flex-wrap items-center gap-[clamp(32px,5vw,72px)] px-5 pb-[clamp(56px,8vw,112px)] pt-12 md:px-12 md:pt-[72px]">
+          <div className="flex min-w-0 flex-[1.3_1_520px] flex-col gap-6">
+            <Eyebrow tone="light">À propos</Eyebrow>
+            <h1 className="titre-display text-[clamp(56px,8.4vw,128px)] leading-[1.02]">
+              Bâtisseur de produits{" "}
+              {/* Marge : l'accent du « É » en Anton monte jusqu'à la ligne du dessus. */}
+              <span className="mt-[0.14em] block text-framboise">numériques.</span>
+            </h1>
+            <p className="max-w-[600px] text-[17px] leading-relaxed text-texte-blanc-2 md:text-[clamp(18px,1.6vw,21px)]">
+              Développeur full-stack, je conçois des produits de bout en bout : l&apos;interface, l&apos;API, la base de données,
+              jusqu&apos;à la mise en production. Je travaille depuis Douala.
             </p>
           </div>
-          <div className="lg:col-span-5 aspect-square border border-[#FFD700]/20 flex items-center justify-center bg-[#FFD700]/5 rotate-3">
-             <div className="relative w-full h-full p-4">
-                <Image src="/me.webp" alt="Portrait de Mounir" fill sizes="(min-width: 1024px) 40vw, 100vw" className="object-cover object-[50%_60%] grayscale hover:grayscale-0 transition-[filter] duration-700" />
-             </div>
+          <div className="relative min-w-0 flex-[1_1_340px]">
+            <div className="relative aspect-[4/5] overflow-hidden rounded-[24px_24px_220px_24px] bg-biscuit-clair">
+              <Image
+                src="/me/portrait_nb_detoure_web.webp"
+                alt="Portrait de Mounir"
+                fill
+                priority
+                sizes="(min-width: 1024px) 440px, 92vw"
+                className="object-cover object-bottom"
+              />
+            </div>
+            <span aria-hidden className="absolute -left-[22px] top-10 h-[60px] w-[60px] rotate-45 bg-framboise" />
           </div>
         </div>
       </section>
 
-      {/* SKILLS GRID */}
-      <section className="py-24 border-t border-[#FFD700]/10">
-        <div className="max-w-7xl mx-auto px-6 grid grid-cols-1 md:grid-cols-3 gap-8">
-          {skills.map((skill) => (
-            <div key={skill.id} className="p-10 border border-[#FFD700]/10 hover:border-[#FFD700]/50 transition-colors space-y-8">
-              <div className="text-[#FFD700]/80">{skill.icon}</div>
-              <h3 className="text-[10px] font-bold uppercase tracking-[0.3em] text-[#FFD700]">{skill.id}. {skill.category}</h3>
-              <ul className="space-y-3">
-                {skill.items.map((item, idx) => (
-                  <li key={idx} className="text-sm text-white/50">{item}</li>
-                ))}
-              </ul>
-            </div>
-          ))}
+      {/* ---------- MISSION (biscuit) ---------- */}
+      <section className="surface-claire bg-biscuit text-noir">
+        <div className="mx-auto flex max-w-7xl flex-wrap items-start gap-10 px-5 py-[clamp(56px,8vw,104px)] md:px-12">
+          <Eyebrow tone="ink" className="shrink-0 md:pt-3">
+            Mission
+          </Eyebrow>
+          <p data-reveal className="titre-display flex-[1_1_560px] text-[clamp(36px,4.6vw,66px)] leading-[1.16]">
+            Construire, depuis l&apos;Afrique, des produits numériques utiles, sobres et faits pour durer.
+          </p>
         </div>
       </section>
 
-      {/* TIMELINE */}
-      <section className="py-24 border-t border-[#FFD700]/10">
-        <div className="max-w-4xl mx-auto px-6 space-y-12">
-          {[
-            { year: "2026 — PRÉSENT", title: "Full Stack Developer", desc: "Conception et développement d'applications web et mobiles full-stack." },
-            { year: "2024 — 2025", title: "Licence Pro Génie Logiciel — JFN Institute", desc: "Approfondissement en architecture logicielle et développement d'applications." },
-            { year: "2024 — 2025", title: "Stagiaire développeur — Estuaire Emploi, Douala", desc: "Réalisation d'une plateforme de BTP et d'un site web." },
-            { year: "2023", title: "Stagiaire informaticien — Avenir Voyage, Bafoussam", desc: "Développement d'une plateforme de gestion des réservations." },
-            { year: "2022 — 2024", title: "BTS Génie Logiciel — ISG / ISSAD Douala", desc: "Fondamentaux du développement logiciel et des bases de données." }
-          ].map((item, i) => (
-            <div key={i} className="grid grid-cols-1 md:grid-cols-12 gap-8 border-t border-[#FFD700]/10 pt-12">
-              <div className="md:col-span-3 text-[10px] font-bold text-[#FFD700] tracking-[0.2em] uppercase">{item.year}</div>
-              <div className="md:col-span-9 space-y-2">
-                <h4 className="text-2xl font-light text-white">{item.title}</h4>
-                <p className="text-white/50 text-sm font-light max-w-xl">{item.desc}</p>
+      {/* ---------- COMPÉTENCES (blanc) ---------- */}
+      <section className="surface-claire bg-blanc text-noir">
+        <div className="mx-auto flex max-w-7xl flex-col gap-10 px-5 py-[clamp(64px,9vw,120px)] md:px-12">
+          <h2 data-reveal className="titre-display text-[clamp(44px,5vw,72px)]">
+            Compétences
+          </h2>
+          <div className="grid grid-cols-1 gap-10 md:grid-cols-3">
+            {SKILLS.map((skill) => (
+              <div key={skill.id} className="flex flex-col">
+                <h3 className="pb-3 text-[13px] font-bold uppercase tracking-[2px] text-framboise">
+                  {skill.id} · {skill.category}
+                </h3>
+                <ul>
+                  {skill.items.map((item) => (
+                    <li key={item} className="border-t border-noir/[0.14] py-2 text-base">
+                      {item}
+                    </li>
+                  ))}
+                </ul>
               </div>
-            </div>
-          ))}
+            ))}
+          </div>
         </div>
       </section>
 
-      {/* CTA FINAL */}
-      <div className="py-40 text-center border-t border-[#FFD700]/10">
-         <div className="max-w-2xl mx-auto px-6">
-            <h2 className="text-3xl md:text-5xl font-light tracking-tighter text-white mb-12">
-              Construisons ensemble une<br/>
-              <span className="italic text-[#FFD700] font-serif">ingénierie responsable.</span>
-            </h2>
-            <Link href="/contact" 
-                  className="inline-flex items-center gap-4 text-xs font-bold uppercase tracking-[0.3em] py-6 px-12 border border-[#FFD700] text-[#FFD700] hover:bg-[#FFD700] hover:text-black transition-colors duration-300">
-              Démarrer un projet <FiArrowRight size={16} />
-            </Link>
-         </div>
-      </div>
-    </div>
+      <Frise />
+
+      {/* ---------- PARCOURS (noir) ---------- */}
+      <section className="bg-noir">
+        <div className="mx-auto flex max-w-7xl flex-wrap gap-14 px-5 pt-[clamp(64px,9vw,120px)] md:px-12">
+          <div className="min-w-0 flex-[1_1_480px]">
+            <Parcours title="Expérience" steps={EXPERIENCE} />
+          </div>
+          <div className="min-w-0 flex-[1_1_380px]">
+            <Parcours title="Formation" steps={FORMATION} />
+          </div>
+        </div>
+      </section>
+
+      <CtaBanner line1="Construisons" line2="ensemble." />
+    </>
   );
 }
