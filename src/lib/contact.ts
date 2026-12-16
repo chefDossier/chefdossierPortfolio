@@ -3,6 +3,14 @@
 export const PROJECT_TYPES = ["Site vitrine", "Application web", "Refonte d'un site existant", "Autre"] as const;
 export type ProjectType = (typeof PROJECT_TYPES)[number];
 
+/** Tournure de chaque type dans la phrase du formulaire (« J'aimerais un site vitrine »). La valeur envoyée reste le type. */
+export const PROJECT_TYPE_PHRASES: Record<ProjectType, string> = {
+  "Site vitrine": "un site vitrine",
+  "Application web": "une application web",
+  "Refonte d'un site existant": "la refonte de mon site",
+  Autre: "autre chose",
+};
+
 export type ContactField = "name" | "email" | "projectType" | "message";
 
 export type ContactInput = {

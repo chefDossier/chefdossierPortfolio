@@ -6,15 +6,21 @@ export type ProjectCategory = "app" | "client";
 export type Project = {
   slug: string;
   name: string;
+  /** Nom court pour les liens compacts (« Be Bright »). Par défaut : name. */
+  shortName?: string;
   category: ProjectCategory;
   /** Client pour qui le projet a été réalisé (réalisations clients uniquement). */
   client?: string;
+  /** Structure qui porte le projet (« Réalisé par … »), pour les projets qui ne sont pas des commandes clients. */
+  studio?: string;
   sector: string;
   tagline: string;
   description: string;
   role: string;
   highlights: readonly string[];
   stack: readonly string[];
+  /** Sélection courte de la stack, pour les cartes de mise en avant (sinon : 4 premières technos). */
+  keyStack?: readonly string[];
   liveUrl?: string;
   repoUrl?: string;
   /** Capture d'écran 1440×900 en WebP, servie depuis public/ (ex. "/projects/yutys.webp"). */
@@ -27,6 +33,7 @@ export const PROJECTS: readonly Project[] = [
     slug: "yutys",
     name: "Yutys",
     category: "app",
+    studio: "Yiafri",
     sector: "Food-tech · Marketplace",
     tagline: "Plateforme internationale de repas faits maison, multi-devises.",
     description:
@@ -41,6 +48,7 @@ export const PROJECTS: readonly Project[] = [
       "Backend Django REST découpé en 9 applications, conteneurisé avec Docker",
     ],
     stack: ["Next.js 16", "TypeScript", "TanStack Query", "Zustand", "Zod", "Django REST", "PostgreSQL", "Channels", "Celery", "Redis", "Docker"],
+    keyStack: ["Next.js 16", "Django REST", "PostgreSQL", "Channels", "Docker"],
     liveUrl: "https://yutysfrontend.vercel.app",
     image: "/projects/yutys.webp",
   },
@@ -49,6 +57,7 @@ export const PROJECTS: readonly Project[] = [
   {
     slug: "be-bright",
     name: "Be Bright Bilingual Academy",
+    shortName: "Be Bright",
     category: "client",
     client: "Be Bright Bilingual Academy",
     sector: "Éducation",
@@ -64,6 +73,7 @@ export const PROJECTS: readonly Project[] = [
   {
     slug: "divine-care",
     name: "Divine Care Foundation",
+    shortName: "Divine Care",
     category: "client",
     client: "Divine Care Foundation",
     sector: "ONG · Humanitaire",
@@ -79,6 +89,7 @@ export const PROJECTS: readonly Project[] = [
   {
     slug: "she-thrives",
     name: "SHE thrives International",
+    shortName: "SHE thrives",
     category: "client",
     client: "SHE thrives International",
     sector: "ONG · Autonomisation des femmes",
@@ -94,6 +105,7 @@ export const PROJECTS: readonly Project[] = [
   {
     slug: "sidess",
     name: "Sidess Luxury Shop",
+    shortName: "Sidess",
     category: "client",
     client: "Sidess Luxury Shop",
     sector: "E-commerce · Parfumerie",
@@ -109,6 +121,7 @@ export const PROJECTS: readonly Project[] = [
   {
     slug: "world-changers",
     name: "World Changers & Co",
+    shortName: "World Changers",
     category: "client",
     client: "World Changers & Co Sarl",
     sector: "Services · Placement de personnel",
@@ -124,6 +137,7 @@ export const PROJECTS: readonly Project[] = [
   {
     slug: "greencycle",
     name: "GreenCycle Cameroon",
+    shortName: "GreenCycle",
     category: "client",
     client: "GreenCycle Cameroon Ltd",
     sector: "Économie circulaire · Recyclage",
@@ -149,6 +163,12 @@ export const PROJECTS: readonly Project[] = [
     image: "/projects/yiafri.webp",
   },
 ];
+
+/** Technos à afficher sur une carte de mise en avant. */
+export const keyStackOf = (p: Project): readonly string[] => p.keyStack ?? p.stack.slice(0, 4);
+
+/** Nom court du projet, pour les liens compacts. */
+export const shortNameOf = (p: Project): string => p.shortName ?? p.name;
 
 export const getProject = (slug: string): Project | undefined => PROJECTS.find((p) => p.slug === slug);
 

@@ -14,7 +14,7 @@ Site vitrine statique, en **français**, sans backend ni base de données.
 | Langage | **TypeScript 5**, mode `strict` |
 | Styles | **Tailwind CSS v4** via `@tailwindcss/postcss` (config CSS-first dans `globals.css`, pas de `tailwind.config.js`) |
 | Icônes | `react-icons` (`fi`, `fa`, `fa6`) — seule librairie d'icônes |
-| Polices | Geist / Geist Mono via `next/font/google` |
+| Polices | Geist (texte) et Anton (titres, une graisse) via `next/font/google`, auto-hébergées |
 | Lint | ESLint 9 (flat config) + `eslint-config-next` (core-web-vitals + typescript) |
 | Gestionnaire de paquets | **pnpm** (`pnpm-lock.yaml`) — ne pas utiliser npm/yarn |
 | Alias d'import | `@/*` → `./src/*` |
@@ -36,39 +36,43 @@ La CI GitHub Actions (`.github/workflows/ci.yml`) lance `pnpm install --frozen-l
 ```
 src/
   app/
-    layout.tsx          # Layout racine : <html lang="fr">, Navigation + <main> scrollable + Footer
-    globals.css         # Tailwind v4, variables CSS, @theme, classes utilitaires custom
-    page.tsx            # Accueil : hero + 3 cartes (À propos / Projets / Expertise) + carte contact
-    about/page.tsx      # À propos : mission, compétences, timeline, CTA — couleur #FFD700 (or)
-    expertise/page.tsx  # Expertise : 3 domaines, processus, CTA — couleur #FF0033 (rouge)
-    projects/page.tsx   # Projets : liste « Applications » + « Réalisations clients » — couleur #00FF66 (vert)
-    projects/[slug]/page.tsx  # Fiche détaillée d'un projet (générée statiquement depuis src/data/projects.ts)
-    projects/[slug]/opengraph-image.tsx  # Image d'aperçu de partage par projet (générée au build)
-    opengraph-image.tsx # Image d'aperçu de partage par défaut (1200×630, générée au build)
-    sitemap.ts · robots.ts  # sitemap.xml (pages + projets) et robots.txt
+    layout.tsx          # <html lang="fr">, polices Geist + Anton, <main> qui défile (Navigation + page + Footer), RevealObserver, JSON-LD
+    globals.css         # Tokens « Le Bâtisseur » (@theme), base, classes du design system (@layer components)
+    page.tsx            # Accueil : héros (portrait en arche + badge), manifeste, Yutys, 3 clients, chiffres, appel final
+    projects/page.tsx   # Projets : application phare (carte noire) + grille des sites clients
+    projects/[slug]/page.tsx · opengraph-image.tsx  # Fiche projet (gabarit unique) + image de partage par projet
+    expertise/page.tsx  # 3 domaines avec illustrations SVG, « Ma méthode », appel final
+    about/page.tsx      # À propos (en-tête clair) : portrait détouré, mission, compétences, expérience / formation
+    contact/page.tsx · actions.ts  # Formulaire « phrase à compléter » + Server Action (API REST Resend, sans SDK)
+    ce-site/page.tsx    # « Comment ce site est construit » : mesures, pratiques, limites, méthode
+    not-found.tsx       # Page 404
+    opengraph-image.tsx # Image de partage par défaut (1200×630, générée au build)
+    icon.svg · apple-icon.png  # Favicon (monogramme) et icône iPhone
+    sitemap.ts · robots.ts
   components/
-    navigation/Navigation.tsx  # "use client" — header blanc + menu plein écran noir
-    navigation/Footer.tsx      # Footer : CTA "Let's Build", réseaux sociaux
+    navigation/Navigation.tsx  # "use client" — barre en pilule ≥ 1024 px, menu plein écran en dessous ; LIGHT_PAGES = en-tête clair
+    navigation/Footer.tsx      # Réseaux, © année · Douala, lien écoconception
+    ui/                        # Composants du design system (voir §3)
+    illustrations/ExpertiseIllustrations.tsx  # 3 SVG inline de la page Expertise
+    contact/ContactForm.tsx    # "use client" : phrase à compléter, useActionState + startTransition, honeypot + délai
+    og/OgParts.tsx             # Logo vectoriel et frise pour les images de partage
   data/
-    socials.ts          # SOURCE UNIQUE : liens sociaux (SOCIALS), CONTACT_EMAIL, CONTACT_MAILTO
-    projects.ts         # SOURCE UNIQUE : projets (PROJECTS). Ajouter un projet = ajouter un objet ici
-  config/site.ts        # SOURCE UNIQUE : URL du site (NEXT_PUBLIC_SITE_URL), nom, titre, description
-  lib/metadata.ts       # pageMetadata() : métadonnées complètes d'une page ; excerpt() : description tronquée au mot
-  data/sustainability.ts # Mesures d'écoconception affichées sur /ce-site (poids, requêtes, CO2e, pratiques, limites)
-  app/ce-site/page.tsx  # « Comment ce site est construit » : chiffres mesurés, pratiques, limites, méthode
-  lib/contact.ts        # Formulaire de contact : types, limites, validateContact() (pur, sans framework)
-  app/contact/page.tsx · actions.ts  # Page /contact + Server Action sendContactMessage (envoi via l'API REST Resend, sans SDK)
-  components/contact/ContactForm.tsx # "use client" : useActionState, envoi via startTransition (pas de reset), honeypot + délai anti-robot
-scripts/measure-weight.mjs  # Mesure du poids des pages via Chrome (sans dépendance) → mettre à jour data/sustainability.ts
-public/                 # logo.png (64 px), me.webp (portrait recadré, sans texte superposé)
-  projects/             # Captures des projets : <slug>.webp, 1440×900, WebP qualité 80 (référencées par `image` dans projects.ts)
+    projects.ts         # SOURCE UNIQUE des projets (shortName, keyStack, studio, client, image…)
+    socials.ts          # SOURCE UNIQUE : réseaux (SOCIALS, avec abréviations IN/GH/IG/WA), CONTACT_EMAIL
+    sustainability.ts   # Mesures affichées sur /ce-site et sur l'accueil (poids, CO2e, Lighthouse, pratiques, limites)
+  config/site.ts        # URL du site, nom court / complet, titre, description
+  lib/metadata.ts       # pageMetadata(), excerpt()
+  lib/contact.ts        # Types, limites, PROJECT_TYPE_PHRASES, validateContact() (pur)
+assets/brand/           # Fichiers sources du logo et du monogramme (SVG + PNG), non servis
+scripts/measure-weight.mjs  # Mesure du poids des pages via Chrome → mettre à jour data/sustainability.ts
+public/
+  me/                   # portrait_framboise.jpg (accueil, JSON-LD) · portrait_nb_detoure_web.webp (À propos, fond transparent)
+  projects/             # Captures des projets : <slug>.webp, 1440×900 (référencées par `image` dans projects.ts)
 ```
 
 ### Particularités de layout
-- Le `body` est en `overflow: hidden` ; **le scroll se fait dans `<main>`** (`custom-scroll`). Tout nouveau contenu doit vivre dans ce conteneur.
-- Header `sticky`, z-index 60 ; menu latéral z-index 100.
-
----
+- Le `body` est en `overflow: hidden` ; **le scroll se fait dans `<main>`** (`custom-scroll`), qui contient aussi l'en-tête (il défile avec la page) et le pied de page.
+- Tout effet lié au défilement observe `<main>` (cf. `RevealObserver`), jamais `window`.
 
 ### Variables d'environnement
 Documentées dans `.env.example` (seul fichier `.env*` commité). En production, à définir dans Vercel.
@@ -80,19 +84,23 @@ Tous les boutons d'appel à l'action (« Démarrer un projet », « Discutons-en
 
 ---
 
-## 3. Design system (identité visuelle)
+## 3. Design system « Le Bâtisseur » (redesign 2026-12, branche `redesign`)
 
-- **Fond** : noir (`#000` / `--background: #050505`), texte clair (`--foreground: #f9fafb`).
-- **Une couleur d'accent par section** — à respecter strictement :
-  - Accueil : bleu `#0066FF`
-  - Projets : vert `#00FF66`
-  - Expertise : rouge `#FF0033`
-  - À propos : or `#FFD700`
-  - Contact : bleu `#0066FF` · Ce site (écoconception) : émeraude `#10B981`
-- **Motif signature** : losange (carré `rotate-45` de la couleur d'accent avec un chevron noir) à côté du `<h1>` de chaque page.
-- **Gabarit de page** : header centré (`pt-32 pb-24`) → sections séparées par `border-t border-[accent]/10` → grille `lg:grid-cols-12` (texte 7 / visuel 5, alternance gauche/droite) → CTA final `mailto:`.
-- **Typographie** : titres `font-black`/`font-bold` + `tracking-tighter` ; micro-labels `text-[10px] uppercase tracking-[0.3em] font-bold`.
-- `globals.css` ne contient que la base (couleurs, police Geist, défilement `.custom-scroll`) et la règle `prefers-reduced-motion`. Pas de CSS mort : supprimer toute classe custom qui n'est plus utilisée.
+Références : `DESIGN_BRIEF.md` (état des lieux), `design/PROMPT_IMPLEMENTATION.md` (brief du designer), `design/maquettes/*.dc.html` (maquettes, à ouvrir dans un navigateur ; références visuelles, pas du code à copier).
+
+- **Une seule identité** : plus de couleur par section. Fonds alternés noir / blanc, bandeaux biscuit, **frise de losanges framboise** à chaque passage noir → blanc.
+- **Tokens** : tous dans `src/app/globals.css` (bloc `@theme`) → utilitaires `bg-noir`, `text-framboise`, `border-blanc/20`… **Jamais de couleur hexadécimale en dur dans un composant** (sauf survols ponctuels documentés).
+  - `noir #0E0D0D` (fond), `noir-2 #1E1B1B` (cartes sur noir), `noir-3 #171515` (barre des cadres), `noir-4 #2A2626` (fond d'image sur noir), `blanc #FFFFFF`
+  - `framboise #CD0043` (marque : boutons, grands titres, frise), `rose #FF8AAE` (petits libellés sur noir), `biscuit #FBCB9A`, `biscuit-clair #FCE7D2`, `vert-etat #2F6B2F` (badge « En ligne » sur blanc)
+  - Textes secondaires : `texte-noir-2 #E9E4E1`, `texte-noir-3 #B5ADA8` (sur noir) ; `texte-blanc-2 #5B4D47` (sur blanc/biscuit)
+- **Contrastes** : texte toujours blanc sur framboise ; framboise en texte autorisée sur blanc, et sur noir seulement ≥ 24 px ; en petit sur noir → rose ; sur biscuit → noir. **Aucun texte < 13 px.**
+- **Polices** : Geist (texte, interface) ; **Anton** (`font-display`, une graisse, ~12 Ko) pour titres, nom, chiffres, toujours en MAJUSCULES via la classe `.titre-display` (interligne ≥ 0,95 à cause des accents).
+- **Formes** : boutons et étiquettes en pilule ; cartes 24-28 px ; images 16 px ; cadres de navigateur 14-16 px ; portrait en arche.
+- **Composants partagés** (`src/components/ui/`) : `Logo`, `Frise`, `OutlineText` (grand texte en contour décoratif), `RoundBadge`, `BrowserFrame`, `PhoneFrame` (ne rend rien sans capture), `ButtonLink` (primary / light / outline / dark), `TechPill(s)`, `Eyebrow` (sur-titre), `DiamondList`, `CtaBanner`, `RevealObserver` (seul composant d'animation au scroll, monté dans le layout).
+- **En-tête** (`Navigation`) : défile avec la page (il est dans `<main>`), fond noir sauf pages listées dans `LIGHT_PAGES` (fond blanc). Barre en pilule ≥ 1024 px, bouton rond + menu plein écran en dessous.
+- **Animations** : CSS uniquement, jouées une fois, aucune librairie. Classes `.entree` (nom du héros), `.soulever` (survol cartes/cadres), `.badge-tourne`, et `data-reveal` (apparition au scroll, gérée par `RevealObserver` avec `<main>` comme racine). Pas de boucle, pas de flou, pas de parallaxe. Tout est neutralisé par `prefers-reduced-motion`.
+- **Focus clavier** : `outline 3px` rose sur fond noir, framboise sur fond clair (ajouter la classe `surface-claire` aux sections blanches ou biscuit).
+- **Couches CSS** : les classes du design system sont dans `@layer components` pour que les utilitaires Tailwind puissent les surcharger. Pas de CSS mort.
 
 ---
 
@@ -114,10 +122,10 @@ Règles impératives :
 
 | Fichier | Problème |
 |---|---|
-| `globals.css` | `@source "../src"` redondant |
-| `app/about/page.tsx` | timeline en données inline dans le JSX ; citation « Mission » encore centrée sur l'IA |
-| `public/me.webp` | photo provisoire (recadrage d'un post réseau social, basse résolution) → à remplacer par un vrai portrait pro. Bouton « Télécharger CV » retiré en attendant un CV PDF **sans les numéros des références** |
-| Global | README = template par défaut ; design général à revoir (décision 2026-12-16) |
+| `data/sustainability.ts` | `LIGHTHOUSE = null` depuis le redesign : relancer PageSpeed Insights (mobile) sur la version en ligne et renseigner les 4 scores. Re-mesurer aussi les poids **en production** après la fusion (les valeurs actuelles viennent du build servi en local, écart constaté ≈ 1 Ko). |
+| `app/page.tsx` | Accueil à +33 Ko par rapport à l'ancien design (budget du brief : +30 Ko) : Anton 12 Ko, portrait 8 Ko, capture Yutys 9 Ko. |
+| `PhoneFrame` | prévu pour une capture mobile de Yutys, masqué tant qu'elle n'existe pas. |
+| Global | README = template par défaut ; pas de CV PDF (en attente d'une version **sans les numéros des références**). |
 
 ---
 
@@ -166,7 +174,9 @@ Règles impératives :
 - Toute évolution notable (nouvelle dépendance, nouvelle image lourde, nouvelle police) : re-mesurer avec `scripts/measure-weight.mjs` et mettre à jour `src/data/sustainability.ts` (les chiffres de /ce-site doivent rester vrais).
 - Animations en `transform`/`opacity` uniquement ; transitions ciblées (`transition-colors`, `transition-[filter]`), jamais `transition-all`.
 - Pas de `backdrop-blur` ni de flou lourd (coûteux au rendu, surtout sur un en-tête fixe).
-- Une seule police (Geist via `next/font`, auto-hébergée) : n'en charger aucune autre sans usage réel.
+- Deux polices seulement (Geist + Anton, via `next/font`, auto-hébergées, Anton en une seule graisse) : n'en ajouter aucune autre.
+- **Images** : toujours `next/image` avec un `sizes` en **pixels** (pas en `vw`), sinon Next ignore les tailles intermédiaires 480/576 px de `next.config.ts` et sert du 640 px. `quality={60}` pour les captures et portraits (qualités autorisées : 60 et 75).
+- **Accents en Anton** : les capitales accentuées (É, À, Ê…) montent très haut. Un titre Anton sur plusieurs lignes dont une ligne peut commencer par une capitale accentuée doit avoir un interligne ≥ 1,1 (ou une marge `mt-[0.14em]` sur la ligne concernée).
 
 ### 6.7 Sécurité
 - Voir section 4. En plus : pas de `dangerouslySetInnerHTML`, sauf l'unique exception du JSON-LD « Person » dans `layout.tsx` (JSON statique, `<` échappé) ; domaines d'images distants listés explicitement dans `next.config.ts`.
@@ -186,7 +196,10 @@ Règles impératives :
 ## 7. Décisions de contenu (validées par Mounir le 2026-12-16)
 
 - **Formation** : s'arrête à la **Licence Pro génie logiciel** (JFN Institute, 2024-2025). **Aucun Master** : ne jamais mentionner « Master IA ».
-- **Mankis (2026)** : intitulé = **Full Stack developer** (pas « stagiaire », pas « Software Engineer Intern »).
+- **RÈGLE ABSOLUE — employeur actuel** : ne jamais mentionner le nom de l'employeur actuel, nulle part (pages, données, métadonnées, docs, maquettes, messages de commit). Le parcours affiche seulement « 2026 — Présent · Full Stack Developer », sans nom d'entreprise.
+- **Yutys** : projet de **Yiafri**, pas un produit personnel de Mounir. Dire « l'application que je développe », jamais « mon produit » ni « créateur de Yutys ». La fiche affiche « Réalisé par Yiafri » (champ `studio`).
+- **Yiafri** est l'entreprise de Mounir, en préparation : rester **discret**, ne jamais ajouter de détails sur Yiafri (activité, clients, chiffres, projets) au-delà de ce qui est déjà publié.
+- **Positionnement de marque** : « Développeur full-stack · Entrepreneur » (le mot « entrepreneur » est voulu).
 - **Positionnement** : développeur **full-stack Next.js / Django** en premier ; IA et Green IT comme orientation, pas comme expertise principale sans projet pour le prouver.
 - **Projets à montrer** : be-bright, divine_care, green_cycle, parfume_Store, et tous les autres projets personnels (yutys, shethrives-global, world-changers, yiafri).
 - **Projets à NE JAMAIS montrer** : tout ce qui concerne **Helep**, **Nexora** (NEXORA, nexora-web, nexora_dashboard) et les **dashboards / panneaux d'admin** (ex. Helep_Admin_PanelV2). Ni **Fiest**, ni **Monya Industrie**, ni **Jet Hotel** (retirés le 2026-12-16), ni **Ads Aura**, ni **Alpixn**.

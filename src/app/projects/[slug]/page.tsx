@@ -1,8 +1,13 @@
 import type { Metadata } from "next";
-import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { FiArrowLeft, FiArrowRight, FiArrowUpRight, FiGithub } from "react-icons/fi";
+import { FiArrowLeft, FiArrowRight } from "react-icons/fi";
+import BrowserFrame from "@/components/ui/BrowserFrame";
+import ButtonLink from "@/components/ui/ButtonLink";
+import DiamondList from "@/components/ui/DiamondList";
+import Eyebrow from "@/components/ui/Eyebrow";
+import Frise from "@/components/ui/Frise";
+import { TechPills } from "@/components/ui/TechPill";
 import { PROJECTS, getProject } from "@/data/projects";
 import { excerpt, pageMetadata } from "@/lib/metadata";
 
@@ -24,129 +29,134 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   });
 }
 
+/** Taille du nom géant selon sa longueur : « YUTYS » en très grand, les noms longs sur 2-3 lignes maximum. */
+const titleSize = (name: string) =>
+  name.length <= 8
+    ? "text-[clamp(96px,14vw,210px)] leading-[0.85]"
+    : name.length <= 16
+      ? "text-[clamp(72px,10vw,150px)] leading-[0.9]"
+      : "text-[clamp(56px,7.5vw,112px)] leading-[0.95]";
+
 export default async function ProjectPage({ params }: Props) {
   const project = getProject((await params).slug);
   if (!project) notFound();
 
+  const index = PROJECTS.indexOf(project);
+  const next = PROJECTS[(index + 1) % PROJECTS.length];
+
   return (
-    <div className="relative min-h-screen bg-black font-sans text-white selection:bg-[#00FF66]/20">
-      <div className="mx-auto max-w-7xl px-6 pt-16">
-        <Link
-          href="/projects"
-          className="inline-flex items-center gap-2 text-[11px] font-bold uppercase tracking-widest text-white/50 transition-colors hover:text-[#00FF66]"
-        >
-          <FiArrowLeft size={14} /> Tous les projets
-        </Link>
-      </div>
+    <>
+      {/* ---------- EN-TÊTE + CAPTURE (noir) ---------- */}
+      <section className="relative bg-noir">
+        <div className="mx-auto max-w-7xl px-5 md:px-12">
+          <Link
+            href="/projects"
+            className="mt-12 inline-flex items-center gap-2 text-[15px] font-medium text-texte-noir-3 transition-colors hover:text-blanc md:mt-16"
+          >
+            <FiArrowLeft aria-hidden /> Tous les projets
+          </Link>
 
-      {/* HEADER */}
-      <header className="mx-auto max-w-7xl px-6 pb-24 pt-20">
-        <span className="text-[10px] font-bold uppercase tracking-[0.3em] text-[#00FF66]">
-          {project.category === "app" ? "Application" : "Réalisation client"} · {project.sector}
-        </span>
-        <h1 className="mt-6 text-[clamp(3rem,8vw,6rem)] font-bold leading-none tracking-tighter">{project.name}</h1>
-        <p className="mt-8 max-w-2xl text-xl font-light text-white/70">{project.tagline}</p>
-        {project.client && (
-          <p className="mt-4 text-sm text-white/40">
-            Réalisé pour <span className="text-white/80">{project.client}</span>
-          </p>
-        )}
-
-        {(project.liveUrl || project.repoUrl) && (
-          <div className="mt-12 flex flex-wrap gap-4">
-            {project.liveUrl && (
-              <a
-                href={project.liveUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-3 bg-[#00FF66] px-8 py-4 text-[11px] font-bold uppercase tracking-[0.2em] text-black transition-colors hover:bg-white"
-              >
-                Voir le site <FiArrowUpRight size={14} />
-              </a>
-            )}
-            {project.repoUrl && (
-              <a
-                href={project.repoUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-3 border border-[#00FF66]/40 px-8 py-4 text-[11px] font-bold uppercase tracking-[0.2em] text-[#00FF66] transition-colors hover:border-[#00FF66]"
-              >
-                <FiGithub size={14} /> Code source
-              </a>
+          <div className="flex flex-wrap items-end justify-between gap-8 pb-14 pt-5">
+            <div className="flex min-w-0 flex-[1_1_560px] flex-col gap-[18px]">
+              <Eyebrow>
+                {project.category === "app" ? "Application" : "Réalisation client"} · {project.sector}
+              </Eyebrow>
+              <h1 className={`titre-display break-words ${titleSize(project.name)}`}>{project.name}</h1>
+              <p className="max-w-[620px] text-[19px] leading-[1.45] text-texte-noir-2 md:text-[clamp(19px,1.8vw,24px)]">
+                {project.tagline}
+              </p>
+              {project.studio && (
+                <p className="text-[15px] text-texte-noir-3">
+                  Réalisé par <span className="font-semibold text-blanc">{project.studio}</span>
+                </p>
+              )}
+              {project.client && project.client !== project.name && (
+                <p className="text-[15px] text-texte-noir-3">
+                  Réalisé pour <span className="font-semibold text-blanc">{project.client}</span>
+                </p>
+              )}
+            </div>
+            {(project.liveUrl || project.repoUrl) && (
+              <div className="flex flex-wrap gap-3">
+                {project.liveUrl && (
+                  <ButtonLink href={project.liveUrl} arrow="external">
+                    Voir le site
+                  </ButtonLink>
+                )}
+                {project.repoUrl && (
+                  <ButtonLink href={project.repoUrl} variant="outline" arrow="external">
+                    Code source
+                  </ButtonLink>
+                )}
+              </div>
             )}
           </div>
-        )}
-      </header>
 
-      {project.image && (
-        <div className="mx-auto max-w-7xl px-6 pb-24">
-          <div className="relative aspect-[16/10] overflow-hidden border border-[#00FF66]/20">
-            <Image
-              src={project.image}
-              alt={`Page d'accueil du site ${project.name}`}
-              fill
-              priority
-              sizes="(min-width: 1280px) 1232px, 100vw"
-              className="object-cover object-top"
-            />
-          </div>
+          {project.image && (
+            <div className="relative pb-12 md:pb-[72px]">
+              {/* Formes décoratives en CSS (proportions conservées quelle que soit la taille de la capture) */}
+              <span aria-hidden className="absolute -top-6 right-0 hidden h-28 w-28 rounded-full border-[12px] border-framboise md:block" />
+              <span aria-hidden className="absolute bottom-10 left-1 hidden h-14 w-14 rotate-45 bg-biscuit md:block" />
+              <BrowserFrame
+                src={project.image}
+                alt={`Page d'accueil du site ${project.name}`}
+                sizes="(min-width: 1280px) 1060px, 90vw"
+                priority
+                className="relative md:mx-[6%]"
+              />
+            </div>
+          )}
         </div>
-      )}
+      </section>
 
-      {/* CONTENU */}
-      <section className="border-t border-[#00FF66]/10 py-24">
-        <div className="mx-auto grid max-w-7xl grid-cols-1 gap-16 px-6 lg:grid-cols-12">
-          <div className="space-y-16 lg:col-span-7">
-            <div className="space-y-6">
-              <h2 className="text-[10px] font-bold uppercase tracking-[0.3em] text-[#00FF66]">Le projet</h2>
-              <p className="text-lg font-light leading-relaxed text-white/70">{project.description}</p>
+      <Frise />
+
+      {/* ---------- CONTENU (blanc) ---------- */}
+      <section className="surface-claire bg-blanc text-noir">
+        <div className="mx-auto flex max-w-7xl flex-wrap gap-16 px-5 py-14 md:px-12 md:py-[clamp(72px,9vw,120px)]">
+          <div className="flex min-w-0 flex-[1.5_1_520px] flex-col gap-10">
+            <div className="flex flex-col gap-4">
+              <Eyebrow tone="light" as="h2">
+                Le projet
+              </Eyebrow>
+              <p className="text-[19px] leading-normal md:text-[clamp(20px,1.9vw,26px)]">{project.description}</p>
             </div>
-            <div className="space-y-6">
-              <h2 className="text-[10px] font-bold uppercase tracking-[0.3em] text-[#00FF66]">Points clés</h2>
-              <ul className="space-y-4">
-                {project.highlights.map((h) => (
-                  <li key={h} className="flex gap-4 border-l-2 border-[#00FF66]/40 pl-6 font-light text-white/70">
-                    {h}
-                  </li>
-                ))}
-              </ul>
+            <div className="flex flex-col">
+              <Eyebrow tone="light" as="h2" className="pb-3">
+                Points clés
+              </Eyebrow>
+              <DiamondList items={project.highlights} />
             </div>
           </div>
 
-          <aside className="space-y-12 lg:col-span-5">
-            <div className="space-y-4 border border-[#00FF66]/10 p-8">
-              <h2 className="text-[10px] font-bold uppercase tracking-[0.3em] text-[#00FF66]">Mon rôle</h2>
-              <p className="font-light text-white/70">{project.role}</p>
+          <aside className="flex min-w-0 flex-[1_1_300px] flex-col gap-5">
+            <div className="flex flex-col gap-2.5 rounded-3xl bg-noir p-7 text-blanc">
+              <Eyebrow as="h2">Mon rôle</Eyebrow>
+              <p className="text-lg leading-normal">{project.role}</p>
             </div>
-            <div className="space-y-4 border border-[#00FF66]/10 p-8">
-              <h2 className="text-[10px] font-bold uppercase tracking-[0.3em] text-[#00FF66]">Stack</h2>
-              <ul className="flex flex-wrap gap-2">
-                {project.stack.map((tech) => (
-                  <li
-                    key={tech}
-                    className="rounded-sm border border-[#00FF66]/20 px-3 py-1 text-[10px] font-bold uppercase tracking-widest text-[#00FF66]/70"
-                  >
-                    {tech}
-                  </li>
-                ))}
-              </ul>
+            <div className="flex flex-col gap-3.5 rounded-3xl border-[1.5px] border-noir/[0.18] p-7">
+              <Eyebrow tone="light" as="h2">
+                Stack
+              </Eyebrow>
+              <TechPills items={project.stack} tone="light" />
             </div>
           </aside>
         </div>
       </section>
 
-      {/* CTA FINAL */}
-      <div className="border-t border-[#00FF66]/10 py-32 text-center">
-        <div className="mx-auto max-w-2xl px-6">
-          <p className="mb-12 text-lg leading-relaxed text-white/60">Besoin d&apos;un projet similaire ?</p>
-          <Link
-            href="/contact"
-            className="inline-flex items-center gap-4 border border-[#00FF66] px-12 py-6 text-xs font-bold uppercase tracking-[0.3em] text-[#00FF66] transition-colors duration-300 hover:bg-[#00FF66] hover:text-black"
-          >
-            Discutons-en <FiArrowRight size={16} />
-          </Link>
-        </div>
-      </div>
-    </div>
+      {/* ---------- PROJET SUIVANT (noir) ---------- */}
+      <section className="bg-noir">
+        <Link
+          href={`/projects/${next.slug}`}
+          className="group mx-auto block max-w-7xl px-5 pb-12 pt-[clamp(64px,8vw,104px)] md:px-12"
+        >
+          <Eyebrow tone="neutral">Projet suivant</Eyebrow>
+          <span className="flex items-end justify-between gap-5 pt-3">
+            <span className="titre-display min-w-0 text-[clamp(52px,7vw,104px)] transition-colors group-hover:text-rose">{next.name}</span>
+            <FiArrowRight aria-hidden className="h-14 w-14 shrink-0 text-framboise transition-transform group-hover:translate-x-2 md:h-[72px] md:w-[72px]" />
+          </span>
+        </Link>
+      </section>
+    </>
   );
 }

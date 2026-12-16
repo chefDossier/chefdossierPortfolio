@@ -1,5 +1,8 @@
 import Link from "next/link";
-import { FiArrowRight } from "react-icons/fi";
+import CtaBanner from "@/components/ui/CtaBanner";
+import Eyebrow from "@/components/ui/Eyebrow";
+import Frise from "@/components/ui/Frise";
+import OutlineText from "@/components/ui/OutlineText";
 import { pageMetadata } from "@/lib/metadata";
 import { LIGHTHOUSE, LIMITS, MEASURED_AT, METHOD, PAGES, PRACTICES, SUMMARY } from "@/data/sustainability";
 
@@ -9,171 +12,154 @@ export const metadata = pageMetadata({
   path: "/ce-site",
 });
 
-const ACCENT = "#10B981";
-
 const measuredOn = new Date(MEASURED_AT).toLocaleDateString("fr-FR", { day: "numeric", month: "long", year: "numeric" });
-
 const fr = (n: number) => n.toLocaleString("fr-FR");
 
 export default function SustainabilityPage() {
   const stats = [
     { value: `${SUMMARY.avgKo} Ko`, label: "par page en moyenne", note: "La moyenne du web dépasse 2 Mo." },
-    { value: `≈ ${fr(SUMMARY.avgCo2g)} g`, label: "de CO₂e par visite", note: `Soit environ ${fr(Math.round(SUMMARY.avgCo2g * 1000))} g pour 1 000 visites.` },
+    { value: `≈ ${fr(SUMMARY.avgCo2g)} g`, unitLower: true, label: "de CO₂e par visite", note: `Soit environ ${fr(Math.round(SUMMARY.avgCo2g * 1000))} g pour 1 000 visites.` },
     { value: SUMMARY.rating, label: "note Website Carbon", note: `Plus léger que ${SUMMARY.cleanerThanPercent} % des pages testées.` },
     { value: "0", label: "traceur ou cookie", note: "Aucun outil d'analyse ni service tiers." },
   ];
+  const scores = LIGHTHOUSE
+    ? [
+        { label: "Performance", value: LIGHTHOUSE.performance },
+        { label: "Accessibilité", value: LIGHTHOUSE.accessibility },
+        { label: "Bonnes pratiques", value: LIGHTHOUSE.bestPractices },
+        { label: "SEO", value: LIGHTHOUSE.seo },
+      ]
+    : [];
 
   return (
-    <div className="relative min-h-screen bg-black font-sans text-white selection:bg-[#10B981]/30">
-      {/* HEADER */}
-      <header className="mx-auto max-w-7xl px-6 pb-24 pt-32 text-center">
-        <div className="flex flex-col items-center justify-center gap-6">
-          <div className="mb-8 flex items-center gap-4">
-            <div className="flex h-16 w-16 rotate-45 items-center justify-center" style={{ background: ACCENT }}>
-              <div className="h-8 w-8 -rotate-45 border-l-2 border-t-2 border-black" />
-            </div>
-            <h1 className="text-5xl font-bold tracking-tight md:text-6xl">Ce site</h1>
+    <>
+      {/* ---------- EN-TÊTE (noir) ---------- */}
+      <section className="relative overflow-hidden bg-noir">
+        <OutlineText className="-bottom-[10%] -right-[2%] hidden text-[clamp(160px,24vw,340px)] md:block">{SUMMARY.rating}</OutlineText>
+        <div className="relative mx-auto max-w-7xl px-5 pb-16 pt-16 md:px-12 md:pb-[96px] md:pt-24">
+          <div className="flex max-w-[880px] flex-col gap-[22px]">
+            <Eyebrow>Ce site · Mesuré le {measuredOn}</Eyebrow>
+            <h1 className="titre-display text-[clamp(64px,10vw,150px)] leading-[0.95]">
+              Sobre par <span className="text-framboise">conception.</span>
+            </h1>
+            <p className="max-w-[640px] text-[17px] leading-relaxed text-texte-noir-2 md:text-[clamp(18px,1.6vw,22px)]">
+              Je défends un numérique plus léger. Ce portfolio en est la démonstration : voici ce qu&apos;il pèse, ce qu&apos;il
+              émet, et comment il a été construit.
+            </p>
           </div>
-          <p className="max-w-4xl text-[clamp(2rem,5vw,4rem)] font-light tracking-tighter text-white/90">
-            Sobre par <span className="text-[#10B981]">conception.</span>
-          </p>
         </div>
-        <p className="mx-auto mt-12 max-w-2xl text-lg font-light leading-relaxed text-white/60">
-          Je défends un numérique plus léger. Ce portfolio en est la démonstration : voici ce qu&apos;il pèse, ce qu&apos;il
-          émet, et comment il a été construit.
-        </p>
-      </header>
+      </section>
 
-      {/* CHIFFRES CLÉS */}
-      <section aria-labelledby="chiffres" className="border-t border-[#10B981]/10 py-24">
-        <div className="mx-auto max-w-7xl space-y-12 px-6">
-          <h2 id="chiffres" className="text-[10px] font-bold uppercase tracking-[0.3em] text-[#10B981]">
-            Mesuré en production le {measuredOn}
-          </h2>
-          <dl className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
+      {/* ---------- CHIFFRES CLÉS (biscuit) ---------- */}
+      <section aria-label="Chiffres clés" className="surface-claire bg-biscuit text-noir">
+        <div className="mx-auto flex max-w-7xl flex-col gap-10 px-5 py-12 md:px-12 md:py-16">
+          <dl className="grid grid-cols-2 gap-x-4 gap-y-8 md:grid-cols-4 md:gap-8">
             {stats.map((s) => (
-              <div key={s.label} className="space-y-3 border border-[#10B981]/15 p-8">
-                <dt className="sr-only">{s.label}</dt>
-                <dd className="text-5xl font-bold tracking-tighter text-white">{s.value}</dd>
-                <dd className="text-sm font-bold uppercase tracking-widest text-[#10B981]">{s.label}</dd>
-                <dd className="text-sm font-light text-white/50">{s.note}</dd>
+              <div key={s.label} className="flex flex-col gap-1.5">
+                <dt className="order-2 text-[13px] font-bold md:text-[15px]">{s.label}</dt>
+                {/* « g » reste en minuscule : un « G » majuscule signifierait « giga ». */}
+                <dd className={`titre-display order-1 text-[44px] leading-none md:text-[64px] ${"unitLower" in s ? "normal-case" : ""}`}>{s.value}</dd>
+                <dd className="order-3 text-[13px] text-texte-blanc-2 md:text-sm">{s.note}</dd>
               </div>
             ))}
           </dl>
-
-          {LIGHTHOUSE && (
-            <ul className="grid grid-cols-2 gap-6 md:grid-cols-4" aria-label="Scores Lighthouse (mobile)">
-              {[
-                ["Performance", LIGHTHOUSE.performance],
-                ["Accessibilité", LIGHTHOUSE.accessibility],
-                ["Bonnes pratiques", LIGHTHOUSE.bestPractices],
-                ["SEO", LIGHTHOUSE.seo],
-              ].map(([label, score]) => (
-                <li key={label} className="flex items-center gap-4 border border-[#10B981]/15 p-6">
-                  <span className="text-3xl font-bold text-[#10B981]">{score}</span>
-                  <span className="text-sm text-white/60">
-                    {label}
-                    <span className="block text-[10px] uppercase tracking-widest text-white/30">Lighthouse mobile</span>
-                  </span>
+          {scores.length > 0 && (
+            <ul aria-label="Scores Lighthouse (mobile)" className="flex flex-wrap gap-3 border-t border-noir/20 pt-8">
+              {scores.map((s) => (
+                <li key={s.label} className="flex items-center gap-3 rounded-full bg-noir py-2 pl-2 pr-5 text-blanc">
+                  <span className="flex h-11 w-11 items-center justify-center rounded-full bg-framboise font-display text-lg">{s.value}</span>
+                  <span className="text-sm font-semibold">{s.label}</span>
                 </li>
               ))}
+              <li className="self-center text-[13px] text-texte-blanc-2">Lighthouse · mobile</li>
             </ul>
           )}
         </div>
       </section>
 
-      {/* DÉTAIL PAR PAGE */}
-      <section aria-labelledby="detail" className="border-t border-[#10B981]/10 py-24">
-        <div className="mx-auto max-w-5xl space-y-10 px-6">
-          <h2 id="detail" className="text-4xl font-bold tracking-tighter">
-            Page par page.
+      <Frise />
+
+      {/* ---------- PAGE PAR PAGE + PRATIQUES (blanc) ---------- */}
+      <section className="surface-claire bg-blanc text-noir">
+        <div className="mx-auto flex max-w-7xl flex-col gap-10 px-5 py-14 md:px-12 md:py-[clamp(64px,8vw,112px)]">
+          <h2 data-reveal className="titre-display text-[clamp(40px,5vw,72px)]">
+            Page par page
           </h2>
           <div className="overflow-x-auto">
-            <table className="w-full text-left text-sm">
+            <table className="w-full min-w-[520px] border-separate border-spacing-0 overflow-hidden rounded-2xl border border-noir/[0.18] text-left text-[15px]">
               <caption className="sr-only">Poids, requêtes et émissions estimées de chaque page</caption>
               <thead>
-                <tr className="border-b border-[#10B981]/20 text-[10px] uppercase tracking-[0.2em] text-white/40">
-                  <th scope="col" className="py-4 pr-4 font-bold">Page</th>
-                  <th scope="col" className="py-4 pr-4 text-right font-bold">Poids</th>
-                  <th scope="col" className="py-4 pr-4 text-right font-bold">Requêtes</th>
-                  <th scope="col" className="py-4 text-right font-bold">CO₂e / visite</th>
+                <tr className="bg-noir text-[13px] uppercase tracking-[1.5px] text-blanc">
+                  <th scope="col" className="px-4 py-3 font-bold">Page</th>
+                  <th scope="col" className="px-4 py-3 text-right font-bold">Poids</th>
+                  <th scope="col" className="px-4 py-3 text-right font-bold">Requêtes</th>
+                  <th scope="col" className="px-4 py-3 text-right font-bold">CO₂e / visite</th>
                 </tr>
               </thead>
               <tbody>
-                {PAGES.map((p) => (
-                  <tr key={p.path} className="border-b border-white/5">
-                    <th scope="row" className="py-4 pr-4 font-normal">
-                      <Link href={p.path} className="text-white/80 transition-colors hover:text-[#10B981]">
-                        {p.label}
-                      </Link>
-                    </th>
-                    <td className="py-4 pr-4 text-right tabular-nums text-white/70">{p.ko} Ko</td>
-                    <td className="py-4 pr-4 text-right tabular-nums text-white/70">{p.requests}</td>
-                    <td className="py-4 text-right tabular-nums text-white/70">{fr(p.co2g)} g</td>
-                  </tr>
-                ))}
+                {PAGES.map((p, i) => {
+                  const border = i < PAGES.length - 1 ? "border-b border-noir/[0.12]" : "";
+                  return (
+                    <tr key={p.path}>
+                      <th scope="row" className={`px-4 py-3 font-semibold ${border}`}>
+                        <Link href={p.path} className="underline-offset-4 hover:text-framboise hover:underline">
+                          {p.label}
+                        </Link>
+                      </th>
+                      <td className={`px-4 py-3 text-right tabular-nums ${border}`}>{p.ko} Ko</td>
+                      <td className={`px-4 py-3 text-right tabular-nums ${border}`}>{p.requests}</td>
+                      <td className={`px-4 py-3 text-right tabular-nums ${border}`}>{fr(p.co2g)} g</td>
+                    </tr>
+                  );
+                })}
               </tbody>
             </table>
           </div>
-          <p className="text-sm font-light text-white/50">
-            Répartition moyenne d&apos;une page : JavaScript {SUMMARY.breakdown.javascript} Ko, police {SUMMARY.breakdown.police} Ko,
-            HTML {SUMMARY.breakdown.html} Ko, CSS {SUMMARY.breakdown.css} Ko, images {SUMMARY.breakdown.images} Ko. Le préchargement
-            des pages liées ajoute environ {SUMMARY.prefetchKo} Ko.
+          <p className="max-w-[860px] text-[15px] text-texte-blanc-2">
+            Répartition moyenne d&apos;une page : JavaScript {SUMMARY.breakdown.javascript} Ko, polices {SUMMARY.breakdown.police} Ko, HTML{" "}
+            {SUMMARY.breakdown.html} Ko, CSS {SUMMARY.breakdown.css} Ko, images {SUMMARY.breakdown.images} Ko. Le préchargement des
+            pages liées ajoute environ {SUMMARY.prefetchKo} Ko.
           </p>
-        </div>
-      </section>
 
-      {/* PRATIQUES */}
-      <section aria-labelledby="pratiques" className="border-t border-[#10B981]/10 py-24">
-        <div className="mx-auto max-w-7xl space-y-12 px-6">
-          <h2 id="pratiques" className="text-4xl font-bold tracking-tighter">
-            Ce que j&apos;ai fait.
+          <h2 data-reveal className="titre-display pt-10 text-[clamp(40px,5vw,72px)]">
+            Ce que j&apos;ai fait
           </h2>
-          <ul className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
+          <ul className="grid grid-cols-1 gap-x-10 md:grid-cols-2 lg:grid-cols-3">
             {PRACTICES.map((p) => (
-              <li key={p.title} className="space-y-3 border-l-2 border-[#10B981]/60 pl-6">
-                <h3 className="font-bold">{p.title}</h3>
-                <p className="text-sm font-light leading-relaxed text-white/60">{p.detail}</p>
+              <li key={p.title} className="flex gap-4 border-t border-noir/15 py-6">
+                <span aria-hidden className="mt-1.5 h-3 w-3 shrink-0 rotate-45 bg-framboise" />
+                <span className="flex flex-col gap-2">
+                  <span className="text-lg font-bold">{p.title}</span>
+                  <span className="text-[15px] leading-relaxed text-texte-blanc-2">{p.detail}</span>
+                </span>
               </li>
             ))}
           </ul>
         </div>
       </section>
 
-      {/* LIMITES */}
-      <section aria-labelledby="limites" className="border-t border-[#10B981]/10 py-24">
-        <div className="mx-auto max-w-4xl space-y-10 px-6">
-          <h2 id="limites" className="text-4xl font-bold tracking-tighter">
-            Ce qui reste à améliorer.
+      {/* ---------- LIMITES + MÉTHODE (noir) ---------- */}
+      <section className="bg-noir">
+        <div className="mx-auto flex max-w-4xl flex-col gap-8 px-5 pt-[clamp(64px,8vw,112px)] md:px-12">
+          <h2 data-reveal className="titre-display text-[clamp(40px,5vw,72px)] leading-[1.12]">
+            Ce qui reste à améliorer
           </h2>
-          <ul className="space-y-6">
+          <ul className="flex flex-col gap-5">
             {LIMITS.map((limit) => (
-              <li key={limit} className="font-light leading-relaxed text-white/70">
-                — {limit}
+              <li key={limit} className="flex gap-4 leading-relaxed text-texte-noir-2">
+                <span aria-hidden className="mt-2 h-2.5 w-2.5 shrink-0 rotate-45 bg-framboise" />
+                {limit}
               </li>
             ))}
           </ul>
-          <details className="border border-white/10 p-6 text-sm text-white/60">
-            <summary className="cursor-pointer font-bold uppercase tracking-widest text-white/80">Méthode de mesure</summary>
-            <p className="mt-4 font-light leading-relaxed">{METHOD}</p>
+          <details className="rounded-2xl border border-blanc/15 p-6 text-[15px] text-texte-noir-2">
+            <summary className="cursor-pointer text-[13px] font-bold uppercase tracking-[2.5px] text-blanc">Méthode de mesure</summary>
+            <p className="mt-4 leading-relaxed">{METHOD}</p>
           </details>
         </div>
       </section>
 
-      {/* CTA */}
-      <div className="border-t border-[#10B981]/10 py-32 text-center">
-        <div className="mx-auto max-w-2xl px-6">
-          <p className="mb-12 text-lg leading-relaxed text-white/60">
-            Vous voulez un site rapide, léger et durable ?
-          </p>
-          <Link
-            href="/contact"
-            className="inline-flex items-center gap-4 border border-[#10B981] px-12 py-6 text-xs font-bold uppercase tracking-[0.3em] text-[#10B981] transition-colors duration-300 hover:bg-[#10B981] hover:text-black"
-          >
-            Parlons-en <FiArrowRight size={16} />
-          </Link>
-        </div>
-      </div>
-    </div>
+      <CtaBanner line1="Un site léger" line2="et durable ?" buttonLabel="Parlons-en" />
+    </>
   );
 }
