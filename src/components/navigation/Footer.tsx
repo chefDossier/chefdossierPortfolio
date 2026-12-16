@@ -28,7 +28,7 @@ export default function Footer() {
           <div className="flex items-center gap-6">
             <div className="relative w-16 h-16 rounded-full overflow-hidden border border-[#333] grayscale hover:grayscale-0 transition-all duration-500">
               <Image 
-                src="/me.jpg" 
+                src="/me.webp" 
                 alt="Mounir" 
                 fill
                 sizes="64px"
@@ -63,10 +63,6 @@ export default function Footer() {
           <p className="text-[#333] text-[10px] font-bold uppercase tracking-widest">
             © 2026 Mounir Industry. All rights reserved.
           </p>
-          <div className="flex gap-8">
-            <span className="text-[#333] text-[9px] font-bold uppercase tracking-widest cursor-pointer hover:text-white transition-colors">Privacy</span>
-            <span className="text-[#333] text-[9px] font-bold uppercase tracking-widest cursor-pointer hover:text-white transition-colors">Terms</span>
-          </div>
         </div>
       </div>
     </footer>

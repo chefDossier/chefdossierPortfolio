@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { pageMetadata } from "@/lib/metadata";
 import Image from "next/image";
-import { FiArrowRight, FiCpu, FiCode, FiZap, FiDownload } from 'react-icons/fi';
+import { FiArrowRight, FiCpu, FiCode, FiZap } from 'react-icons/fi';
 
 export const metadata = pageMetadata({
   title: "À propos",
@@ -61,13 +61,10 @@ export default function AboutPage() {
             <p className="text-white/60 text-lg leading-relaxed border-l-2 border-[#FFD700] pl-6 font-light max-w-lg italic">
               « Ma mission est de prouver que l’intelligence artificielle la plus puissante peut aussi être la plus sobre. »
             </p>
-            <button className="flex items-center gap-3 bg-[#FFD700] text-black px-8 py-4 text-[10px] font-bold uppercase tracking-[0.3em] hover:bg-white transition-all">
-              <FiDownload size={14} /> Télécharger CV
-            </button>
           </div>
           <div className="lg:col-span-5 aspect-square border border-[#FFD700]/20 flex items-center justify-center bg-[#FFD700]/5 rotate-3">
              <div className="relative w-full h-full p-4">
-                <Image src="/me.jpeg" alt="Mounir" fill className="object-cover grayscale hover:grayscale-0 transition-all duration-700" />
+                <Image src="/me.webp" alt="Portrait de Mounir" fill sizes="(min-width: 1024px) 40vw, 100vw" className="object-cover object-[50%_60%] grayscale hover:grayscale-0 transition-all duration-700" />
              </div>
           </div>
         </div>

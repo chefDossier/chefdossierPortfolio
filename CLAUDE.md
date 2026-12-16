@@ -13,7 +13,7 @@ Site vitrine statique, en **français**, sans backend ni base de données.
 | UI | **React 19.2** — Server Components par défaut |
 | Langage | **TypeScript 5**, mode `strict` |
 | Styles | **Tailwind CSS v4** via `@tailwindcss/postcss` (config CSS-first dans `globals.css`, pas de `tailwind.config.js`) |
-| Icônes | `react-icons` (`fi`, `fa`, `fa6`). `lucide-react` est installé mais **non utilisé** |
+| Icônes | `react-icons` (`fi`, `fa`, `fa6`) — seule librairie d'icônes |
 | Polices | Geist / Geist Mono via `next/font/google` |
 | Lint | ESLint 9 (flat config) + `eslint-config-next` (core-web-vitals + typescript) |
 | Gestionnaire de paquets | **pnpm** (`pnpm-lock.yaml`) — ne pas utiliser npm/yarn |
@@ -27,6 +27,7 @@ pnpm lint     # ESLint — doit passer sans erreur
 pnpm start    # sert le build
 ```
 Il n'y a **pas de tests** pour l'instant. Vérification = `pnpm lint` + `pnpm build` + contrôle visuel.
+La CI GitHub Actions (`.github/workflows/ci.yml`) lance `pnpm install --frozen-lockfile`, `pnpm lint` et `pnpm build` à chaque push et PR sur `main`. Actions épinglées par SHA de commit : garder ce principe lors des mises à jour.
 
 ---
 
@@ -56,8 +57,7 @@ src/
   lib/contact.ts        # Formulaire de contact : types, limites, validateContact() (pur, sans framework)
   app/contact/page.tsx · actions.ts  # Page /contact + Server Action sendContactMessage (envoi via l'API REST Resend, sans SDK)
   components/contact/ContactForm.tsx # "use client" : useActionState, envoi via startTransition (pas de reset), honeypot + délai anti-robot
-    ui/HeroBackground.tsx      # Fond image /clock.jpg — actuellement NON utilisé
-public/                 # clock.jpg, logo.png, me.jpg, me.jpeg (doublon)
+public/                 # logo.png (64 px), me.webp (portrait recadré, sans texte superposé)
   projects/             # Captures des projets : <slug>.webp, 1440×900, WebP qualité 80 (référencées par `image` dans projects.ts)
 ```
 
@@ -110,9 +110,9 @@ Règles impératives :
 | Fichier | Problème |
 |---|---|
 | `globals.css` | `@source "../src"` redondant |
-| `app/about/page.tsx` | bouton « Télécharger CV » sans action ; timeline en données inline dans le JSX |
-| `Footer.tsx` | « Privacy » / « Terms » sont des `<span>` non fonctionnels |
-| Global | `lucide-react` inutilisé ; `HeroBackground` inutilisé ; `me.jpg` / `me.jpeg` en doublon ; README = template par défaut |
+| `app/about/page.tsx` | timeline en données inline dans le JSX ; citation « Mission » encore centrée sur l'IA |
+| `public/me.webp` | photo provisoire (recadrage d'un post réseau social, basse résolution) → à remplacer par un vrai portrait pro. Bouton « Télécharger CV » retiré en attendant un CV PDF **sans les numéros des références** |
+| Global | README = template par défaut ; design général à revoir (décision 2026-12-16) |
 
 ---
 
@@ -157,7 +157,7 @@ Règles impératives :
 ### 6.6 Performance & Green IT (cohérent avec le positionnement du portfolio)
 - Images optimisées (WebP/AVIF, dimensions adaptées), éviter `quality={100}`.
 - Minimiser le JavaScript client ; pas de librairie lourde pour un besoin trivial.
-- Une seule librairie d'icônes (`react-icons`) ; supprimer `lucide-react` si non utilisé.
+- Une seule librairie d'icônes (`react-icons`) : ne pas en ajouter une autre.
 - Animations en `transform`/`opacity` uniquement.
 
 ### 6.7 Sécurité
