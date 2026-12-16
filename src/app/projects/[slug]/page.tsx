@@ -4,7 +4,6 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { FiArrowLeft, FiArrowRight, FiArrowUpRight, FiGithub } from "react-icons/fi";
 import { PROJECTS, getProject } from "@/data/projects";
-import { CONTACT_MAILTO } from "@/data/socials";
 import { excerpt, pageMetadata } from "@/lib/metadata";
 
 type Props = { params: Promise<{ slug: string }> };
@@ -140,12 +139,12 @@ export default async function ProjectPage({ params }: Props) {
       <div className="border-t border-[#00FF66]/10 py-32 text-center">
         <div className="mx-auto max-w-2xl px-6">
           <p className="mb-12 text-lg leading-relaxed text-white/60">Besoin d&apos;un projet similaire ?</p>
-          <a
-            href={CONTACT_MAILTO}
+          <Link
+            href="/contact"
             className="inline-flex items-center gap-4 border border-[#00FF66] px-12 py-6 text-xs font-bold uppercase tracking-[0.3em] text-[#00FF66] transition-all duration-300 hover:bg-[#00FF66] hover:text-black"
           >
             Discutons-en <FiArrowRight size={16} />
-          </a>
+          </Link>
         </div>
       </div>
     </div>

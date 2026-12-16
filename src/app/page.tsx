@@ -92,11 +92,11 @@ export default function Home() {
         ))}
 
         {/* CARTE CONTACT */}
-        <article className="flex flex-col justify-center items-center p-8 bg-[#0066FF] rounded-[2rem] text-white text-center gap-4 hover:bg-[#0052cc] transition-colors cursor-pointer min-h-[280px]">
+        <Link href="/contact" className="flex flex-col justify-center items-center p-8 bg-[#0066FF] rounded-[2rem] text-white text-center gap-4 hover:bg-[#0052cc] transition-colors min-h-[280px]">
            <FiMessageCircle size={40} />
            <h3 className="font-bold text-2xl">Parlons projet</h3>
            <p className="text-white/70 text-sm">Disponible pour de nouvelles collaborations.</p>
-        </article>
+        </Link>
       </div>
     </div>
   );

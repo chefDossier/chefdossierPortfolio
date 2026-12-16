@@ -22,6 +22,7 @@ export default function Navigation() {
     { name: "Projets", href: "/projects", color: "text-[#00FF66]" },
     { name: "Expertise", href: "/expertise", color: "text-[#FF0033]" },
     { name: "À Propos", href: "/about", color: "text-[#FFD700]" },
+    { name: "Contact", href: "/contact", color: "text-[#0066FF]" },
   ];
 
   return (

@@ -53,6 +53,9 @@ src/
     projects.ts         # SOURCE UNIQUE : projets (PROJECTS). Ajouter un projet = ajouter un objet ici
   config/site.ts        # SOURCE UNIQUE : URL du site (NEXT_PUBLIC_SITE_URL), nom, titre, description
   lib/metadata.ts       # pageMetadata() : métadonnées complètes d'une page ; excerpt() : description tronquée au mot
+  lib/contact.ts        # Formulaire de contact : types, limites, validateContact() (pur, sans framework)
+  app/contact/page.tsx · actions.ts  # Page /contact + Server Action sendContactMessage (envoi via l'API REST Resend, sans SDK)
+  components/contact/ContactForm.tsx # "use client" : useActionState, envoi via startTransition (pas de reset), honeypot + délai anti-robot
     ui/HeroBackground.tsx      # Fond image /clock.jpg — actuellement NON utilisé
 public/                 # clock.jpg, logo.png, me.jpg, me.jpeg (doublon)
   projects/             # Captures des projets : <slug>.webp, 1440×900, WebP qualité 80 (référencées par `image` dans projects.ts)
@@ -61,6 +64,16 @@ public/                 # clock.jpg, logo.png, me.jpg, me.jpeg (doublon)
 ### Particularités de layout
 - Le `body` est en `overflow: hidden` ; **le scroll se fait dans `<main>`** (`custom-scroll`). Tout nouveau contenu doit vivre dans ce conteneur.
 - Header `sticky`, z-index 60 ; menu latéral z-index 100.
+
+---
+
+### Variables d'environnement
+Documentées dans `.env.example` (seul fichier `.env*` commité). En production, à définir dans Vercel.
+- `RESEND_API_KEY` : obligatoire pour que le formulaire de contact envoie les messages. Sans elle, le formulaire affiche un message de repli avec l'email.
+- `CONTACT_TO_EMAIL`, `CONTACT_FROM_EMAIL` : optionnels (destinataire / expéditeur).
+- `NEXT_PUBLIC_SITE_URL` : optionnel, URL publique (par défaut l'URL Vercel).
+
+Tous les boutons d'appel à l'action (« Démarrer un projet », « Discutons-en »…) mènent à `/contact`, pas à un `mailto:`.
 
 ---
 
@@ -97,10 +110,9 @@ Règles impératives :
 | Fichier | Problème |
 |---|---|
 | `globals.css` | `@source "../src"` redondant |
-| `app/page.tsx` | carte « Parlons projet » a `cursor-pointer` mais n'est pas un lien |
 | `app/about/page.tsx` | bouton « Télécharger CV » sans action ; timeline en données inline dans le JSX |
 | `Footer.tsx` | « Privacy » / « Terms » sont des `<span>` non fonctionnels |
-| Global | email `mailto:` encore en dur dans `about` et `expertise` → utiliser `CONTACT_MAILTO` de `@/data/socials` ; `lucide-react` inutilisé ; `HeroBackground` inutilisé ; `me.jpg` / `me.jpeg` en doublon ; README = template par défaut |
+| Global | `lucide-react` inutilisé ; `HeroBackground` inutilisé ; `me.jpg` / `me.jpeg` en doublon ; README = template par défaut |
 
 ---
 

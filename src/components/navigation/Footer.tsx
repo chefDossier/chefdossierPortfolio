@@ -1,7 +1,7 @@
 import Link from "next/link";
 import Image from "next/image";
-import { FiMail } from "react-icons/fi";
-import { CONTACT_MAILTO, SOCIALS } from "@/data/socials";
+import { FiArrowRight } from "react-icons/fi";
+import { SOCIALS } from "@/data/socials";
 
 export default function Footer() {
   return (
@@ -14,10 +14,10 @@ export default function Footer() {
             Let’s <br className="hidden md:block"/>Build.
           </h2>
           <Link 
-            href={CONTACT_MAILTO}
+            href="/contact"
             className="flex items-center gap-3 text-[11px] uppercase tracking-[0.2em] text-black font-bold bg-white/80 backdrop-blur-md px-8 py-3 rounded-full hover:bg-white transition-all duration-300"
           >
-            Discutons de ton projet <FiMail size={14} />
+            Discutons de votre projet <FiArrowRight size={14} />
           </Link>
         </div>
 

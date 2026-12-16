@@ -118,7 +118,7 @@ export default function AboutPage() {
               Construisons ensemble une<br/>
               <span className="italic text-[#FFD700] font-serif">ingénierie responsable.</span>
             </h2>
-            <Link href="mailto:mounirmohamed22@gmail.com" 
+            <Link href="/contact" 
                   className="inline-flex items-center gap-4 text-xs font-bold uppercase tracking-[0.3em] py-6 px-12 border border-[#FFD700] text-[#FFD700] hover:bg-[#FFD700] hover:text-black transition-all duration-300">
               Démarrer un projet <FiArrowRight size={16} />
             </Link>

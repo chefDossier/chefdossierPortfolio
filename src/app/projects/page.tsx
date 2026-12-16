@@ -2,7 +2,6 @@ import Image from "next/image";
 import Link from "next/link";
 import { FiArrowRight, FiArrowUpRight } from "react-icons/fi";
 import { APP_PROJECTS, CLIENT_PROJECTS, type Project } from "@/data/projects";
-import { CONTACT_MAILTO } from "@/data/socials";
 import { pageMetadata } from "@/lib/metadata";
 
 export const metadata = pageMetadata({
@@ -177,12 +176,12 @@ export default function ProjectsPage() {
           <p className="mb-12 text-lg leading-relaxed text-white/60">
             Un projet de site ou d’application ? Parlons-en.
           </p>
-          <a
-            href={CONTACT_MAILTO}
+          <Link
+            href="/contact"
             className="inline-flex items-center gap-4 border border-[#00FF66] px-12 py-6 text-xs font-bold uppercase tracking-[0.3em] text-[#00FF66] transition-all duration-300 hover:bg-[#00FF66] hover:text-black"
           >
             Démarrer une collaboration <FiArrowRight size={16} />
-          </a>
+          </Link>
         </div>
       </div>
     </div>
