@@ -42,12 +42,17 @@ src/
     expertise/page.tsx  # Expertise : 3 domaines, processus, CTA — couleur #FF0033 (rouge)
     projects/page.tsx   # Projets : liste « Applications » + « Réalisations clients » — couleur #00FF66 (vert)
     projects/[slug]/page.tsx  # Fiche détaillée d'un projet (générée statiquement depuis src/data/projects.ts)
+    projects/[slug]/opengraph-image.tsx  # Image d'aperçu de partage par projet (générée au build)
+    opengraph-image.tsx # Image d'aperçu de partage par défaut (1200×630, générée au build)
+    sitemap.ts · robots.ts  # sitemap.xml (pages + projets) et robots.txt
   components/
     navigation/Navigation.tsx  # "use client" — header blanc + menu plein écran noir
     navigation/Footer.tsx      # Footer : CTA "Let's Build", réseaux sociaux
   data/
     socials.ts          # SOURCE UNIQUE : liens sociaux (SOCIALS), CONTACT_EMAIL, CONTACT_MAILTO
     projects.ts         # SOURCE UNIQUE : projets (PROJECTS). Ajouter un projet = ajouter un objet ici
+  config/site.ts        # SOURCE UNIQUE : URL du site (NEXT_PUBLIC_SITE_URL), nom, titre, description
+  lib/metadata.ts       # pageMetadata() : métadonnées complètes d'une page ; excerpt() : description tronquée au mot
     ui/HeroBackground.tsx      # Fond image /clock.jpg — actuellement NON utilisé
 public/                 # clock.jpg, logo.png, me.jpg, me.jpeg (doublon)
   projects/             # Captures des projets : <slug>.webp, 1440×900, WebP qualité 80 (référencées par `image` dans projects.ts)
@@ -95,7 +100,7 @@ Règles impératives :
 | `app/page.tsx` | carte « Parlons projet » a `cursor-pointer` mais n'est pas un lien |
 | `app/about/page.tsx` | bouton « Télécharger CV » sans action ; timeline en données inline dans le JSX |
 | `Footer.tsx` | « Privacy » / « Terms » sont des `<span>` non fonctionnels |
-| Global | email `mailto:` encore en dur dans `about` et `expertise` → utiliser `CONTACT_MAILTO` de `@/data/socials` ; pas de `metadata` (title/description/OpenGraph) ; `lucide-react` inutilisé ; `HeroBackground` inutilisé ; `me.jpg` / `me.jpeg` en doublon ; README = template par défaut |
+| Global | email `mailto:` encore en dur dans `about` et `expertise` → utiliser `CONTACT_MAILTO` de `@/data/socials` ; `lucide-react` inutilisé ; `HeroBackground` inutilisé ; `me.jpg` / `me.jpeg` en doublon ; README = template par défaut |
 
 ---
 
@@ -113,7 +118,7 @@ Règles impératives :
 - **Server Components par défaut.** `"use client"` uniquement si nécessaire (état, effets, événements) et sur le plus petit composant possible.
 - Toujours `next/image` pour les images (avec `alt` descriptif, `sizes` si `fill`, `priority` seulement pour l'image above-the-fold).
 - `next/link` pour la navigation interne ; `<a href target="_blank" rel="noopener noreferrer">` pour les liens externes.
-- Chaque page exporte un objet `metadata` (title, description) ; le layout définit `metadata` par défaut + OpenGraph.
+- Chaque page exporte `metadata = pageMetadata({ title, description, path })` (ou `generateMetadata` qui la renvoie). Ne jamais écrire un objet `openGraph` à la main dans une page : Next.js remplace celui du parent au lieu de le fusionner. Le titre est sans suffixe (le layout ajoute « — Mounir »).
 - Clés de liste stables (`key={item.id}`), jamais l'index si la liste peut changer.
 - Pas de logique métier dans les pages : les pages assemblent des composants.
 
@@ -144,7 +149,7 @@ Règles impératives :
 - Animations en `transform`/`opacity` uniquement.
 
 ### 6.7 Sécurité
-- Voir section 4. En plus : pas de `dangerouslySetInnerHTML` ; domaines d'images distants listés explicitement dans `next.config.ts`.
+- Voir section 4. En plus : pas de `dangerouslySetInnerHTML`, sauf l'unique exception du JSON-LD « Person » dans `layout.tsx` (JSON statique, `<` échappé) ; domaines d'images distants listés explicitement dans `next.config.ts`.
 
 ### 6.8 Contenu & langue
 - Interface **en français** (`lang="fr"`), ton professionnel. Code (noms de variables, composants) **en anglais**, commentaires en français acceptés.

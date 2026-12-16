@@ -1,6 +1,14 @@
 import Link from "next/link";
+import { pageMetadata } from "@/lib/metadata";
 import Image from "next/image";
 import { FiArrowRight, FiCpu, FiCode, FiZap, FiDownload } from 'react-icons/fi';
+
+export const metadata = pageMetadata({
+  title: "À propos",
+  description:
+    "Parcours, compétences et formation de Mountessou Nsangou Mounir, développeur full-stack : Licence Pro génie logiciel, Next.js, React, Django.",
+  path: "/about",
+});
 
 export default function AboutPage() {
   const skills = [

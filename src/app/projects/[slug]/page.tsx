@@ -5,6 +5,7 @@ import { notFound } from "next/navigation";
 import { FiArrowLeft, FiArrowRight, FiArrowUpRight, FiGithub } from "react-icons/fi";
 import { PROJECTS, getProject } from "@/data/projects";
 import { CONTACT_MAILTO } from "@/data/socials";
+import { excerpt, pageMetadata } from "@/lib/metadata";
 
 type Props = { params: Promise<{ slug: string }> };
 
@@ -17,10 +18,11 @@ export const dynamicParams = false;
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const project = getProject((await params).slug);
   if (!project) return {};
-  return {
-    title: `${project.name} — Projets — Mounir`,
-    description: project.tagline,
-  };
+  return pageMetadata({
+    title: `${project.name} — Projets`,
+    description: excerpt(project.description),
+    path: `/projects/${project.slug}`,
+  });
 }
 
 export default async function ProjectPage({ params }: Props) {

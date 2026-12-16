@@ -1,15 +1,16 @@
-import type { Metadata } from "next";
 import Link from "next/link";
 import type { IconType } from "react-icons";
 import { FiArrowRight, FiLayers, FiMonitor, FiShield } from "react-icons/fi";
 import { getProject, type Project } from "@/data/projects";
 import { CONTACT_MAILTO } from "@/data/socials";
+import { pageMetadata } from "@/lib/metadata";
 
-export const metadata: Metadata = {
-  title: "Expertise — Mounir",
+export const metadata = pageMetadata({
+  title: "Expertise",
   description:
     "Applications web full-stack, sites pour entreprises et organisations, qualité et mise en production : Next.js, React, Django.",
-};
+  path: "/expertise",
+});
 
 type Expertise = {
   id: string;

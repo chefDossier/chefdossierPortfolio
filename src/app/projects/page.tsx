@@ -1,15 +1,15 @@
-import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { FiArrowRight, FiArrowUpRight } from "react-icons/fi";
 import { APP_PROJECTS, CLIENT_PROJECTS, type Project } from "@/data/projects";
 import { CONTACT_MAILTO } from "@/data/socials";
+import { pageMetadata } from "@/lib/metadata";
 
-export const metadata: Metadata = {
-  title: "Projets — Mounir",
-  description:
-    "Applications full-stack et sites réalisés pour des clients : Next.js, React, Django.",
-};
+export const metadata = pageMetadata({
+  title: "Projets",
+  description: "Une application full-stack et des sites réalisés pour des entreprises, écoles et ONG : Next.js, React, Django.",
+  path: "/projects",
+});
 
 const plural = (n: number, one: string, many = `${one}s`) => `${n} ${n > 1 ? many : one}`;
 
