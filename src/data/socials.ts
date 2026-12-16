@@ -2,7 +2,7 @@ import type { IconType } from "react-icons";
 import { FiGithub, FiLinkedin, FiInstagram, FiMessageCircle, FiMail } from "react-icons/fi";
 import { FaFacebook, FaTiktok, FaXTwitter } from "react-icons/fa6";
 
-export const CONTACT_EMAIL = "mounirmohamed22@gmail.com";
+export const CONTACT_EMAIL = "mmounirmohamed22@gmail.com";
 export const CONTACT_MAILTO = `mailto:${CONTACT_EMAIL}`;
 
 export type Social = {
