@@ -9,6 +9,8 @@ export type Project = {
   category: ProjectCategory;
   /** Client pour qui le projet a été réalisé (réalisations clients uniquement). */
   client?: string;
+  /** Structure qui porte le projet (« Réalisé par … »), pour les projets qui ne sont pas des commandes clients. */
+  studio?: string;
   sector: string;
   tagline: string;
   description: string;
@@ -29,6 +31,7 @@ export const PROJECTS: readonly Project[] = [
     slug: "yutys",
     name: "Yutys",
     category: "app",
+    studio: "Yiafri",
     sector: "Food-tech · Marketplace",
     tagline: "Plateforme internationale de repas faits maison, multi-devises.",
     description:

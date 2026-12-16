@@ -191,7 +191,8 @@ Règles impératives :
 
 - **Formation** : s'arrête à la **Licence Pro génie logiciel** (JFN Institute, 2024-2025). **Aucun Master** : ne jamais mentionner « Master IA ».
 - **RÈGLE ABSOLUE — employeur actuel** : ne jamais mentionner le nom de l'employeur actuel, nulle part (pages, données, métadonnées, docs, maquettes, messages de commit). Le parcours affiche seulement « 2026 — Présent · Full Stack Developer », sans nom d'entreprise.
-- **Yutys** : projet de **Yiafri**, pas un produit personnel de Mounir. Dire « l'application que je développe », jamais « mon produit » ni « créateur de Yutys ».
+- **Yutys** : projet de **Yiafri**, pas un produit personnel de Mounir. Dire « l'application que je développe », jamais « mon produit » ni « créateur de Yutys ». La fiche affiche « Réalisé par Yiafri » (champ `studio`).
+- **Yiafri** est l'entreprise de Mounir, en préparation : rester **discret**, ne jamais ajouter de détails sur Yiafri (activité, clients, chiffres, projets) au-delà de ce qui est déjà publié.
 - **Positionnement de marque** : « Développeur full-stack · Entrepreneur » (le mot « entrepreneur » est voulu).
 - **Positionnement** : développeur **full-stack Next.js / Django** en premier ; IA et Green IT comme orientation, pas comme expertise principale sans projet pour le prouver.
 - **Projets à montrer** : be-bright, divine_care, green_cycle, parfume_Store, et tous les autres projets personnels (yutys, shethrives-global, world-changers, yiafri).

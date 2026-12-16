@@ -65,6 +65,11 @@ export default async function ProjectPage({ params }: Props) {
               <p className="max-w-[620px] text-[19px] leading-[1.45] text-texte-noir-2 md:text-[clamp(19px,1.8vw,24px)]">
                 {project.tagline}
               </p>
+              {project.studio && (
+                <p className="text-[15px] text-texte-noir-3">
+                  Réalisé par <span className="font-semibold text-blanc">{project.studio}</span>
+                </p>
+              )}
               {project.client && project.client !== project.name && (
                 <p className="text-[15px] text-texte-noir-3">
                   Réalisé pour <span className="font-semibold text-blanc">{project.client}</span>
