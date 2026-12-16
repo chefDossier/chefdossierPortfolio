@@ -100,6 +100,7 @@ Règles impératives :
 - **Surveiller les fichiers de config** : tout code inattendu (`require`, `eval`, `Function(`, `child_process`, `fetch` vers un domaine inconnu, chaînes encodées base64/hex, lignes très longues) dans un fichier de config = alerte, le signaler immédiatement.
 - Vestiges nettoyés le 2026-12-16 : `createRequire` inutilisé dans `postcss.config.mjs`, et entrée `api.js` dans `.gitignore` (qui aurait masqué un fichier malveillant). Si un `api.js` réapparaît, c'est une alerte.
 - Avant d'ajouter une dépendance : vérifier le nom exact (typosquatting), la popularité, le mainteneur, et l'absence de script `postinstall` suspect.
+- Scripts d'installation des dépendances : déclarés dans `pnpm-workspace.yaml` (`allowBuilds`), **refusés par défaut**. pnpm 12 fait échouer l'installation (et la CI) si un nouveau paquet en a un non déclaré : l'ajouter à `false`, et ne passer à `true` que si le paquet ne fonctionne pas sans, après avoir lu le script.
 - Ne jamais committer de secrets ; les `.env*` sont ignorés.
 - Le store pnpm local (`.pnpm-store*/`, ex. `.pnpm-storev11/`) ne doit **jamais** être committé : il est dans `.gitignore`, ne pas retirer cette règle.
 

@@ -1,0 +1,6 @@
+# Scripts d'installation des dépendances : refusés par défaut (sécurité, cf. CLAUDE.md §4).
+# sharp et unrs-resolver utilisent des binaires précompilés (@img/sharp-*, @unrs/resolver-binding-*) :
+# leurs scripts ne servent qu'à recompiler en dernier recours. Toute nouvelle entrée à `true` doit être justifiée.
+allowBuilds:
+  sharp: false
+  unrs-resolver: false
