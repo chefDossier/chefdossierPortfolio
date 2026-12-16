@@ -122,7 +122,7 @@ Règles impératives :
 
 | Fichier | Problème |
 |---|---|
-| `data/sustainability.ts` | `LIGHTHOUSE = null` depuis le redesign : relancer PageSpeed Insights (mobile) sur la version en ligne et renseigner les 4 scores. Re-mesurer aussi les poids **en production** après la fusion (les valeurs actuelles viennent du build servi en local, écart constaté ≈ 1 Ko). |
+| `data/sustainability.ts` | `LIGHTHOUSE = null` depuis le redesign : relancer PageSpeed Insights (mobile) sur la version en ligne et renseigner les 4 scores. |
 | `PhoneFrame` | prévu pour une capture mobile de Yutys, masqué tant qu'elle n'existe pas. |
 | Global | README = template par défaut ; pas de CV PDF (en attente d'une version **sans les numéros des références**). |
 
