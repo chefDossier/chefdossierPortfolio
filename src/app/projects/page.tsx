@@ -26,7 +26,7 @@ const intro = `${
 
 function LiveBadge({ tone }: { tone: "dark" | "light" }) {
   return tone === "dark" ? (
-    <span className="shrink-0 whitespace-nowrap rounded-full bg-blanc/[0.12] px-2.5 py-1 text-[13px] font-semibold normal-case tracking-normal text-blanc">● En ligne</span>
+    <span className="shrink-0 whitespace-nowrap rounded-full bg-blanc/12 px-2.5 py-1 text-[13px] font-semibold normal-case tracking-normal text-blanc">● En ligne</span>
   ) : (
     <span className="shrink-0 whitespace-nowrap text-[13px] font-semibold text-vert-etat">● En ligne</span>
   );
@@ -68,7 +68,7 @@ function AppCard({ project }: { project: Project }) {
 function ClientCard({ project, index }: { project: Project; index: number }) {
   return (
     <Link href={`/projects/${project.slug}`} className="soulever flex flex-col gap-3.5">
-      <div className="relative aspect-[16/10] overflow-hidden rounded-2xl bg-biscuit-clair">
+      <div className="relative aspect-16/10 overflow-hidden rounded-2xl bg-biscuit-clair">
         {project.image && (
           <Image
             src={project.image}
@@ -101,8 +101,8 @@ export default function ProjectsPage() {
         <OutlineText className="right-[2%] top-10 hidden text-[clamp(220px,34vw,480px)] sm:block">
           {String(PROJECTS.length).padStart(2, "0")}
         </OutlineText>
-        <div className="relative mx-auto max-w-7xl px-5 pb-16 pt-16 md:px-12 md:pb-[88px] md:pt-24">
-          <div className="flex max-w-[820px] flex-col gap-[22px]">
+        <div className="relative mx-auto max-w-7xl px-5 pb-16 pt-16 md:px-12 md:pb-22 md:pt-24">
+          <div className="flex max-w-205 flex-col gap-5.5">
             <Eyebrow>
               Réalisations · {plural(APP_PROJECTS.length, "application")} ·{" "}
               {plural(CLIENT_PROJECTS.length, "site client", "sites clients")}
@@ -136,7 +136,7 @@ export default function ProjectsPage() {
             <h2 id="clients" data-reveal className="titre-display text-[clamp(40px,5vw,72px)]">
               Réalisations clients
             </h2>
-            <p className="max-w-[380px] text-[15px] text-texte-blanc-2">
+            <p className="max-w-95 text-[15px] text-texte-blanc-2">
               Des sites conçus et livrés pour des entreprises, des écoles et des ONG.
             </p>
           </div>
