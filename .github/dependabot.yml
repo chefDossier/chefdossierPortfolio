@@ -1,0 +1,70 @@
+# Dependabot — mises à jour automatiques des dépendances (PR ouvertes chaque semaine / mois).
+# Contexte sécurité (CLAUDE.md §4) : le dépôt a été nettoyé après un malware. D'où :
+#   - cooldown : une nouvelle version n'est proposée qu'après quelques jours (un paquet compromis est
+#     généralement détecté et retiré entre-temps). Ne s'applique pas aux correctifs de sécurité.
+#   - aucune fusion automatique : chaque PR passe par la CI (install --frozen-lockfile, lint, build)
+#     et une relecture. Un nouveau paquet avec script d'installation fait échouer la CI (allowBuilds).
+version: 2
+
+updates:
+  # Dépendances npm (pnpm) — hebdomadaire
+  - package-ecosystem: "npm"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+      day: "monday"
+      time: "09:00"
+      timezone: "Africa/Douala"
+    open-pull-requests-limit: 5
+    cooldown:
+      default-days: 7
+      semver-major-days: 30
+    commit-message:
+      prefix: "chore(deps)"
+      prefix-development: "chore(deps-dev)"
+    groups:
+      # Paquets qui doivent évoluer ensemble (le premier groupe qui correspond l'emporte).
+      nextjs:
+        patterns: ["next", "eslint-config-next"]
+        update-types: ["minor", "patch"]
+      react:
+        patterns: ["react", "react-dom", "@types/react", "@types/react-dom"]
+        update-types: ["minor", "patch"]
+      production-minor-patch:
+        dependency-type: "production"
+        update-types: ["minor", "patch"]
+      development-minor-patch:
+        dependency-type: "development"
+        update-types: ["minor", "patch"]
+    ignore:
+      # Versions majeures du framework et des outils : migration manuelle (changements cassants).
+      - dependency-name: "next"
+        update-types: ["version-update:semver-major"]
+      - dependency-name: "eslint-config-next"
+        update-types: ["version-update:semver-major"]
+      - dependency-name: "react"
+        update-types: ["version-update:semver-major"]
+      - dependency-name: "react-dom"
+        update-types: ["version-update:semver-major"]
+      - dependency-name: "tailwindcss"
+        update-types: ["version-update:semver-major"]
+      - dependency-name: "@tailwindcss/postcss"
+        update-types: ["version-update:semver-major"]
+      - dependency-name: "typescript"
+        update-types: ["version-update:semver-major"]
+      - dependency-name: "eslint"
+        update-types: ["version-update:semver-major"]
+
+  # GitHub Actions (épinglées par SHA de commit : Dependabot met à jour le SHA et le commentaire de version) — mensuel
+  - package-ecosystem: "github-actions"
+    directory: "/"
+    schedule:
+      interval: "monthly"
+      day: "monday"
+      time: "09:00"
+      timezone: "Africa/Douala"
+    open-pull-requests-limit: 3
+    cooldown:
+      default-days: 7
+    commit-message:
+      prefix: "chore(ci)"
