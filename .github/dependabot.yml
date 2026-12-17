@@ -23,6 +23,10 @@ updates:
       prefix: "chore(deps)"
       prefix-development: "chore(deps-dev)"
     groups:
+      # Correctifs de sécurité : une seule PR pour toutes les failles, au lieu d'une PR par paquet.
+      security:
+        applies-to: security-updates
+        patterns: ["*"]
       # Paquets qui doivent évoluer ensemble (le premier groupe qui correspond l'emporte).
       nextjs:
         patterns: ["next", "eslint-config-next"]
@@ -53,6 +57,9 @@ updates:
       - dependency-name: "typescript"
         update-types: ["version-update:semver-major"]
       - dependency-name: "eslint"
+        update-types: ["version-update:semver-major"]
+      # Les types de Node doivent correspondre à la version de Node qui exécute le site (Vercel, CI), pas à la dernière.
+      - dependency-name: "@types/node"
         update-types: ["version-update:semver-major"]
 
   # GitHub Actions (épinglées par SHA de commit : Dependabot met à jour le SHA et le commentaire de version) — mensuel

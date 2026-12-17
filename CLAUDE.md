@@ -9,8 +9,8 @@ Site vitrine statique, en **français**, sans backend ni base de données.
 
 | Élément | Version / détail |
 |---|---|
-| Framework | **Next.js 16.2** (App Router, `src/app`) |
-| UI | **React 19.2** — Server Components par défaut |
+| Framework | **Next.js 16.5** (App Router, `src/app`) |
+| UI | **React 19.3** — Server Components par défaut |
 | Langage | **TypeScript 5**, mode `strict` |
 | Styles | **Tailwind CSS v4** via `@tailwindcss/postcss` (config CSS-first dans `globals.css`, pas de `tailwind.config.js`) |
 | Icônes | `react-icons` (`fi`, `fa`, `fa6`) — seule librairie d'icônes |
@@ -113,6 +113,7 @@ Règles impératives :
 - **Surveiller les fichiers de config** : tout code inattendu (`require`, `eval`, `Function(`, `child_process`, `fetch` vers un domaine inconnu, chaînes encodées base64/hex, lignes très longues) dans un fichier de config = alerte, le signaler immédiatement.
 - Vestiges nettoyés le 2026-12-16 : `createRequire` inutilisé dans `postcss.config.mjs`, et entrée `api.js` dans `.gitignore` (qui aurait masqué un fichier malveillant). Si un `api.js` réapparaît, c'est une alerte.
 - Avant d'ajouter une dépendance : vérifier le nom exact (typosquatting), la popularité, le mainteneur, et l'absence de script `postinstall` suspect.
+- **Délai de publication** : `minimumReleaseAge: 10080` dans `pnpm-workspace.yaml` → pnpm refuse toute version publiée il y a moins de 7 jours (même principe que le `cooldown` de Dependabot). Une PR (même de sécurité) dont le lockfile contient une version trop récente fait échouer l'installation : attendre qu'elle ait 7 jours, puis relancer la CI. Ne pas réduire ce délai ni ajouter d'exclusion sans raison écrite.
 - Scripts d'installation des dépendances : déclarés dans `pnpm-workspace.yaml` (`allowBuilds`), **refusés par défaut**. pnpm 12 fait échouer l'installation (et la CI) si un nouveau paquet en a un non déclaré : l'ajouter à `false`, et ne passer à `true` que si le paquet ne fonctionne pas sans, après avoir lu le script.
 - **PR Dependabot** : jamais de fusion automatique. Avant de fusionner : CI verte, lire le changelog, vérifier qu'aucun nouveau paquet n'apparaît dans le lockfile sans raison, et refuser tout nouveau script d'installation (`allowBuilds`). Ne pas raccourcir le `cooldown`.
 - Ne jamais committer de secrets ; les `.env*` sont ignorés.
