@@ -17,7 +17,7 @@ export default function ContactPage() {
     <>
       <section className="bg-noir">
         <div className="mx-auto max-w-7xl px-5 md:px-12">
-          <div className="flex flex-wrap items-center justify-between gap-6 pb-10 pt-12 md:pt-[72px]">
+          <div className="flex flex-wrap items-center justify-between gap-6 pb-10 pt-12 md:pt-18">
             <h1>
               <Eyebrow>Contact · Réponse sous 48 h</Eyebrow>
             </h1>

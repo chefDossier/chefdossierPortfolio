@@ -17,7 +17,7 @@ export default function Logo({ size = "md" }: { size?: "sm" | "md" }) {
       <svg
         aria-hidden
         viewBox={LOGO_VIEWBOX}
-        className={size === "sm" ? "h-6 w-auto" : "h-7 w-auto md:h-[30px]"}
+        className={size === "sm" ? "h-6 w-auto" : "h-7 w-auto md:h-7.5"}
       >
         <path
           fill="currentColor"

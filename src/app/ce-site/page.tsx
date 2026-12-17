@@ -36,13 +36,13 @@ export default function SustainabilityPage() {
       {/* ---------- EN-TÊTE (noir) ---------- */}
       <section className="relative overflow-hidden bg-noir">
         <OutlineText className="-bottom-[10%] -right-[2%] hidden text-[clamp(160px,24vw,340px)] md:block">{SUMMARY.rating}</OutlineText>
-        <div className="relative mx-auto max-w-7xl px-5 pb-16 pt-16 md:px-12 md:pb-[96px] md:pt-24">
-          <div className="flex max-w-[880px] flex-col gap-[22px]">
+        <div className="relative mx-auto max-w-7xl px-5 pb-16 pt-16 md:px-12 md:pb-24 md:pt-24">
+          <div className="flex max-w-220 flex-col gap-5.5">
             <Eyebrow>Ce site · Mesuré en production le {measuredOn}</Eyebrow>
             <h1 className="titre-display text-[clamp(64px,10vw,150px)] leading-[0.95]">
               Sobre par <span className="text-framboise">conception.</span>
             </h1>
-            <p className="max-w-[640px] text-[17px] leading-relaxed text-texte-noir-2 md:text-[clamp(18px,1.6vw,22px)]">
+            <p className="max-w-160 text-[17px] leading-relaxed text-texte-noir-2 md:text-[clamp(18px,1.6vw,22px)]">
               Je défends un numérique plus léger. Ce portfolio en est la démonstration : voici ce qu&apos;il pèse, ce qu&apos;il
               émet, et comment il a été construit.
             </p>
@@ -86,7 +86,7 @@ export default function SustainabilityPage() {
             Page par page
           </h2>
           <div className="overflow-x-auto">
-            <table className="w-full min-w-[520px] border-separate border-spacing-0 overflow-hidden rounded-2xl border border-noir/[0.18] text-left text-[15px]">
+            <table className="w-full min-w-130 border-separate border-spacing-0 overflow-hidden rounded-2xl border border-noir/18 text-left text-[15px]">
               <caption className="sr-only">Poids, requêtes et émissions estimées de chaque page</caption>
               <thead>
                 <tr className="bg-noir text-[13px] uppercase tracking-[1.5px] text-blanc">
@@ -98,7 +98,7 @@ export default function SustainabilityPage() {
               </thead>
               <tbody>
                 {PAGES.map((p, i) => {
-                  const border = i < PAGES.length - 1 ? "border-b border-noir/[0.12]" : "";
+                  const border = i < PAGES.length - 1 ? "border-b border-noir/12" : "";
                   return (
                     <tr key={p.path}>
                       <th scope="row" className={`px-4 py-3 font-semibold ${border}`}>
@@ -115,7 +115,7 @@ export default function SustainabilityPage() {
               </tbody>
             </table>
           </div>
-          <p className="max-w-[860px] text-[15px] text-texte-blanc-2">
+          <p className="max-w-215 text-[15px] text-texte-blanc-2">
             Répartition moyenne d&apos;une page : JavaScript {SUMMARY.breakdown.javascript} Ko, polices {SUMMARY.breakdown.police} Ko, HTML{" "}
             {SUMMARY.breakdown.html} Ko, CSS {SUMMARY.breakdown.css} Ko, images {SUMMARY.breakdown.images} Ko. Le préchargement des
             pages liées ajoute environ {SUMMARY.prefetchKo} Ko.

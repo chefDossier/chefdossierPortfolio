@@ -9,7 +9,7 @@ export default function ParcoursExpertise() {
   const route = "M70 52 C 300 40 440 70 400 128 S 120 196 130 250 S 440 300 400 360 S 150 420 190 474";
   return (
     <svg
-      className="chemin w-full max-w-[560px]"
+      className="chemin w-full max-w-140"
       viewBox="0 0 520 540"
       role="img"
       aria-label="Le parcours d'un projet : besoin, maquette, code, serveur, mise en ligne"

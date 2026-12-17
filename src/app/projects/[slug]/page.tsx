@@ -57,12 +57,12 @@ export default async function ProjectPage({ params }: Props) {
           </Link>
 
           <div className="flex flex-wrap items-end justify-between gap-8 pb-14 pt-5">
-            <div className="flex min-w-0 flex-[1_1_560px] flex-col gap-[18px]">
+            <div className="flex min-w-0 flex-[1_1_560px] flex-col gap-4.5">
               <Eyebrow>
                 {project.category === "app" ? "Application" : "Réalisation client"} · {project.sector}
               </Eyebrow>
               <h1 className={`titre-display break-words ${titleSize(project.name)}`}>{project.name}</h1>
-              <p className="max-w-[620px] text-[19px] leading-[1.45] text-texte-noir-2 md:text-[clamp(19px,1.8vw,24px)]">
+              <p className="max-w-155 text-[19px] leading-[1.45] text-texte-noir-2 md:text-[clamp(19px,1.8vw,24px)]">
                 {project.tagline}
               </p>
               {project.studio && (
@@ -93,7 +93,7 @@ export default async function ProjectPage({ params }: Props) {
           </div>
 
           {project.image && (
-            <div className="relative pb-12 md:pb-[72px]">
+            <div className="relative pb-12 md:pb-18">
               {/* Formes décoratives en CSS (proportions conservées quelle que soit la taille de la capture) */}
               <span aria-hidden className="absolute -top-6 right-0 hidden h-28 w-28 rounded-full border-[12px] border-framboise md:block" />
               <span aria-hidden className="absolute bottom-10 left-1 hidden h-14 w-14 rotate-45 bg-biscuit md:block" />
@@ -134,7 +134,7 @@ export default async function ProjectPage({ params }: Props) {
               <Eyebrow as="h2">Mon rôle</Eyebrow>
               <p className="text-lg leading-normal">{project.role}</p>
             </div>
-            <div className="flex flex-col gap-3.5 rounded-3xl border-[1.5px] border-noir/[0.18] p-7">
+            <div className="flex flex-col gap-3.5 rounded-3xl border-[1.5px] border-noir/18 p-7">
               <Eyebrow tone="light" as="h2">
                 Stack
               </Eyebrow>
@@ -153,7 +153,7 @@ export default async function ProjectPage({ params }: Props) {
           <Eyebrow tone="neutral">Projet suivant</Eyebrow>
           <span className="flex items-end justify-between gap-5 pt-3">
             <span className="titre-display min-w-0 text-[clamp(52px,7vw,104px)] transition-colors group-hover:text-rose">{next.name}</span>
-            <FiArrowRight aria-hidden className="h-14 w-14 shrink-0 text-framboise transition-transform group-hover:translate-x-2 md:h-[72px] md:w-[72px]" />
+            <FiArrowRight aria-hidden className="h-14 w-14 shrink-0 text-framboise transition-transform group-hover:translate-x-2 md:h-18 md:w-18" />
           </span>
         </Link>
       </section>

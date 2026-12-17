@@ -48,17 +48,17 @@ function SentenceForm({ onReset }: { onReset: () => void }) {
 
   if (state.status === "success") {
     return (
-      <div role="status" className="flex flex-col items-start gap-6 pb-[120px] pt-6">
+      <div role="status" className="flex flex-col items-start gap-6 pb-30 pt-6">
         <p ref={successRef} tabIndex={-1} className="titre-display text-[clamp(72px,10vw,150px)] focus:outline-none">
           Message <span className="text-framboise">reçu.</span>
         </p>
-        <p className="max-w-[640px] text-lg text-texte-noir-2 md:text-[22px]">
+        <p className="max-w-160 text-lg text-texte-noir-2 md:text-[22px]">
           Merci ! Je vous réponds en général sous 48 heures, avec une première estimation.
         </p>
         <button
           type="button"
           onClick={onReset}
-          className="rounded-full border-[1.5px] border-blanc/40 px-[26px] py-4 font-semibold transition-colors hover:border-blanc"
+          className="rounded-full border-[1.5px] border-blanc/40 px-6.5 py-4 font-semibold transition-colors hover:border-blanc"
         >
           Écrire un autre message
         </button>
@@ -80,7 +80,7 @@ function SentenceForm({ onReset }: { onReset: () => void }) {
         </div>
       )}
 
-      <p className="max-w-[1180px] text-[clamp(26px,3.6vw,52px)] font-medium leading-[1.55] tracking-[-0.5px]">
+      <p className="max-w-295 text-[clamp(26px,3.6vw,52px)] font-medium leading-[1.55] tracking-[-0.5px]">
         Bonjour Mounir, je m&apos;appelle{" "}
         {/* Chaque champ reste collé à sa ponctuation : pas de point orphelin en début de ligne. */}
         <span className="whitespace-nowrap">
@@ -151,7 +151,7 @@ function SentenceForm({ onReset }: { onReset: () => void }) {
         </ul>
       )}
 
-      <label className="mt-12 flex max-w-[1180px] flex-col gap-3.5">
+      <label className="mt-12 flex max-w-295 flex-col gap-3.5">
         <span className="text-[13px] font-bold uppercase tracking-[2.5px] text-texte-noir-3 md:text-sm md:tracking-[3px]">
           Mon projet en quelques mots
         </span>
@@ -186,14 +186,14 @@ function SentenceForm({ onReset }: { onReset: () => void }) {
         <button
           type="submit"
           disabled={pending}
-          className="inline-flex items-center gap-[18px] rounded-full bg-framboise py-[18px] pl-8 pr-[18px] font-display text-[26px] tracking-[1px] text-blanc transition-colors hover:bg-[#b0003a] disabled:cursor-wait disabled:opacity-70 md:py-[22px] md:pl-9 md:pr-[22px] md:text-[30px]"
+          className="inline-flex items-center gap-4.5 rounded-full bg-framboise py-4.5 pl-8 pr-4.5 font-display text-[26px] tracking-[1px] text-blanc transition-colors hover:bg-[#b0003a] disabled:cursor-wait disabled:opacity-70 md:py-5.5 md:pl-9 md:pr-5.5 md:text-[30px]"
         >
           {pending ? "ENVOI…" : "ENVOYER"}
-          <span aria-hidden className="flex h-11 w-11 items-center justify-center rounded-full bg-blanc text-framboise md:h-[52px] md:w-[52px]">
+          <span aria-hidden className="flex h-11 w-11 items-center justify-center rounded-full bg-blanc text-framboise md:h-13 md:w-13">
             <FiArrowRight size={24} />
           </span>
         </button>
-        <span className="max-w-[340px] text-[15px] text-texte-noir-3">
+        <span className="max-w-85 text-[15px] text-texte-noir-3">
           Aucun engagement. Je reviens vers vous avec une première estimation.
         </span>
       </div>

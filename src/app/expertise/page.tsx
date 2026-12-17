@@ -77,7 +77,7 @@ export default function ExpertisePage() {
       <section className="relative overflow-hidden bg-noir">
         {/* Fond décoratif en premier (aria-hidden) : halo, grille, losanges, signature */}
         <ExpertiseHeroBackground />
-        <div className="relative mx-auto max-w-7xl px-5 pb-16 pt-12 md:px-12 md:pb-[88px] md:pt-[72px]">
+        <div className="relative mx-auto max-w-7xl px-5 pb-16 pt-12 md:px-12 md:pb-22 md:pt-18">
           <div className="flex flex-wrap items-center gap-10">
             <div className="flex min-w-0 flex-[1_1_520px] flex-col gap-6">
               <Eyebrow>Expertise · Next.js · React · Django</Eyebrow>
@@ -90,7 +90,7 @@ export default function ExpertisePage() {
                   en ligne.
                 </span>
               </h1>
-              <p className="max-w-[480px] text-[17px] leading-relaxed text-texte-noir-2 md:text-[clamp(17px,1.5vw,20px)]">
+              <p className="max-w-120 text-[17px] leading-relaxed text-texte-noir-2 md:text-[clamp(17px,1.5vw,20px)]">
                 Je prends un projet à l&apos;idée et je le livre en production : maquette, code, serveur, mise en ligne. Un seul
                 interlocuteur du début à la fin.
               </p>
@@ -110,13 +110,13 @@ export default function ExpertisePage() {
           {EXPERTISES.map(({ id, title, description, tags, Illustration, surface, proof }, index) => (
             <article key={id} className="flex flex-col items-center gap-10 lg:flex-row lg:gap-14">
               <div
-                className={`flex aspect-[5/4] w-full min-w-0 items-center justify-center rounded-[28px] lg:flex-[1_1_360px] ${surface} ${
+                className={`flex aspect-5/4 w-full min-w-0 items-center justify-center rounded-[28px] lg:flex-[1_1_360px] ${surface} ${
                   index % 2 === 1 ? "lg:order-last" : ""
                 }`}
               >
                 <Illustration />
               </div>
-              <div className="flex min-w-0 flex-col gap-[18px] lg:flex-[1.3_1_440px]">
+              <div className="flex min-w-0 flex-col gap-4.5 lg:flex-[1.3_1_440px]">
                 <span className="font-display text-[28px] leading-none text-framboise">{id}</span>
                 <h2 data-reveal className="titre-display text-[clamp(40px,4.4vw,64px)]">
                   {title}
@@ -156,7 +156,7 @@ export default function ExpertisePage() {
               </li>
             ))}
           </ol>
-          <div className="flex flex-wrap items-center justify-between gap-6 border-t border-blanc/[0.14] pt-10">
+          <div className="flex flex-wrap items-center justify-between gap-6 border-t border-blanc/14 pt-10">
             <p className="titre-display text-[clamp(36px,4vw,56px)] leading-none">Un site ou une app à construire ?</p>
             <ButtonLink href="/contact" size="lg">
               Démarrer un projet

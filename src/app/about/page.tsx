@@ -39,8 +39,8 @@ function Parcours({ title, steps }: { title: string; steps: readonly Etape[] }) 
       </h2>
       <ol>
         {steps.map((step) => (
-          <li key={`${step.period}-${step.title}`} className="flex flex-wrap gap-x-6 gap-y-2 border-t border-blanc/[0.16] py-[22px]">
-            <span className="shrink-0 basis-[150px] text-[13px] font-bold uppercase tracking-[2px] text-rose">{step.period}</span>
+          <li key={`${step.period}-${step.title}`} className="flex flex-wrap gap-x-6 gap-y-2 border-t border-blanc/16 py-5.5">
+            <span className="shrink-0 basis-37.5 text-[13px] font-bold uppercase tracking-[2px] text-rose">{step.period}</span>
             <span className="flex min-w-0 flex-[1_1_220px] flex-col gap-1.5">
               <span className="text-xl font-semibold">{step.title}</span>
               <span className="text-texte-noir-2">{step.detail}</span>
@@ -57,7 +57,7 @@ export default function AboutPage() {
     <>
       {/* ---------- EN-TÊTE (blanc) ---------- */}
       <section className="surface-claire bg-blanc text-noir">
-        <div className="mx-auto flex max-w-7xl flex-wrap items-center gap-[clamp(32px,5vw,72px)] px-5 pb-[clamp(56px,8vw,112px)] pt-12 md:px-12 md:pt-[72px]">
+        <div className="mx-auto flex max-w-7xl flex-wrap items-center gap-[clamp(32px,5vw,72px)] px-5 pb-[clamp(56px,8vw,112px)] pt-12 md:px-12 md:pt-18">
           <div className="flex min-w-0 flex-[1.3_1_520px] flex-col gap-6">
             <Eyebrow tone="light">À propos</Eyebrow>
             <h1 className="titre-display text-[clamp(56px,8.4vw,128px)] leading-[1.02]">
@@ -65,13 +65,13 @@ export default function AboutPage() {
               {/* Marge : l'accent du « É » en Anton monte jusqu'à la ligne du dessus. */}
               <span className="mt-[0.14em] block text-framboise">numériques.</span>
             </h1>
-            <p className="max-w-[600px] text-[17px] leading-relaxed text-texte-blanc-2 md:text-[clamp(18px,1.6vw,21px)]">
+            <p className="max-w-150 text-[17px] leading-relaxed text-texte-blanc-2 md:text-[clamp(18px,1.6vw,21px)]">
               Développeur full-stack, je conçois des produits de bout en bout : l&apos;interface, l&apos;API, la base de données,
               jusqu&apos;à la mise en production. Je travaille depuis Douala.
             </p>
           </div>
           <div className="relative min-w-0 flex-[1_1_340px]">
-            <div className="relative aspect-[4/5] overflow-hidden rounded-[24px_24px_220px_24px] bg-biscuit-clair">
+            <div className="relative aspect-4/5 overflow-hidden rounded-[24px_24px_220px_24px] bg-biscuit-clair">
               <Image
                 src="/me/portrait_nb_detoure_web.webp"
                 alt="Portrait de Mounir"
@@ -82,7 +82,7 @@ export default function AboutPage() {
                 className="object-cover object-bottom"
               />
             </div>
-            <span aria-hidden className="absolute -left-[22px] top-10 h-[60px] w-[60px] rotate-45 bg-framboise" />
+            <span aria-hidden className="absolute -left-5.5 top-10 h-15 w-15 rotate-45 bg-framboise" />
           </div>
         </div>
       </section>
@@ -113,7 +113,7 @@ export default function AboutPage() {
                 </h3>
                 <ul>
                   {skill.items.map((item) => (
-                    <li key={item} className="border-t border-noir/[0.14] py-2 text-base">
+                    <li key={item} className="border-t border-noir/14 py-2 text-base">
                       {item}
                     </li>
                   ))}

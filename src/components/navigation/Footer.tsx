@@ -5,7 +5,7 @@ import { SUMMARY } from "@/data/sustainability";
 export default function Footer() {
   return (
     <footer className="bg-noir text-texte-noir-3">
-      <div className="mx-auto flex max-w-7xl flex-col gap-6 border-t border-blanc/[0.14] px-5 pb-10 pt-7 md:px-12">
+      <div className="mx-auto flex max-w-7xl flex-col gap-6 border-t border-blanc/14 px-5 pb-10 pt-7 md:px-12">
         <ul aria-label="Réseaux" className="flex flex-wrap gap-5">
           {SOCIALS.map(({ name, href, icon: Icon }) => (
             <li key={name}>

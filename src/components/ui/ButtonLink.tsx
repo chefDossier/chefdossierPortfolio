@@ -28,7 +28,7 @@ type Props = {
 export default function ButtonLink({ href, children, variant = "primary", arrow = "right", size = "md", className = "" }: Props) {
   const external = href.startsWith("http");
   const classes = `inline-flex items-center justify-center gap-2.5 rounded-full font-semibold transition-colors ${
-    size === "lg" ? "px-[30px] py-[18px] text-[17px]" : "px-[26px] py-4 text-base"
+    size === "lg" ? "px-7.5 py-4.5 text-[17px]" : "px-6.5 py-4 text-base"
   } ${VARIANTS[variant]} ${className}`;
   const icon =
     arrow === "right" ? <FiArrowRight aria-hidden size={18} /> : arrow === "external" ? <FiArrowUpRight aria-hidden size={18} /> : null;

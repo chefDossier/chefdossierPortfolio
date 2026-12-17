@@ -14,11 +14,11 @@ export default function BrowserFrame({ src, alt, sizes, priority = false, classN
   return (
     <div className={`overflow-hidden rounded-[14px] border border-blanc/15 bg-noir-2 ${className}`}>
       <div aria-hidden className="flex gap-1.5 bg-noir-3 px-3.5 py-2.5">
-        <span className="h-[9px] w-[9px] rounded-full bg-framboise" />
-        <span className="h-[9px] w-[9px] rounded-full bg-biscuit" />
-        <span className="h-[9px] w-[9px] rounded-full bg-blanc" />
+        <span className="h-2.25 w-2.25 rounded-full bg-framboise" />
+        <span className="h-2.25 w-2.25 rounded-full bg-biscuit" />
+        <span className="h-2.25 w-2.25 rounded-full bg-blanc" />
       </div>
-      <div className="relative aspect-[16/10] bg-noir-4">
+      <div className="relative aspect-16/10 bg-noir-4">
         <Image src={src} alt={alt} fill sizes={sizes} priority={priority} quality={60} className="object-cover object-top" />
       </div>
     </div>

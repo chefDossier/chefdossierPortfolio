@@ -36,11 +36,11 @@ export default function Home() {
       {/* ---------- HÉROS ---------- */}
       <section className="relative overflow-hidden bg-noir">
         <OutlineText className="-bottom-[6%] -left-[2%] hidden text-[clamp(160px,26vw,380px)] md:block">BÂTIR</OutlineText>
-        <div className="relative mx-auto max-w-7xl px-5 pb-12 pt-6 md:px-12 md:pb-[72px] md:pt-14">
+        <div className="relative mx-auto max-w-7xl px-5 pb-12 pt-6 md:px-12 md:pb-18 md:pt-14">
           <div className="flex flex-wrap items-end gap-[clamp(24px,4vw,56px)]">
             {/* Réseaux (desktop) + portrait en arche */}
             <div className="relative flex min-w-0 flex-[1_1_380px] gap-7">
-              <ul aria-label="Réseaux" className="hidden flex-col gap-[22px] pt-10 text-[13px] font-semibold tracking-[2px] text-texte-noir-3 md:flex">
+              <ul aria-label="Réseaux" className="hidden flex-col gap-5.5 pt-10 text-[13px] font-semibold tracking-[2px] text-texte-noir-3 md:flex">
                 {heroSocials.map((s) => (
                   <li key={s.name}>
                     <a href={s.href} target="_blank" rel="noopener noreferrer" aria-label={s.name} className="transition-colors hover:text-blanc">
@@ -50,7 +50,7 @@ export default function Home() {
                 ))}
               </ul>
               <div className="relative min-w-0 flex-1">
-                <div className="relative aspect-[4/4.4] max-h-[620px] w-full overflow-hidden rounded-[180px_180px_20px_20px] bg-framboise md:aspect-[4/5] md:rounded-[240px_240px_24px_24px]">
+                <div className="relative aspect-[4/4.4] max-h-155 w-full overflow-hidden rounded-[180px_180px_20px_20px] bg-framboise md:aspect-4/5 md:rounded-[240px_240px_24px_24px]">
                   <Image
                     src="/me/portrait_framboise.jpg"
                     alt="Portrait de Mounir"
@@ -63,13 +63,13 @@ export default function Home() {
                 </div>
                 <RoundBadge
                   id="hero"
-                  className="absolute -bottom-5 -right-1.5 w-24 md:-right-9 md:bottom-12 md:w-[150px]"
+                  className="absolute -bottom-5 -right-1.5 w-24 md:-right-9 md:bottom-12 md:w-37.5"
                 />
               </div>
             </div>
 
             {/* Identité */}
-            <div className="entree flex min-w-0 flex-[1.3_1_520px] flex-col gap-[22px] pb-3">
+            <div className="entree flex min-w-0 flex-[1.3_1_520px] flex-col gap-5.5 pb-3">
               <Eyebrow>Développeur full-stack · Entrepreneur</Eyebrow>
               <h1 className="flex flex-col gap-1.5">
                 <span className="text-[17px] font-medium tracking-[1px] text-texte-noir-2 md:text-[clamp(18px,1.8vw,24px)]">
@@ -77,7 +77,7 @@ export default function Home() {
                 </span>
                 <span className="titre-display text-[clamp(96px,13vw,200px)] leading-[0.85] text-framboise">Mounir</span>
               </h1>
-              <p className="max-w-[560px] text-[17px] leading-[1.5] text-texte-noir-2 md:text-[clamp(18px,1.6vw,22px)]">
+              <p className="max-w-140 text-[17px] leading-[1.5] text-texte-noir-2 md:text-[clamp(18px,1.6vw,22px)]">
                 Je transforme des idées en produits concrets, rapides et qui tiennent la route. Depuis Douala, pour ceux qui
                 construisent l&apos;Afrique de demain.
               </p>
@@ -106,7 +106,7 @@ export default function Home() {
             <p data-reveal className="titre-display text-[clamp(40px,5.4vw,76px)] leading-[1]">
               Je ne livre pas des sites. Je construis des outils <span className="text-framboise">qui tiennent la route.</span>
             </p>
-            <p className="max-w-[640px] text-[17px] leading-relaxed text-texte-blanc-2 md:text-[19px]">
+            <p className="max-w-160 text-[17px] leading-relaxed text-texte-blanc-2 md:text-[19px]">
               Du premier croquis à la mise en production, je conçois des applications et des sites légers, solides et pensés
               pour leurs utilisateurs. Ce portfolio lui-même pèse environ {SUMMARY.avgKo} Ko par page.
             </p>
@@ -131,7 +131,7 @@ export default function Home() {
                 </Link>
               )}
               {/* Capture mobile : le cadre ne s'affiche que lorsqu'elle existera. */}
-              <PhoneFrame alt={`${featuredApp.name} sur mobile`} className="soulever absolute bottom-0 right-[2%] w-[26%] min-w-[120px]" />
+              <PhoneFrame alt={`${featuredApp.name} sur mobile`} className="soulever absolute bottom-0 right-[2%] w-[26%] min-w-30" />
             </div>
             <div className="flex min-w-0 flex-[1_1_380px] flex-col gap-5">
               <Eyebrow>02 — L&apos;application que je développe</Eyebrow>
@@ -169,7 +169,7 @@ export default function Home() {
             {homeClients.map((p) => (
               <li key={p.slug}>
                 <Link href={`/projects/${p.slug}`} className="soulever flex flex-col gap-4">
-                  <div className="relative aspect-[16/10] overflow-hidden rounded-2xl bg-biscuit-clair">
+                  <div className="relative aspect-16/10 overflow-hidden rounded-2xl bg-biscuit-clair">
                     {p.image && (
                       <Image src={p.image} alt={`Aperçu du site ${p.name}`} fill quality={60} sizes="(min-width: 1024px) 400px, (min-width: 640px) 50vw, 92vw" className="object-cover object-top" />
                     )}

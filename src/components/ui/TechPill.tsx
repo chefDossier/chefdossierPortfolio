@@ -2,7 +2,7 @@
 export default function TechPill({ children, tone = "dark" }: { children: React.ReactNode; tone?: "dark" | "light" }) {
   return (
     <li
-      className={`rounded-full border px-3.5 py-[7px] text-[13px] font-medium ${
+      className={`rounded-full border px-3.5 py-1.75 text-[13px] font-medium ${
         tone === "dark" ? "border-blanc/25 text-blanc" : "border-noir/25 text-noir"
       }`}
     >
