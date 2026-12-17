@@ -1,9 +1,10 @@
 import Link from "next/link";
+import ExpertiseHeroBackground from "@/components/expertise/ExpertiseHeroBackground";
+import ParcoursExpertise from "@/components/expertise/ParcoursExpertise";
 import { BrowserIllustration, LayersIllustration, ShieldIllustration } from "@/components/illustrations/ExpertiseIllustrations";
 import ButtonLink from "@/components/ui/ButtonLink";
 import Eyebrow from "@/components/ui/Eyebrow";
 import Frise from "@/components/ui/Frise";
-import OutlineText from "@/components/ui/OutlineText";
 import { TechPills } from "@/components/ui/TechPill";
 import { getProject, shortNameOf, type Project } from "@/data/projects";
 import { pageMetadata } from "@/lib/metadata";
@@ -74,15 +75,29 @@ export default function ExpertisePage() {
     <>
       {/* ---------- EN-TÊTE ---------- */}
       <section className="relative overflow-hidden bg-noir">
-        <OutlineText className="-bottom-[8%] -right-[2%] hidden text-[clamp(160px,24vw,340px)] md:block">SAVOIR-FAIRE</OutlineText>
-        <div className="relative mx-auto max-w-7xl px-5 pb-16 pt-16 md:px-12 md:pb-[104px] md:pt-24">
-          <div className="flex max-w-[860px] flex-col gap-[22px]">
-            <Eyebrow>Expertise · Next.js · React · Django</Eyebrow>
-            <h1 className="titre-display text-[clamp(64px,10vw,150px)] leading-[0.98]">
-              Du besoin
-              {/* Marge avant la 2e ligne : l'accent du « À » en Anton monte jusqu'à la ligne du dessus. */}
-              <span className="mt-[0.14em] block text-framboise">à la mise en ligne.</span>
-            </h1>
+        {/* Fond décoratif en premier (aria-hidden) : halo, grille, losanges, signature */}
+        <ExpertiseHeroBackground />
+        <div className="relative mx-auto max-w-7xl px-5 pb-16 pt-12 md:px-12 md:pb-[88px] md:pt-[72px]">
+          <div className="flex flex-wrap items-center gap-10">
+            <div className="flex min-w-0 flex-[1_1_520px] flex-col gap-6">
+              <Eyebrow>Expertise · Next.js · React · Django</Eyebrow>
+              <h1 className="titre-display text-[clamp(64px,7.6vw,116px)] leading-[0.98]">
+                Du besoin
+                {/* Marge avant « À » : l'accent en Anton monte jusqu'à la ligne du dessus. */}
+                <span className="mt-[0.14em] block text-framboise">
+                  À la mise
+                  <br />
+                  en ligne.
+                </span>
+              </h1>
+              <p className="max-w-[480px] text-[17px] leading-relaxed text-texte-noir-2 md:text-[clamp(17px,1.5vw,20px)]">
+                Je prends un projet à l&apos;idée et je le livre en production : maquette, code, serveur, mise en ligne. Un seul
+                interlocuteur du début à la fin.
+              </p>
+            </div>
+            <div className="flex min-w-0 flex-[1_1_440px] justify-center">
+              <ParcoursExpertise />
+            </div>
           </div>
         </div>
       </section>

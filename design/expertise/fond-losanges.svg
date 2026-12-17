@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" class="losanges" viewBox="0 0 400 400" fill="none" overflow="visible">
+<rect x="60" y="60" width="280" height="280" transform="rotate(45 200 200)" stroke="rgba(205,0,67,.35)" stroke-width="1"></rect>
+<rect x="100" y="100" width="200" height="200" transform="rotate(45 200 200)" stroke="rgba(255,255,255,.08)" stroke-width="1" stroke-dasharray="3 6"></rect>
+<rect x="20" y="20" width="360" height="360" transform="rotate(45 200 200)" stroke="rgba(255,255,255,.06)" stroke-width="1"></rect>
+<rect x="196" y="-58" width="8" height="8" transform="rotate(45 200 -54)" fill="#CD0043"></rect>
+<rect x="196" y="450" width="8" height="8" transform="rotate(45 200 454)" fill="#FF8AAE"></rect>
+</svg>

@@ -1,0 +1,23 @@
+/* Animation du parcours de la page Expertise : jouée une seule fois au chargement */
+.chemin .trace { animation: trace 2.4s cubic-bezier(.6,0,.2,1) .3s both; }
+@keyframes trace { from { stroke-dasharray: 1000; stroke-dashoffset: 1000; } to { stroke-dasharray: 1000; stroke-dashoffset: 0; } }
+.chemin .st { transform-box: fill-box; transform-origin: center; animation: pop .5s cubic-bezier(.2,.8,.2,1) both; }
+.chemin .s0 { animation-delay: .2s; } .chemin .s1 { animation-delay: .8s; } .chemin .s2 { animation-delay: 1.3s; }
+.chemin .s3 { animation-delay: 1.8s; } .chemin .s4 { animation-delay: 2.4s; }
+@keyframes pop { from { opacity: 0; transform: scale(.7); } }
+@media (prefers-reduced-motion: reduce) { .chemin .trace, .chemin .st { animation: none; } }
+
+/* Fond de l'en-tête Expertise : grille, lueur framboise, losanges en filigrane */
+.fond { position: absolute; inset: 0; pointer-events: none; }
+.grille {
+  background-image: linear-gradient(rgba(255,255,255,.05) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.05) 1px, transparent 1px);
+  background-size: 56px 56px; background-position: -1px -1px;
+  -webkit-mask-image: radial-gradient(ellipse 70% 80% at 72% 55%, #000 30%, transparent 75%);
+  mask-image: radial-gradient(ellipse 70% 80% at 72% 55%, #000 30%, transparent 75%);
+}
+.halo { background: radial-gradient(circle at 74% 56%, rgba(205,0,67,.22), transparent 38%); }
+.losanges { position: absolute; top: 50%; left: 74%; width: min(62vw, 820px); aspect-ratio: 1; translate: -50% -46%; animation: tourne 90s linear infinite; }
+@keyframes tourne { to { rotate: 360deg; } }
+.signature { position: absolute; right: clamp(20px, 4vw, 48px); bottom: 28px; font-family: ui-monospace, Menlo, monospace; font-size: 12px; letter-spacing: 2px; color: rgba(255,255,255,.28); }
+@media (max-width: 767px) { .losanges { left: 50%; top: 70%; width: 120vw; } .signature { display: none; } }
+@media (prefers-reduced-motion: reduce) { .losanges { animation: none; } }
