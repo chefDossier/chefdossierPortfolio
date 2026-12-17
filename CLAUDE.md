@@ -28,6 +28,7 @@ pnpm start    # sert le build
 ```
 Il n'y a **pas de tests** pour l'instant. Vérification = `pnpm lint` + `pnpm build` + contrôle visuel.
 La CI GitHub Actions (`.github/workflows/ci.yml`) lance `pnpm install --frozen-lockfile`, `pnpm lint` et `pnpm build` à chaque push et PR sur `main`. Actions épinglées par SHA de commit : garder ce principe lors des mises à jour.
+**Dependabot** (`.github/dependabot.yml`) : PR de mises à jour npm chaque lundi 9 h (Douala) et GitHub Actions chaque mois, groupées (mineures/correctifs ; `next` + `eslint-config-next` ensemble ; `react` + `react-dom` + types ensemble), avec un délai de 7 jours après publication (30 jours pour une majeure). Versions majeures du framework et des outils ignorées : migration manuelle.
 
 ---
 
@@ -113,6 +114,7 @@ Règles impératives :
 - Vestiges nettoyés le 2026-12-16 : `createRequire` inutilisé dans `postcss.config.mjs`, et entrée `api.js` dans `.gitignore` (qui aurait masqué un fichier malveillant). Si un `api.js` réapparaît, c'est une alerte.
 - Avant d'ajouter une dépendance : vérifier le nom exact (typosquatting), la popularité, le mainteneur, et l'absence de script `postinstall` suspect.
 - Scripts d'installation des dépendances : déclarés dans `pnpm-workspace.yaml` (`allowBuilds`), **refusés par défaut**. pnpm 12 fait échouer l'installation (et la CI) si un nouveau paquet en a un non déclaré : l'ajouter à `false`, et ne passer à `true` que si le paquet ne fonctionne pas sans, après avoir lu le script.
+- **PR Dependabot** : jamais de fusion automatique. Avant de fusionner : CI verte, lire le changelog, vérifier qu'aucun nouveau paquet n'apparaît dans le lockfile sans raison, et refuser tout nouveau script d'installation (`allowBuilds`). Ne pas raccourcir le `cooldown`.
 - Ne jamais committer de secrets ; les `.env*` sont ignorés.
 - Le store pnpm local (`.pnpm-store*/`, ex. `.pnpm-storev11/`) ne doit **jamais** être committé : il est dans `.gitignore`, ne pas retirer cette règle.
 
