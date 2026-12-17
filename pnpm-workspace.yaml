@@ -4,3 +4,8 @@
 allowBuilds:
   sharp: false
   unrs-resolver: false
+
+# Délai de sécurité : pnpm ne choisit pas une version publiée il y a moins de 7 jours (10 080 minutes).
+# Même principe que le « cooldown » de Dependabot : un paquet compromis est généralement retiré entre-temps.
+# Ne pas réduire ce délai. Les correctifs de sécurité urgents se traitent au cas par cas.
+minimumReleaseAge: 10080
