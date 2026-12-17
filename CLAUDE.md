@@ -156,6 +156,7 @@ Règles impératives :
 - Utiliser les tokens de `globals.css` (`@theme`) plutôt que des valeurs hex en dur répétées. Toute nouvelle couleur d'accent devient une variable de thème.
 - Pas de CSS inline (`style={{}}`) sauf valeur réellement dynamique.
 - Mobile-first : classes de base pour mobile, puis `md:` / `lg:`.
+- Écriture canonique Tailwind v4 dès qu'un équivalent exact existe : échelle d'espacement de 4 px (`gap-5.5` et non `gap-[22px]`, `max-w-205` et non `max-w-[820px]`), opacité `/12` et non `/[0.12]`, `z-100`, `aspect-16/10`. Valeurs arbitraires gardées seulement sans équivalent (tailles de texte, arrondis, interlignes, `%`, `em`, `clamp()`).
 - Ordre des classes cohérent (layout → spacing → typo → couleurs → états/transitions).
 - Pas de classes de debug (`bg-red-500`, `test-debug`) dans un commit.
 
