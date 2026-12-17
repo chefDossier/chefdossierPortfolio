@@ -172,11 +172,10 @@ body {
   mask-image: radial-gradient(ellipse 70% 80% at 72% 55%, #000 30%, transparent 75%);
 }
 .halo { background: radial-gradient(circle at 74% 56%, rgba(205,0,67,.22), transparent 38%); }
-.losanges { position: absolute; top: 50%; left: 74%; width: min(62vw, 820px); aspect-ratio: 1; translate: -50% -46%; animation: tourne 90s linear infinite; }
-@keyframes tourne { to { rotate: 360deg; } }
+/* Rotation en boucle du fichier d'origine supprimée (décision du 2026-12-17) : le design system n'a aucune animation en boucle. */
+.losanges { position: absolute; top: 50%; left: 74%; width: min(62vw, 820px); aspect-ratio: 1; translate: -50% -46%; }
 .signature { position: absolute; right: clamp(20px, 4vw, 48px); bottom: 28px; font-family: ui-monospace, Menlo, monospace; font-size: 12px; letter-spacing: 2px; color: rgba(255,255,255,.28); }
 @media (max-width: 767px) { .losanges { left: 50%; top: 70%; width: 120vw; } .signature { display: none; } }
-@media (prefers-reduced-motion: reduce) { .losanges { animation: none; } }
 
 /* Ajout (hors fichier du designer) : sur mobile, les deux petits losanges d'accent du fond passent sur le paragraphe. */
 @media (max-width: 767px) { .losanges rect:nth-child(n + 4) { display: none; } }
