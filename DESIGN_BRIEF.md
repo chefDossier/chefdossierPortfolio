@@ -18,7 +18,7 @@ Le redesign ne doit **pas** introduire de contenu faux ou exclu :
 - **Yutys** est un projet de **Yiafri**, pas un produit personnel de Mounir : écrire « l'application que je développe », jamais « mon produit » ni « créateur de Yutys ».
 - **Positionnement de marque** : « Développeur full-stack · Entrepreneur » (« entrepreneur » est voulu).
 - **Positionnement** : développeur **full-stack Next.js / React / Django** d'abord. L'IA et le Green IT sont des orientations, pas des expertises prouvées : ne pas afficher de compétences IA (deep learning, modèles prédictifs…) comme acquises.
-- **Projets exclus**, à ne jamais montrer : Helep, Nexora et tout dashboard d'administration, Fiest, Monya Industrie, Jet Hotel, Ads Aura, Alpixn.
+- **Projets exclus**, à ne jamais montrer : Fiest, Monya Industrie, Jet Hotel, Ads Aura, Alpixn.
 - **Aucun chiffre inventé** : pas de faux témoignages, pas de faux compteurs (« 50 clients satisfaits »…), pas de métriques de projet non fournies.
 - **Références du CV** : jamais leurs numéros de téléphone sur le site.
 - **Positionnement écoconception** : le site affiche publiquement son poids (≈ 230 Ko/page) et son empreinte (≈ 0,025 g CO₂e/visite, note A+). **Le redesign doit rester léger** (voir §7), sinon ces chiffres publiés deviennent faux.

@@ -1,5 +1,5 @@
 // Source unique des projets affichés sur le portfolio.
-// Règle (CLAUDE.md §7) : ne jamais ajouter de projet lié à Helep, Nexora, à un dashboard d'administration, ni Fiest, ni Monya, ni Jet Hotel.
+// Règle (CLAUDE.md §7) : ne jamais ajouter de projet lié à Fiest, ni Monya, ni Jet Hotel.
 
 export type ProjectCategory = "app" | "client";
 

@@ -127,7 +127,7 @@ Règles impératives :
 |---|---|
 | `data/sustainability.ts` | `LIGHTHOUSE = null` depuis le redesign : relancer PageSpeed Insights (mobile) sur la version en ligne et renseigner les 4 scores. |
 | `PhoneFrame` | prévu pour une capture mobile de Yutys, masqué tant qu'elle n'existe pas. |
-| Global | README = template par défaut ; pas de CV PDF (en attente d'une version **sans les numéros des références**). |
+| Global | Pas de CV PDF (en attente d'une version **sans les numéros des références**). |
 
 ---
 
@@ -205,7 +205,7 @@ Règles impératives :
 - **Positionnement de marque** : « Développeur full-stack · Entrepreneur » (le mot « entrepreneur » est voulu).
 - **Positionnement** : développeur **full-stack Next.js / Django** en premier ; IA et Green IT comme orientation, pas comme expertise principale sans projet pour le prouver.
 - **Projets à montrer** : be-bright, divine_care, green_cycle, parfume_Store, et tous les autres projets personnels (yutys, shethrives-global, world-changers, yiafri).
-- **Projets à NE JAMAIS montrer** : tout ce qui concerne **Helep**, **Nexora** (NEXORA, nexora-web, nexora_dashboard) et les **dashboards / panneaux d'admin** (ex. Helep_Admin_PanelV2). Ni **Fiest**, ni **Monya Industrie**, ni **Jet Hotel** (retirés le 2026-12-16), ni **Ads Aura**, ni **Alpixn**.
+- **Projets à NE JAMAIS montrer** : **Fiest**, **Monya Industrie**, **Jet Hotel** (retirés le 2026-12-16), **Ads Aura** et **Alpixn**.
 - **Exercices d'école** (projetjava, projetcplus) : non mis en avant.
 - **Références du CV** : jamais leurs numéros sur le site → « Références sur demande ».
 - **WhatsApp** officiel : 692854104 (confirmé par le CV).
