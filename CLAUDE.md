@@ -68,7 +68,7 @@ src/
 assets/brand/           # Fichiers sources du logo et du monogramme (SVG + PNG), non servis
 scripts/measure-weight.mjs  # Mesure du poids des pages via Chrome → mettre à jour data/sustainability.ts
 public/
-  me/                   # portrait_couleur_detoure.webp (héros de l'accueil, fond transparent) · portrait_framboise.jpg (JSON-LD uniquement) · portrait_nb_detoure_web.webp (À propos, fond transparent)
+  me/                   # portrait_couleur_detoure.webp (héros de l'accueil ≥ 1024 px, fond transparent) · portrait_framboise.jpg (héros de l'accueil < 1024 px dans l'arche, JSON-LD) · portrait_nb_detoure_web.webp (À propos, fond transparent)
   projects/             # Captures des projets : <slug>.webp, 1440×900 (référencées par `image` dans projects.ts)
 ```
 
@@ -183,6 +183,7 @@ Règles impératives :
 - Animations en `transform`/`opacity` uniquement ; transitions ciblées (`transition-colors`, `transition-[filter]`), jamais `transition-all`.
 - Pas de `backdrop-blur` ni de flou lourd (coûteux au rendu, surtout sur un en-tête fixe).
 - Deux polices seulement (Geist + Anton, via `next/font`, auto-hébergées, Anton en une seule graisse) : n'en ajouter aucune autre.
+- **Images** : une image différente selon l'écran (héros de l'accueil) → `<picture>` + `getImageProps` de `next/image`, pour qu'une seule soit téléchargée.
 - **Images** : toujours `next/image` avec un `sizes` en **pixels** (pas en `vw`), sinon Next ignore les tailles intermédiaires 480/576 px de `next.config.ts` et sert du 640 px. `quality={60}` pour les captures et portraits (qualités autorisées : 60 et 75).
 - **Accents en Anton** : les capitales accentuées (É, À, Ê…) montent très haut. Un titre Anton sur plusieurs lignes dont une ligne peut commencer par une capitale accentuée doit avoir un interligne ≥ 1,1 (ou une marge `mt-[0.14em]` sur la ligne concernée).
 

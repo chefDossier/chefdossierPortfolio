@@ -1,49 +1,69 @@
-import Image from "next/image";
+import { getImageProps } from "next/image";
 import ButtonLink from "@/components/ui/ButtonLink";
 import RoundBadge from "@/components/ui/RoundBadge";
 import { SOCIALS } from "@/data/socials";
 
 const heroSocials = SOCIALS.filter((s) => s.short);
 
+const PORTRAIT_ALT = "Portrait de Mounir, la main contre la tempe, regard pensif";
+
+/* Portrait : une seule image téléchargée selon l'écran (<picture>, via getImageProps de next/image).
+   Sous 1024 px : photo d'origine dans l'arche (comme avant l'accueil v2).
+   Dès 1024 px : portrait détouré. Largeur affichée ≈ 604 à 770 px : paliers 640 / 750 / 828. */
+const mobilePortrait = getImageProps({
+  src: "/me/portrait_framboise.jpg",
+  alt: PORTRAIT_ALT,
+  width: 1586,
+  height: 1837,
+  priority: true,
+  quality: 60,
+  sizes: "(min-width: 768px) 800px, (min-width: 480px) 600px, 360px",
+}).props;
+const desktopPortrait = getImageProps({
+  src: "/me/portrait_couleur_detoure.webp",
+  alt: PORTRAIT_ALT,
+  width: 916,
+  height: 900,
+  quality: 75,
+  sizes: "(min-width: 1441px) 780px, (min-width: 1100px) 750px, 640px",
+}).props;
+
 /**
  * En-tête de l'accueil sur fond framboise. La navigation (layout) est posée par-dessus, en absolute.
- * Sous 1024 px : portrait centré en haut, badge à sa droite, puis le texte, les boutons et les réseaux en ligne.
- * Dès 1024 px : portrait à gauche qui « sort » du bas, réseaux en colonne et badge à gauche, texte aligné à droite.
+ * Sous 1024 px : portrait en arche, badge en bas à droite, puis le texte, les boutons et les réseaux en ligne.
+ * Dès 1024 px : tient dans la hauteur de l'écran (moins la frise) ; portrait détouré à gauche qui « sort » du bas,
+ * réseaux en colonne et badge à gauche, texte aligné à droite (nom borné par la largeur et la hauteur de l'écran).
  */
 export default function HomeHero() {
   return (
     <section className="fond-framboise overflow-hidden [--lueur-pos:50%_34%] [--lueur-taille:90%_60%] lg:[--lueur-pos:34%_62%] lg:[--lueur-taille:55%_75%]">
-      <div className="relative mx-auto flex max-w-340 flex-col px-5 pt-15 md:px-12 md:pt-18 lg:min-h-215 lg:pt-24">
-        {/* Portrait + badge. En desktop, ce bloc devient statique : ils se placent par rapport au conteneur.
-            Position du portrait en desktop : il recule vers la gauche quand le nom grandit (au-delà de 1440 px),
-            pour que le nom ne passe jamais sur le visage ; il atteint le bord du conteneur à 1600 px (les réseaux
-            tombent alors dans la zone transparente de l'image). Hauteur bornée à 58vw entre 1024 et 1300 px. */}
-        <div className="relative -mx-5 h-100 md:-mx-12 md:h-130 lg:static lg:mx-0 lg:h-auto">
-          <Image
-            src="/me/portrait_couleur_detoure.webp"
-            alt="Portrait de Mounir, la main contre la tempe, regard pensif"
-            width={916}
-            height={900}
-            priority
-            quality={75}
-            // Largeur affichée : ≈ 604 px à 1024, 650 px à 1100, 770 px dès 1300. Paliers servis : 640, 750 (≤ 2,6 % agrandi), 828.
-            sizes="(min-width: 1441px) 780px, (min-width: 1100px) 750px, (min-width: 1024px) 640px, (min-width: 768px) 528px, 400px"
-            className="absolute bottom-0 left-1/2 h-98 w-auto max-w-none translate-x-[-46%] mask-r-from-72% mask-r-to-98% md:h-128 lg:left-[clamp(0px,calc(9vw_-_34px),calc((1600px_-_100vw)_*_0.6))] lg:h-[min(88%,780px,58vw)] lg:translate-x-0"
-          />
+      <div className="relative mx-auto flex max-w-340 flex-col px-5 pt-23 md:px-12 md:pt-32 lg:h-[calc(100dvh-22px)] lg:min-h-150 lg:pt-24">
+        {/* Portrait + badge. En desktop, ces blocs deviennent statiques : portrait et badge se placent par rapport au conteneur. */}
+        <div className="relative lg:static">
+          <div className="relative aspect-[4/4.4] max-h-155 w-full overflow-hidden rounded-[180px_180px_20px_20px] bg-framboise md:aspect-4/5 md:rounded-[240px_240px_24px_24px] lg:static lg:aspect-auto lg:max-h-none lg:overflow-visible lg:rounded-none lg:bg-transparent">
+            <picture>
+              <source media="(min-width: 1024px)" srcSet={desktopPortrait.srcSet} sizes={desktopPortrait.sizes} width={916} height={900} />
+              <img
+                {...mobilePortrait}
+                alt={PORTRAIT_ALT}
+                className="absolute inset-0 size-full object-cover object-[50%_30%] lg:inset-auto lg:bottom-0 lg:left-[clamp(0px,calc(9vw_-_34px),110px)] lg:h-[min(86%,760px,58vw)] lg:w-auto lg:max-w-none lg:mask-r-from-72% lg:mask-r-to-98%"
+              />
+            </picture>
+          </div>
           <RoundBadge
             id="hero"
             variant="outline"
-            className="absolute bottom-4.5 right-3.5 w-23 md:right-12 md:w-30 lg:bottom-14 lg:left-12 lg:right-auto lg:w-33"
+            className="absolute -bottom-5 -right-1.5 w-24 md:-right-9 md:bottom-12 md:w-37.5 lg:bottom-10 lg:left-12 lg:right-auto lg:w-28"
           />
         </div>
 
         {/* Texte : au-dessus du portrait (z-10) */}
-        <div className="entree z-10 flex flex-col gap-5 pb-6 pt-7 lg:my-auto lg:ml-auto lg:w-[min(640px,52%)] lg:items-end lg:gap-6.5 lg:pb-20 lg:pt-10 lg:text-right">
-          <p className="max-w-110 text-[13px] font-medium uppercase leading-[1.6] tracking-[1px] lg:text-base lg:tracking-[1.2px]">
+        <div className="entree z-10 flex flex-col gap-5 pb-6 pt-7 lg:my-auto lg:ml-auto lg:w-[min(560px,50%)] lg:items-end lg:gap-6 lg:pb-16 lg:pt-8 lg:text-right">
+          <p className="max-w-110 text-[13px] font-medium uppercase leading-[1.6] tracking-[1px] lg:max-w-100 lg:text-sm lg:tracking-[1.4px]">
             Développeur full-stack et entrepreneur. Je transforme des idées en produits concrets, rapides et qui tiennent la
             route.
           </p>
-          <h1 className="titre-display flex flex-col text-[clamp(68px,12vw,104px)] leading-[0.98] text-biscuit lg:items-end lg:text-[clamp(96px,10.5vw,168px)]">
+          <h1 className="titre-display flex flex-col text-[clamp(68px,12vw,104px)] leading-[0.98] text-biscuit lg:items-end lg:text-[length:clamp(72px,min(7vw,13dvh),120px)]">
             <span>Mountessou</span>
             <span className="flex items-center gap-[0.14em]">
               <span aria-hidden className="block size-[0.3em] rotate-45 border-[0.05em] border-biscuit" />
@@ -63,7 +83,7 @@ export default function HomeHero() {
             Hors du bloc animé : son transform (.entree) servirait sinon de référence au positionnement. */}
         <ul
           aria-label="Réseaux"
-          className="z-10 flex gap-6.5 pb-11 text-[13px] font-semibold tracking-[2px] lg:absolute lg:left-12 lg:top-65 lg:flex-col lg:pb-0"
+          className="z-10 flex gap-6.5 pb-11 text-[13px] font-semibold tracking-[2px] lg:absolute lg:left-12 lg:top-[30%] lg:flex-col lg:pb-0"
         >
           {heroSocials.map((s) => (
             <li key={s.name}>
