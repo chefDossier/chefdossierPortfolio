@@ -20,7 +20,7 @@ export default function HomeClients() {
         <div className="flex flex-wrap items-end justify-between gap-5">
           <div className="flex flex-col gap-3.5">
             <Eyebrow tone="light">03 — Ils m&apos;ont fait confiance</Eyebrow>
-            <h2 data-reveal className="titre-display text-[clamp(40px,5.6vw,84px)] leading-[1.08]">
+            <h2 data-reveal className="titre-display text-[clamp(34px,10vw,84px)] leading-[1.08] md:text-[clamp(56px,5.6vw,84px)]">
               {CLIENT_PROJECTS.length} sites livrés
               <br />
               pour des écoles, ONG

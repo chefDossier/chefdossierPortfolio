@@ -10,9 +10,9 @@ export default function HomeClosing() {
   return (
     <section className="fond-framboise relative overflow-hidden [--lueur-pos:70%_40%] [--lueur-taille:90%_70%] md:[--lueur-pos:78%_40%] md:[--lueur-taille:60%_90%]">
       <div className="mx-auto flex max-w-7xl flex-wrap items-end justify-between gap-10 px-5 pb-12 pt-18 md:px-12 md:pb-[clamp(80px,9vw,120px)] md:pt-[clamp(96px,11vw,160px)]">
-        <div className="flex flex-col gap-5.5 md:gap-7">
+        <div className="flex min-w-0 flex-col gap-5.5 md:gap-7">
           <Eyebrow tone="biscuit">04 — Et maintenant ?</Eyebrow>
-          <p data-reveal className="titre-display text-[clamp(64px,11vw,168px)] text-biscuit">
+          <p data-reveal className="titre-display text-[clamp(52px,16vw,96px)] text-biscuit md:text-[clamp(96px,11vw,168px)]">
             Construisons
             <br />
             la suite.
