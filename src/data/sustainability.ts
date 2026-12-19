@@ -4,7 +4,7 @@
 
 export const MEASURED_AT = "2026-12-19";
 // Accueil v2 (2026-12-19) : mesuré en local (pnpm start) avant / après, écart appliqué aux valeurs de production
-// du 2026-12-16 (+52 Ko pour l'accueil, +2 Ko de CSS commun pour les autres pages). À remesurer en production après déploiement.
+// du 2026-12-16 (+46 Ko pour l'accueil, +2 Ko de CSS commun pour les autres pages). À remesurer en production après déploiement.
 
 export type PageMeasure = {
   path: string;
@@ -17,7 +17,7 @@ export type PageMeasure = {
 };
 
 export const PAGES: readonly PageMeasure[] = [
-  { path: "/", label: "Accueil", ko: 299, requests: 19, co2g: 0.032 },
+  { path: "/", label: "Accueil", ko: 293, requests: 19, co2g: 0.031 },
   { path: "/projects", label: "Projets", ko: 293, requests: 23, co2g: 0.031 },
   { path: "/projects/yutys", label: "Fiche projet (Yutys)", ko: 249, requests: 17, co2g: 0.027 },
   { path: "/expertise", label: "Expertise", ko: 229, requests: 16, co2g: 0.024 },

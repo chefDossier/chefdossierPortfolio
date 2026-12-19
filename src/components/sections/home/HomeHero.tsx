@@ -26,7 +26,8 @@ export default function HomeHero() {
             height={900}
             priority
             quality={75}
-            sizes="(min-width: 1024px) 800px, (min-width: 768px) 528px, 400px"
+            // Largeur affichée : ≈ 604 px à 1024, 650 px à 1100, 770 px dès 1300. Paliers servis : 640, 750 (≤ 2,6 % agrandi), 828.
+            sizes="(min-width: 1441px) 780px, (min-width: 1100px) 750px, (min-width: 1024px) 640px, (min-width: 768px) 528px, 400px"
             className="absolute bottom-0 left-1/2 h-98 w-auto max-w-none translate-x-[-46%] mask-r-from-72% mask-r-to-98% md:h-128 lg:left-[clamp(0px,calc(9vw_-_34px),calc((1600px_-_100vw)_*_0.6))] lg:h-[min(88%,780px,58vw)] lg:translate-x-0"
           />
           <RoundBadge
