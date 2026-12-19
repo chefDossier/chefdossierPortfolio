@@ -1,6 +1,6 @@
-import CtaBanner from "@/components/ui/CtaBanner";
 import Frise from "@/components/ui/Frise";
 import HomeClients from "@/components/sections/home/HomeClients";
+import HomeClosing from "@/components/sections/home/HomeClosing";
 import HomeFeaturedApp from "@/components/sections/home/HomeFeaturedApp";
 import HomeHero from "@/components/sections/home/HomeHero";
 import HomeManifesto from "@/components/sections/home/HomeManifesto";
@@ -18,9 +18,7 @@ export default function Home() {
       {featuredApp && <HomeFeaturedApp project={featuredApp} />}
       <HomeClients />
       <HomeStats />
-
-      {/* ---------- 04 — APPEL FINAL ---------- */}
-      <CtaBanner eyebrow="04 — Et maintenant ?" line1="Construisons" line2="la suite." layout="stack" size="xl" />
+      <HomeClosing />
     </>
   );
 }
