@@ -15,6 +15,7 @@ body{margin:0}
 a{color:inherit;text-decoration:none}
 button{font-family:inherit;cursor:pointer}
 .frise{height:16px;background-image:linear-gradient(135deg,#CD0043 25%,transparent 25%),linear-gradient(225deg,#CD0043 25%,transparent 25%),linear-gradient(315deg,#CD0043 25%,transparent 25%),linear-gradient(45deg,#CD0043 25%,transparent 25%);background-size:16px 16px;background-position:8px 0,8px 0,0 0,0 0}
+.frise-hero{height:16px;background-color:#FFFFFF;background-image:linear-gradient(135deg,#6E0027 25%,transparent 25%),linear-gradient(225deg,#6E0027 25%,transparent 25%);background-size:16px 16px;background-position:8px 0,8px 0}
 </style>
 </helmet>
 <div style="width: 390px; position: relative; background: #0E0D0D; color: #FFFFFF; font-family: Geist, system-ui, sans-serif; overflow: hidden">
@@ -33,29 +34,33 @@ button{font-family:inherit;cursor:pointer}
 </div>
 </sc-if>
 
-<div style="padding: 20px 20px 48px; display: flex; flex-direction: column; gap: 24px">
-<div style="display: flex; justify-content: space-between; align-items: center">
-<a href="Mobile.dc.html" style="display: flex; align-items: center; gap: 10px"><span aria-hidden="true" style="width: 14px; height: 14px; background: #CD0043; transform: rotate(45deg); display: block"></span><span style="font-family: Anton, sans-serif; font-size: 22px">MOUNIR</span></a>
-<button type="button" onClick="{{toggle}}" aria-label="Ouvrir le menu" style="width: 48px; height: 48px; border-radius: 999px; border: none; background: rgba(255,255,255,.1); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 5px"><span style="width: 20px; height: 2px; background: #FFFFFF"></span><span style="width: 20px; height: 2px; background: #FFFFFF"></span></button>
+<div style="background: radial-gradient(ellipse 90% 60% at 50% 34%, #B0003C 0%, #8E0033 50%, #5E0022 100%); color: #FCE7D2; position: relative">
+<div style="padding: 20px 20px 0; display: flex; justify-content: space-between; align-items: center; position: relative; z-index: 2">
+<a href="Mobile.dc.html" style="display: flex; align-items: center; gap: 10px"><span aria-hidden="true" style="width: 14px; height: 14px; background: #FBCB9A; transform: rotate(45deg); display: block"></span><span style="font-family: Anton, sans-serif; font-size: 22px">MOUNIR</span></a>
+<button type="button" onClick="{{toggle}}" aria-label="Ouvrir le menu" style="width: 48px; height: 48px; border-radius: 999px; border: none; background: rgba(40,0,14,.3); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 5px"><span style="width: 20px; height: 2px; background: #FCE7D2"></span><span style="width: 20px; height: 2px; background: #FCE7D2"></span></button>
 </div>
-<div style="position: relative">
-<div data-picture-slot style="width: 100%; aspect-ratio: 4 / 4.4; border-radius: 180px 180px 20px 20px; background: #1E1B1B; display: flex; align-items: center; justify-content: center; font-size: 13px; color: #B5ADA8">Portrait détouré</div>
-<svg width="96" height="96" viewBox="0 0 150 150" role="img" aria-label="Développeur, entrepreneur, Douala" style="position: absolute; right: -6px; bottom: -20px">
-<circle cx="75" cy="75" r="74" fill="#CD0043"></circle>
+<div style="position: relative; height: 400px; margin-top: -8px">
+<img src="../../public/me/portrait_couleur_detoure.webp" alt="Portrait de Mounir, la main contre la tempe, regard pensif" style="position: absolute; left: 50%; bottom: 0; transform: translateX(-46%); height: 392px; width: auto; display: block; -webkit-mask-image: linear-gradient(to right, #000 72%, transparent 98%); mask-image: linear-gradient(to right, #000 72%, transparent 98%)">
+<svg width="92" height="92" viewBox="0 0 150 150" role="img" aria-label="Développeur, entrepreneur, Douala" style="position: absolute; right: 14px; bottom: 18px">
+<circle cx="75" cy="75" r="73" fill="#5E0022" stroke="#FBCB9A" stroke-width="1.5"></circle>
 <defs><path id="rondm" d="M75 75 m-54 0 a54 54 0 1 1 108 0 a54 54 0 1 1 -108 0"></path></defs>
-<text font-family="Geist, sans-serif" font-size="12" font-weight="700" fill="#FFFFFF"><textPath href="#rondm" textLength="336" lengthAdjust="spacing">DÉVELOPPEUR · ENTREPRENEUR · DOUALA ·</textPath></text>
-<rect x="63" y="63" width="24" height="24" fill="#FFFFFF" transform="rotate(45 75 75)"></rect>
+<text font-family="Geist, sans-serif" font-size="12" font-weight="700" fill="#FCE7D2"><textPath href="#rondm" textLength="336" lengthAdjust="spacing">DÉVELOPPEUR · ENTREPRENEUR · DOUALA ·</textPath></text>
+<rect x="64" y="64" width="22" height="22" fill="#FBCB9A" transform="rotate(45 75 75)"></rect>
 </svg>
 </div>
-<span style="font-size: 12px; font-weight: 700; letter-spacing: 2.5px; color: #FF8AAE; padding-top: 8px">DÉVELOPPEUR FULL-STACK · ENTREPRENEUR</span>
-<h1 style="margin: 0; display: flex; flex-direction: column; gap: 4px"><span style="font-size: 17px; font-weight: 500; color: #E9E4E1">Mountessou Nsangou</span><span style="font-family: Anton, sans-serif; font-weight: 400; font-size: 104px; line-height: .85; color: #CD0043">MOUNIR</span></h1>
-<p style="margin: 0; font-size: 17px; line-height: 1.5; color: #E9E4E1">Je transforme des idées en produits concrets, rapides et qui tiennent la route. Depuis Douala, pour ceux qui construisent l'Afrique de demain.</p>
+<div style="padding: 28px 20px 44px; display: flex; flex-direction: column; gap: 20px; background: linear-gradient(#5E0022, #6E0027)">
+<p style="margin: 0; font-size: 13px; font-weight: 500; line-height: 1.6; letter-spacing: 1px; text-transform: uppercase">Développeur full-stack et entrepreneur. Je transforme des idées en produits concrets, rapides et qui tiennent la route.</p>
+<h1 style="margin: 0; font-family: Anton, sans-serif; font-weight: 400; font-size: 68px; line-height: .98; color: #FBCB9A; display: flex; flex-direction: column"><span>MOUNTESSOU</span><span style="display: flex; align-items: center; gap: 10px"><span aria-hidden="true" style="width: 20px; height: 20px; border: 3px solid #FBCB9A; transform: rotate(45deg); display: block; box-sizing: border-box"></span>MOUNIR</span></h1>
 <div style="display: flex; flex-direction: column; gap: 10px">
-<a href="Projets.dc.html" style="text-align: center; padding: 16px; border-radius: 999px; background: #FFFFFF; color: #0E0D0D; font-weight: 600; font-size: 16px">Voir mes réalisations →</a>
-<a href="Contact.dc.html" style="text-align: center; padding: 16px; border-radius: 999px; border: 1.5px solid rgba(255,255,255,.4); font-weight: 600; font-size: 16px">Parlons de votre projet</a>
+<a href="Projets.dc.html" style="text-align: center; padding: 16px; border-radius: 999px; background: #FBCB9A; color: #0E0D0D; font-weight: 600; font-size: 16px">Voir mes réalisations →</a>
+<a href="Contact.dc.html" style="text-align: center; padding: 16px; border-radius: 999px; border: 1.5px solid rgba(252,231,210,.5); font-weight: 600; font-size: 16px">Parlons de votre projet</a>
+</div>
+<ul aria-label="Réseaux" style="list-style: none; margin: 0; padding: 4px 0 0; display: flex; gap: 26px; font-size: 13px; font-weight: 600; letter-spacing: 2px">
+<li><a href="https://www.linkedin.com/in/mo-mounir-70a836300">IN</a></li><li><a href="https://github.com/chefDossier">GH</a></li><li><a href="https://www.instagram.com/momounirchefdoss">IG</a></li><li><a href="https://wa.me/237692854104">WA</a></li>
+</ul>
 </div>
 </div>
-<div class="frise" aria-hidden="true"></div>
+<div class="frise-hero" aria-hidden="true"></div>
 
 <div style="background: #FFFFFF; color: #0E0D0D; padding: 56px 20px; display: flex; flex-direction: column; gap: 18px">
 <span style="font-size: 12px; font-weight: 700; letter-spacing: 2.5px; color: #CD0043">01 — MANIFESTE</span>
@@ -75,16 +80,18 @@ button{font-family:inherit;cursor:pointer}
 
 <div style="background: #FBCB9A; color: #0E0D0D; padding: 40px 20px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px 16px">
 <div style="display: flex; flex-direction: column; gap: 4px"><span style="font-family: Anton, sans-serif; font-size: 44px; line-height: 1">8</span><span style="font-size: 13px; font-weight: 600">projets livrés</span></div>
-<div style="display: flex; flex-direction: column; gap: 4px"><span style="font-family: Anton, sans-serif; font-size: 44px; line-height: 1">230 KO</span><span style="font-size: 13px; font-weight: 600">par page</span></div>
+<div style="display: flex; flex-direction: column; gap: 4px"><span style="font-family: Anton, sans-serif; font-size: 44px; line-height: 1">246 KO</span><span style="font-size: 13px; font-weight: 600">par page</span></div>
 <div style="display: flex; flex-direction: column; gap: 4px"><span style="font-family: Anton, sans-serif; font-size: 44px; line-height: 1">A+</span><span style="font-size: 13px; font-weight: 600">empreinte carbone</span></div>
-<div style="display: flex; flex-direction: column; gap: 4px"><span style="font-family: Anton, sans-serif; font-size: 44px; line-height: 1">100</span><span style="font-size: 13px; font-weight: 600">performance mobile</span></div>
+<div style="display: flex; flex-direction: column; gap: 4px"><span style="font-family: Anton, sans-serif; font-size: 44px; line-height: 1">0</span><span style="font-size: 13px; font-weight: 600">traceur ni cookie</span></div>
 </div>
 
-<div style="padding: 64px 20px 40px; display: flex; flex-direction: column; gap: 22px">
-<p style="margin: 0; font-family: Anton, sans-serif; font-size: 64px; line-height: .9">CONSTRUISONS<br><span style="color: #CD0043">LA SUITE.</span></p>
-<a href="Contact.dc.html" style="text-align: center; padding: 16px; border-radius: 999px; background: #CD0043; color: #FFFFFF; font-weight: 600; font-size: 16px">Démarrer un projet →</a>
-<span style="font-size: 13px; color: #B5ADA8; padding-top: 16px">© 2026 Mounir · Douala, Cameroun</span>
+<div style="padding: 72px 20px 48px; display: flex; flex-direction: column; gap: 22px; background: radial-gradient(ellipse 90% 70% at 70% 40%, #B0003C 0%, #8E0033 50%, #5E0022 100%); color: #FCE7D2">
+<span style="font-size: 13px; font-weight: 700; letter-spacing: 2.5px">04 — ET MAINTENANT ?</span>
+<p style="margin: 0; font-family: Anton, sans-serif; font-size: 64px; line-height: .92; color: #FBCB9A">CONSTRUISONS<br>LA SUITE.</p>
+<a href="Contact.dc.html" style="text-align: center; padding: 16px; border-radius: 999px; background: #FBCB9A; color: #0E0D0D; font-weight: 600; font-size: 16px">Démarrer un projet →</a>
+<a href="https://wa.me/237692854104" style="text-align: center; padding: 16px; border-radius: 999px; border: 1.5px solid rgba(252,231,210,.5); font-weight: 600; font-size: 16px">Écrire sur WhatsApp</a>
 </div>
+<div style="padding: 22px 20px 28px; font-size: 13px; color: #B5ADA8">© 2026 Mounir · Douala, Cameroun</div>
 </div>
 </x-dc>
 <script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":2500}}'>

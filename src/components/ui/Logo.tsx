@@ -9,11 +9,13 @@ export const LOGO_DIAMOND_PATH = "M657.2265625 177.5 L674.4140625 194.6875 L657.
 /**
  * Logo officiel : « MOUNIR » (Anton, vectorisé) + losange framboise en point final.
  * Tracés repris de assets/brand/mounir-logo-{blanc,noir}.svg (viewBox recadré sur le dessin).
- * Les lettres prennent la couleur du texte courant (blanc sur noir, noir sur blanc) ; le losange reste framboise.
+ * Les lettres prennent la couleur du texte courant (blanc sur noir, noir sur blanc) ; le losange est framboise.
+ * Sur fond framboise (tone="biscuit") : lettres biscuit-clair, losange biscuit.
  */
-export default function Logo({ size = "md" }: { size?: "sm" | "md" }) {
+export default function Logo({ size = "md", tone = "default" }: { size?: "sm" | "md"; tone?: "default" | "biscuit" }) {
+  const biscuit = tone === "biscuit";
   return (
-    <Link href="/" aria-label="Mounir, retour à l'accueil" className="inline-flex">
+    <Link href="/" aria-label="Mounir, retour à l'accueil" className={`inline-flex ${biscuit ? "text-biscuit-clair" : ""}`}>
       <svg
         aria-hidden
         viewBox={LOGO_VIEWBOX}
@@ -23,7 +25,7 @@ export default function Logo({ size = "md" }: { size?: "sm" | "md" }) {
           fill="currentColor"
           d={LOGO_LETTERS_PATH}
         />
-        <path fill="var(--color-framboise)" d={LOGO_DIAMOND_PATH} />
+        <path fill={biscuit ? "var(--color-biscuit)" : "var(--color-framboise)"} d={LOGO_DIAMOND_PATH} />
       </svg>
     </Link>
   );

@@ -18,6 +18,13 @@
   --color-texte-noir-3: #b5ada8;
   --color-texte-blanc-2: #5b4d47;
   --color-vert-etat: #2f6b2f;
+  /* Fonds « plein framboise » (accueil) : texte biscuit / biscuit-clair uniquement (≥ 6:1 sur framboise-profond). */
+  --color-framboise-vif: #b0003c;
+  --color-framboise-profond: #8e0033;
+  --color-framboise-nuit: #5e0022;
+  --color-framboise-ombre: #28000e;
+  /* Filets entre les lignes sur fond blanc (même valeur que texte-noir-2). */
+  --color-filet-clair: var(--color-texte-noir-2);
 
   --ease-batisseur: cubic-bezier(0.2, 0.8, 0.2, 1);
 }
@@ -86,6 +93,38 @@ body {
     calc(var(--frise-taille) / 2 + var(--frise-decalage)) 0,
     var(--frise-decalage) 0,
     var(--frise-decalage) 0;
+}
+
+/* Variante « dents » : triangles framboise-nuit sur blanc, sous un fond framboise (accueil). */
+.frise-dents {
+  --frise-taille: 16px;
+  background-color: var(--color-blanc);
+  background-image:
+    linear-gradient(135deg, var(--color-framboise-nuit) 25%, transparent 25%),
+    linear-gradient(225deg, var(--color-framboise-nuit) 25%, transparent 25%);
+  background-position:
+    calc(var(--frise-taille) / 2 + var(--frise-decalage)) 0,
+    calc(var(--frise-taille) / 2 + var(--frise-decalage)) 0;
+}
+@media (min-width: 48rem) {
+  .frise-dents {
+    --frise-taille: 22px;
+  }
+}
+
+/* Fond « plein framboise » : lueur framboise-vif → framboise-profond → framboise-nuit.
+   Position et taille de la lueur réglables (--lueur-pos, --lueur-taille). Focus en biscuit-clair. */
+.fond-framboise {
+  --lueur-pos: 50% 50%;
+  --lueur-taille: 60% 80%;
+  --focus: var(--color-biscuit-clair);
+  background: radial-gradient(
+    ellipse var(--lueur-taille) at var(--lueur-pos),
+    var(--color-framboise-vif) 0%,
+    var(--color-framboise-profond) 45%,
+    var(--color-framboise-nuit) 100%
+  );
+  color: var(--color-biscuit-clair);
 }
 
 /* Grand texte décoratif en contour (BÂTIR, 08, 404…) */

@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { FiArrowRight, FiArrowUpRight } from "react-icons/fi";
 
-type Variant = "primary" | "light" | "outline" | "dark";
+type Variant = "primary" | "light" | "outline" | "dark" | "biscuit" | "outline-biscuit";
 
 const VARIANTS: Record<Variant, string> = {
   // Framboise, texte blanc : action principale.
@@ -12,6 +12,10 @@ const VARIANTS: Record<Variant, string> = {
   outline: "border-[1.5px] border-blanc/40 text-blanc hover:border-blanc",
   // Noir, texte blanc : action principale sur fond clair quand la framboise est déjà très présente.
   dark: "bg-noir text-blanc hover:bg-noir-2",
+  // Biscuit, texte noir : action principale sur fond framboise.
+  biscuit: "bg-biscuit text-noir hover:bg-biscuit-clair",
+  // Contour biscuit-clair 50 % : action secondaire sur fond framboise.
+  "outline-biscuit": "border-[1.5px] border-biscuit-clair/50 text-biscuit-clair hover:border-biscuit-clair",
 };
 
 type Props = {
