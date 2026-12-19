@@ -5,12 +5,10 @@ import ButtonLink from "@/components/ui/ButtonLink";
 import CtaBanner from "@/components/ui/CtaBanner";
 import Eyebrow from "@/components/ui/Eyebrow";
 import Frise from "@/components/ui/Frise";
-import OutlineText from "@/components/ui/OutlineText";
+import HomeHero from "@/components/sections/home/HomeHero";
 import PhoneFrame from "@/components/ui/PhoneFrame";
-import RoundBadge from "@/components/ui/RoundBadge";
 import { TechPills } from "@/components/ui/TechPill";
 import { APP_PROJECTS, CLIENT_PROJECTS, PROJECTS, getProject, keyStackOf, type Project } from "@/data/projects";
-import { SOCIALS } from "@/data/socials";
 import { LIGHTHOUSE, SUMMARY } from "@/data/sustainability";
 
 /** Réalisations clients mises en avant sur l'accueil (slugs de src/data/projects.ts). */
@@ -18,7 +16,6 @@ const HOME_CLIENT_SLUGS = ["be-bright", "divine-care", "sidess"];
 
 const featuredApp = APP_PROJECTS[0];
 const homeClients = HOME_CLIENT_SLUGS.map(getProject).filter((p): p is Project => p !== undefined);
-const heroSocials = SOCIALS.filter((s) => s.short);
 
 export default function Home() {
   const stats = [
@@ -33,68 +30,9 @@ export default function Home() {
 
   return (
     <>
-      {/* ---------- HÉROS ---------- */}
-      <section className="relative overflow-hidden bg-noir">
-        <OutlineText className="-bottom-[6%] -left-[2%] hidden text-[clamp(160px,26vw,380px)] md:block">BÂTIR</OutlineText>
-        <div className="relative mx-auto max-w-7xl px-5 pb-12 pt-6 md:px-12 md:pb-18 md:pt-14">
-          <div className="flex flex-wrap items-end gap-[clamp(24px,4vw,56px)]">
-            {/* Réseaux (desktop) + portrait en arche */}
-            <div className="relative flex min-w-0 flex-[1_1_380px] gap-7">
-              <ul aria-label="Réseaux" className="hidden flex-col gap-5.5 pt-10 text-[13px] font-semibold tracking-[2px] text-texte-noir-3 md:flex">
-                {heroSocials.map((s) => (
-                  <li key={s.name}>
-                    <a href={s.href} target="_blank" rel="noopener noreferrer" aria-label={s.name} className="transition-colors hover:text-blanc">
-                      {s.short}
-                    </a>
-                  </li>
-                ))}
-              </ul>
-              <div className="relative min-w-0 flex-1">
-                <div className="relative aspect-[4/4.4] max-h-155 w-full overflow-hidden rounded-[180px_180px_20px_20px] bg-framboise md:aspect-4/5 md:rounded-[240px_240px_24px_24px]">
-                  <Image
-                    src="/me/portrait_framboise.jpg"
-                    alt="Portrait de Mounir"
-                    fill
-                    priority
-                    quality={60}
-                    sizes="(min-width: 1024px) 460px, (min-width: 640px) 560px, 360px"
-                    className="object-cover object-[50%_30%]"
-                  />
-                </div>
-                <RoundBadge
-                  id="hero"
-                  className="absolute -bottom-5 -right-1.5 w-24 md:-right-9 md:bottom-12 md:w-37.5"
-                />
-              </div>
-            </div>
+      <HomeHero />
 
-            {/* Identité */}
-            <div className="entree flex min-w-0 flex-[1.3_1_520px] flex-col gap-5.5 pb-3">
-              <Eyebrow>Développeur full-stack · Entrepreneur</Eyebrow>
-              <h1 className="flex flex-col gap-1.5">
-                <span className="text-[17px] font-medium tracking-[1px] text-texte-noir-2 md:text-[clamp(18px,1.8vw,24px)]">
-                  Mountessou Nsangou
-                </span>
-                <span className="titre-display text-[clamp(96px,13vw,200px)] leading-[0.85] text-framboise">Mounir</span>
-              </h1>
-              <p className="max-w-140 text-[17px] leading-[1.5] text-texte-noir-2 md:text-[clamp(18px,1.6vw,22px)]">
-                Je transforme des idées en produits concrets, rapides et qui tiennent la route. Depuis Douala, pour ceux qui
-                construisent l&apos;Afrique de demain.
-              </p>
-              <div className="flex flex-col gap-3 pt-1.5 sm:flex-row sm:flex-wrap">
-                <ButtonLink href="/projects" variant="light">
-                  Voir mes réalisations
-                </ButtonLink>
-                <ButtonLink href="/contact" variant="outline" arrow="none">
-                  Parlons de votre projet
-                </ButtonLink>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <Frise />
+      <Frise variant="teeth" />
 
       {/* ---------- 01 — MANIFESTE ---------- */}
       <section className="surface-claire bg-blanc text-noir">

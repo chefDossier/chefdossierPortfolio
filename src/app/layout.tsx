@@ -58,8 +58,9 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           // données, avec « < » échappé pour empêcher toute fermeture prématurée de la balise <script>.
           dangerouslySetInnerHTML={{ __html: JSON.stringify(personJsonLd).replace(/</g, "\\u003c") }}
         />
-        {/* C'est <main> qui défile (body en overflow: hidden) : l'en-tête défile avec la page, comme dans les maquettes. */}
-        <main className="custom-scroll flex h-dvh w-full flex-col">
+        {/* C'est <main> qui défile (body en overflow: hidden) : l'en-tête défile avec la page, comme dans les maquettes.
+            « relative » : sur l'accueil, l'en-tête est en absolute par-dessus le héros et doit défiler avec lui. */}
+        <main className="custom-scroll relative flex h-dvh w-full flex-col">
           <Navigation />
           <div className="flex-1">{children}</div>
           <Footer />
