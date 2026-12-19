@@ -14,7 +14,9 @@
 body{margin:0;background:#0E0D0D}
 a{color:inherit;text-decoration:none}
 .frise{height:22px;background-image:linear-gradient(135deg,#CD0043 25%,transparent 25%),linear-gradient(225deg,#CD0043 25%,transparent 25%),linear-gradient(315deg,#CD0043 25%,transparent 25%),linear-gradient(45deg,#CD0043 25%,transparent 25%);background-size:22px 22px;background-position:11px 0,11px 0,0 0,0 0}
+.frise-hero{height:22px;background-color:#FFFFFF;background-image:linear-gradient(135deg,#5E0022 25%,transparent 25%),linear-gradient(225deg,#5E0022 25%,transparent 25%);background-size:22px 22px;background-position:11px 0,11px 0}
 .badge{transition:transform .9s cubic-bezier(.2,.8,.2,1)}.badge:hover{transform:rotate(180deg)}
+.ligne .ligne-titre{transition:color .25s ease}.ligne:hover .ligne-titre{color:#CD0043}.ligne .ligne-fleche{transition:background-color .25s ease,color .25s ease}.ligne:hover .ligne-fleche{background:#0E0D0D;color:#FFFFFF}
 .lift{transition:transform .3s ease}.lift:hover{transform:translateY(-6px)}
 .rise{animation:rise .8s cubic-bezier(.2,.8,.2,1) both}
 @keyframes rise{from{opacity:0;transform:translateY(40px)}to{opacity:1;transform:none}}
@@ -23,146 +25,160 @@ a{color:inherit;text-decoration:none}
 </helmet>
 <div style="background: #0E0D0D; color: #FFFFFF; font-family: Geist, system-ui, sans-serif; overflow: hidden">
 
-<section style="position: relative; overflow: hidden">
-<div aria-hidden="true" style="position: absolute; left: -2%; bottom: -6%; font-family: Anton, sans-serif; font-size: clamp(160px, 26vw, 380px); line-height: .8; color: transparent; -webkit-text-stroke: 1px rgba(255,255,255,.10); white-space: nowrap; pointer-events: none">BÂTIR</div>
-<div style="position: relative; max-width: 1280px; margin: 0 auto; padding: 24px clamp(20px, 4vw, 48px) 72px">
+<section style="position: relative; overflow: hidden; min-height: 860px; background: radial-gradient(ellipse 55% 75% at 34% 62%, #B0003C 0%, #8E0033 45%, #5E0022 100%); color: #FCE7D2">
+<img src="../../public/me/portrait_couleur_detoure.webp" alt="Portrait de Mounir, la main contre la tempe, regard pensif" style="position: absolute; left: clamp(40px, 9vw, 150px); bottom: 0; height: 88%; max-height: 780px; width: auto; display: block; -webkit-mask-image: linear-gradient(to right, #000 72%, transparent 98%); mask-image: linear-gradient(to right, #000 72%, transparent 98%)">
+<div style="position: relative; max-width: 1360px; margin: 0 auto; padding: 24px clamp(20px, 4vw, 48px) 0; min-height: 860px; box-sizing: border-box; display: flex; flex-direction: column">
 
-<nav style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px">
+<nav style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; position: relative; z-index: 2">
 <a href="Main.dc.html" style="display: flex; align-items: center; gap: 12px">
-<span aria-hidden="true" style="width: 18px; height: 18px; background: #CD0043; transform: rotate(45deg); display: block"></span>
-<span style="font-family: Anton, sans-serif; font-size: 26px; letter-spacing: 1px">MOUNIR</span>
+<span aria-hidden="true" style="width: 18px; height: 18px; background: #FBCB9A; transform: rotate(45deg); display: block"></span>
+<span style="font-family: Anton, sans-serif; font-size: 26px; letter-spacing: 1px; color: #FCE7D2">MOUNIR</span>
 </a>
-<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 4px; padding: 6px; border-radius: 999px; background: rgba(255,255,255,.07)">
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 4px; padding: 6px; border-radius: 999px; background: rgba(40,0,14,.28)">
 <a href="Projets.dc.html" style="padding: 10px 18px; border-radius: 999px; font-size: 15px; font-weight: 500">Projets</a>
 <a href="Expertise.dc.html" style="padding: 10px 18px; border-radius: 999px; font-size: 15px; font-weight: 500">Expertise</a>
 <a href="Apropos.dc.html" style="padding: 10px 18px; border-radius: 999px; font-size: 15px; font-weight: 500">À propos</a>
-<a href="Contact.dc.html" style="padding: 10px 20px; border-radius: 999px; font-size: 15px; font-weight: 600; background: #CD0043; color: #FFFFFF">Démarrer un projet</a>
+<a href="Contact.dc.html" style="padding: 10px 20px; border-radius: 999px; font-size: 15px; font-weight: 600; background: #FBCB9A; color: #0E0D0D">Démarrer un projet</a>
 </div>
 </nav>
 
-<div style="display: flex; flex-wrap: wrap; align-items: flex-end; gap: clamp(24px, 4vw, 56px); padding-top: 56px">
-<div style="flex: 1 1 380px; min-width: 0; position: relative; display: flex; gap: 28px">
-<ul aria-label="Réseaux" style="list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 22px; font-size: 13px; font-weight: 600; letter-spacing: 2px; color: #B5ADA8; padding-top: 40px">
+<ul aria-label="Réseaux" style="list-style: none; margin: 0; padding: 0; position: absolute; left: clamp(20px, 4vw, 48px); top: 260px; display: flex; flex-direction: column; gap: 26px; font-size: 13px; font-weight: 600; letter-spacing: 2px; color: #FCE7D2; z-index: 2">
 <li><a href="https://www.linkedin.com/in/mo-mounir-70a836300">IN</a></li>
 <li><a href="https://github.com/chefDossier">GH</a></li>
 <li><a href="https://www.instagram.com/momounirchefdoss">IG</a></li>
 <li><a href="https://wa.me/237692854104">WA</a></li>
 </ul>
-<div style="position: relative; flex: 1; min-width: 0">
-<div data-picture-slot style="width: 100%; aspect-ratio: 4 / 5; max-height: 620px; border-radius: 240px 240px 24px 24px; background: #1E1B1B; display: flex; align-items: center; justify-content: center; font-size: 14px; color: #B5ADA8">Portrait détouré (séance photo pro)</div>
-<svg class="badge" width="150" height="150" viewBox="0 0 150 150" role="img" aria-label="Développeur, entrepreneur, Douala" style="position: absolute; right: -36px; bottom: 48px">
-<circle cx="75" cy="75" r="74" fill="#CD0043"></circle>
-<defs><path id="rond" d="M75 75 m-54 0 a54 54 0 1 1 108 0 a54 54 0 1 1 -108 0"></path></defs>
-<text font-family="Geist, sans-serif" font-size="12" font-weight="700" fill="#FFFFFF"><textPath href="#rond" textLength="336" lengthAdjust="spacing">DÉVELOPPEUR · ENTREPRENEUR · DOUALA ·</textPath></text>
-<rect x="63" y="63" width="24" height="24" fill="#FFFFFF" transform="rotate(45 75 75)"></rect>
-</svg>
-</div>
-</div>
 
-<div class="rise" style="flex: 1.3 1 520px; min-width: 0; display: flex; flex-direction: column; gap: 22px; padding-bottom: 12px">
-<span style="font-size: 14px; font-weight: 600; letter-spacing: 3px; color: #FF8AAE">DÉVELOPPEUR FULL-STACK · ENTREPRENEUR</span>
-<h1 style="margin: 0; display: flex; flex-direction: column; gap: 6px"><span style="font-size: clamp(18px, 1.8vw, 24px); font-weight: 500; letter-spacing: 1px; color: #E9E4E1">Mountessou Nsangou</span><span style="font-family: Anton, sans-serif; font-weight: 400; font-size: clamp(96px, 13vw, 200px); line-height: .85; color: #CD0043">MOUNIR</span></h1>
-<p style="margin: 0; max-width: 560px; font-size: clamp(18px, 1.6vw, 22px); line-height: 1.45; color: #E9E4E1">Je transforme des idées en produits concrets, rapides et qui tiennent la route. Depuis Douala, pour ceux qui construisent l'Afrique de demain.</p>
-<div style="display: flex; flex-wrap: wrap; gap: 12px; padding-top: 6px">
-<a href="Projets.dc.html" style="display: inline-flex; align-items: center; gap: 10px; padding: 16px 26px; border-radius: 999px; background: #FFFFFF; color: #0E0D0D; font-weight: 600; font-size: 16px">Voir mes réalisations <span aria-hidden="true">→</span></a>
-<a href="Contact.dc.html" style="display: inline-flex; align-items: center; padding: 16px 26px; border-radius: 999px; border: 1.5px solid rgba(255,255,255,.4); font-weight: 600; font-size: 16px">Parlons de votre projet</a>
-</div>
+<svg class="badge" width="132" height="132" viewBox="0 0 150 150" role="img" aria-label="Développeur, entrepreneur, Douala" style="position: absolute; left: clamp(20px, 4vw, 48px); bottom: 56px; z-index: 2">
+<circle cx="75" cy="75" r="73" fill="none" stroke="#FBCB9A" stroke-width="1.5"></circle>
+<defs><path id="rond" d="M75 75 m-54 0 a54 54 0 1 1 108 0 a54 54 0 1 1 -108 0"></path></defs>
+<text font-family="Geist, sans-serif" font-size="12" font-weight="700" fill="#FCE7D2"><textPath href="#rond" textLength="336" lengthAdjust="spacing">DÉVELOPPEUR · ENTREPRENEUR · DOUALA ·</textPath></text>
+<rect x="64" y="64" width="22" height="22" fill="#FBCB9A" transform="rotate(45 75 75)"></rect>
+</svg>
+
+<div class="rise" style="margin-left: auto; margin-top: auto; margin-bottom: auto; width: min(640px, 52%); display: flex; flex-direction: column; align-items: flex-end; text-align: right; gap: 26px; position: relative; z-index: 2; padding: 40px 0 80px">
+<p style="margin: 0; max-width: 440px; font-size: 16px; font-weight: 500; line-height: 1.6; letter-spacing: 1.2px; text-transform: uppercase; color: #FCE7D2">Développeur full-stack et entrepreneur. Je transforme des idées en produits concrets, rapides et qui tiennent la route.</p>
+<h1 style="margin: 0; font-family: Anton, sans-serif; font-weight: 400; font-size: clamp(96px, 10.5vw, 168px); line-height: .98; color: #FBCB9A; display: flex; flex-direction: column; align-items: flex-end"><span>MOUNTESSOU</span><span style="display: flex; align-items: center; gap: .14em"><span aria-hidden="true" style="width: .3em; height: .3em; border: .05em solid #FBCB9A; transform: rotate(45deg); display: block; box-sizing: border-box"></span>MOUNIR</span></h1>
+<div style="display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 12px">
+<a href="Projets.dc.html" style="display: inline-flex; align-items: center; gap: 10px; padding: 16px 26px; border-radius: 999px; background: #FBCB9A; color: #0E0D0D; font-weight: 600; font-size: 16px">Voir mes réalisations <span aria-hidden="true">→</span></a>
+<a href="Contact.dc.html" style="display: inline-flex; align-items: center; padding: 16px 26px; border-radius: 999px; border: 1.5px solid rgba(252,231,210,.5); font-weight: 600; font-size: 16px">Parlons de votre projet</a>
 </div>
 </div>
 </div>
 </section>
 
-<div class="frise" aria-hidden="true"></div>
+<div class="frise-hero" aria-hidden="true"></div>
 
 <section style="background: #FFFFFF; color: #0E0D0D">
-<div style="max-width: 1280px; margin: 0 auto; padding: clamp(72px, 9vw, 128px) clamp(20px, 4vw, 48px); display: flex; flex-wrap: wrap; gap: 48px; align-items: flex-start">
-<span style="flex: 0 0 auto; font-size: 14px; font-weight: 700; letter-spacing: 3px; color: #CD0043; padding-top: 14px">01 — MANIFESTE</span>
-<div style="flex: 1 1 560px; min-width: 0; display: flex; flex-direction: column; gap: 28px">
-<p style="margin: 0; font-family: Anton, sans-serif; font-size: clamp(40px, 5.4vw, 76px); line-height: 1; text-transform: uppercase">Je ne livre pas des sites. Je construis des outils <span style="color: #CD0043">qui tiennent la route.</span></p>
-<p style="margin: 0; max-width: 640px; font-size: 19px; line-height: 1.6; color: #5B4D47">Du premier croquis à la mise en production, je conçois des applications et des sites légers, solides et pensés pour leurs utilisateurs. Ce portfolio lui-même pèse environ 230 Ko par page.</p>
+<div style="max-width: 1280px; margin: 0 auto; padding: clamp(88px, 10vw, 140px) clamp(20px, 4vw, 48px) clamp(72px, 8vw, 112px); display: flex; flex-direction: column; gap: 56px">
+<div style="display: flex; flex-wrap: wrap; gap: 32px 48px; align-items: flex-start">
+<span style="flex: 0 0 auto; font-size: 14px; font-weight: 700; letter-spacing: 3px; color: #CD0043; padding-top: 18px">01 — MANIFESTE</span>
+<p style="flex: 1 1 640px; min-width: 0; margin: 0; font-family: Anton, sans-serif; font-size: clamp(48px, 6.4vw, 96px); line-height: 1; text-transform: uppercase">Je ne livre pas des sites. Je construis des outils <span style="color: #CD0043">qui tiennent la route.</span></p>
 </div>
+<ul style="list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 0; border-top: 2px solid #0E0D0D">
+<li style="padding: 28px 28px 0 0; display: flex; flex-direction: column; gap: 10px"><span style="display: flex; align-items: center; gap: 12px; font-family: Anton, sans-serif; font-size: 30px; text-transform: uppercase"><span aria-hidden="true" style="width: 12px; height: 12px; background: #CD0043; transform: rotate(45deg)"></span>Léger</span><span style="font-size: 17px; line-height: 1.55; color: #5B4D47">Des pages qui s'ouvrent vite, même sur un réseau lent. Ce portfolio pèse environ 246 Ko par page.</span></li>
+<li style="padding: 28px 28px 0 0; display: flex; flex-direction: column; gap: 10px"><span style="display: flex; align-items: center; gap: 12px; font-family: Anton, sans-serif; font-size: 30px; text-transform: uppercase"><span aria-hidden="true" style="width: 12px; height: 12px; background: #CD0043; transform: rotate(45deg)"></span>Solide</span><span style="font-size: 17px; line-height: 1.55; color: #5B4D47">Du code typé, testé et déployé proprement, pour qu'il tienne une fois en production.</span></li>
+<li style="padding: 28px 28px 0 0; display: flex; flex-direction: column; gap: 10px"><span style="display: flex; align-items: center; gap: 12px; font-family: Anton, sans-serif; font-size: 30px; text-transform: uppercase"><span aria-hidden="true" style="width: 12px; height: 12px; background: #CD0043; transform: rotate(45deg)"></span>Utile</span><span style="font-size: 17px; line-height: 1.55; color: #5B4D47">Pensé pour les gens qui l'utilisent vraiment, du premier croquis à la mise en ligne.</span></li>
+</ul>
 </div>
 </section>
 
 <section style="background: #0E0D0D; position: relative; overflow: hidden">
-<div style="max-width: 1280px; margin: 0 auto; padding: clamp(72px, 9vw, 120px) clamp(20px, 4vw, 48px); display: flex; flex-wrap: wrap; gap: 56px; align-items: center">
-<div style="flex: 1.2 1 520px; min-width: 0; position: relative; padding: 40px 0">
-<svg aria-hidden="true" width="100%" viewBox="0 0 600 420" style="position: absolute; inset: 0; height: 100%">
-<circle cx="520" cy="70" r="46" fill="none" stroke="#CD0043" stroke-width="10"></circle>
-<rect x="30" y="330" width="44" height="44" fill="#FFFFFF" transform="rotate(45 52 352)"></rect>
-<circle cx="560" cy="360" r="14" fill="#FBCB9A"></circle>
-<rect x="470" y="250" width="22" height="22" fill="#CD0043" transform="rotate(45 481 261)"></rect>
-</svg>
-<div class="lift" style="position: relative; margin-right: 18%; border-radius: 14px; background: #1E1B1B; border: 1px solid rgba(255,255,255,.12); overflow: hidden">
+<div aria-hidden="true" style="position: absolute; right: -2%; top: 40px; font-family: Anton, sans-serif; font-size: clamp(200px, 30vw, 440px); line-height: .8; color: transparent; -webkit-text-stroke: 1px rgba(255,255,255,.08); pointer-events: none">YUTYS</div>
+<div style="position: relative; max-width: 1280px; margin: 0 auto; padding: clamp(88px, 10vw, 140px) clamp(20px, 4vw, 48px); display: flex; flex-wrap: wrap; gap: 64px; align-items: center">
+<div style="flex: 1 1 400px; min-width: 0; display: flex; flex-direction: column; gap: 22px">
+<span style="font-size: 14px; font-weight: 700; letter-spacing: 3px; color: #FF8AAE">02 — L'APPLICATION QUE JE DÉVELOPPE</span>
+<h2 style="margin: 0; font-family: Anton, sans-serif; font-weight: 400; font-size: clamp(72px, 8vw, 128px); line-height: .9">YUTYS</h2>
+<p style="margin: 0; font-size: 19px; line-height: 1.6; color: #E9E4E1">Une plateforme de repas faits maison qui relie cuisiniers amateurs, clients et livreurs.</p>
+<ul style="list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; border-top: 1px solid rgba(255,255,255,.14)">
+<li style="display: flex; gap: 16px; align-items: baseline; padding: 14px 0; border-bottom: 1px solid rgba(255,255,255,.14)"><span style="font-family: Anton, sans-serif; font-size: 22px; color: #FBCB9A; min-width: 40px">03</span><span style="font-size: 16px; color: #E9E4E1">rôles : cuisinier, client, livreur, chacun avec son parcours</span></li>
+<li style="display: flex; gap: 16px; align-items: baseline; padding: 14px 0; border-bottom: 1px solid rgba(255,255,255,.14)"><span aria-hidden="true" style="font-family: Anton, sans-serif; font-size: 22px; color: #FBCB9A; min-width: 40px">◆</span><span style="font-size: 16px; color: #E9E4E1">Portefeuille intégré, commandes et livraisons</span></li>
+<li style="display: flex; gap: 16px; align-items: baseline; padding: 14px 0; border-bottom: 1px solid rgba(255,255,255,.14)"><span aria-hidden="true" style="font-family: Anton, sans-serif; font-size: 22px; color: #FBCB9A; min-width: 40px">◆</span><span style="font-size: 16px; color: #E9E4E1">Notifications en temps réel (WebSocket)</span></li>
+</ul>
+<ul style="list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px">
+<li style="padding: 7px 14px; border-radius: 999px; border: 1px solid rgba(255,255,255,.25); font-size: 13px; font-weight: 500">Next.js 16</li><li style="padding: 7px 14px; border-radius: 999px; border: 1px solid rgba(255,255,255,.25); font-size: 13px; font-weight: 500">Django REST</li><li style="padding: 7px 14px; border-radius: 999px; border: 1px solid rgba(255,255,255,.25); font-size: 13px; font-weight: 500">PostgreSQL</li><li style="padding: 7px 14px; border-radius: 999px; border: 1px solid rgba(255,255,255,.25); font-size: 13px; font-weight: 500">Channels</li><li style="padding: 7px 14px; border-radius: 999px; border: 1px solid rgba(255,255,255,.25); font-size: 13px; font-weight: 500">Docker</li>
+</ul>
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 18px; padding-top: 4px">
+<a href="Fiche.dc.html" style="display: inline-flex; align-items: center; gap: 10px; padding: 16px 26px; border-radius: 999px; background: #CD0043; color: #FFFFFF; font-weight: 600; font-size: 16px">Lire l'étude de cas <span aria-hidden="true">→</span></a>
+<span style="font-size: 14px; color: #B5ADA8">Réalisé par Yiafri</span>
+</div>
+</div>
+<div style="flex: 1.3 1 520px; min-width: 0; position: relative; padding: 24px 0 48px">
+<div class="lift" style="position: relative; margin-right: 16%; border-radius: 14px; background: #1E1B1B; border: 1px solid rgba(255,255,255,.12); overflow: hidden; transform: rotate(-2deg)">
 <div style="display: flex; gap: 6px; padding: 10px 14px; background: #171515"><span style="width: 9px; height: 9px; border-radius: 50%; background: #CD0043"></span><span style="width: 9px; height: 9px; border-radius: 50%; background: #FBCB9A"></span><span style="width: 9px; height: 9px; border-radius: 50%; background: #FFFFFF"></span></div>
 <div data-picture-slot style="width: 100%; aspect-ratio: 16 / 10; background: #2A2626; display: flex; align-items: center; justify-content: center; font-size: 14px; color: #B5ADA8">Capture Yutys · /projects/yutys.webp</div>
 </div>
-<div class="lift" style="position: absolute; right: 2%; bottom: 0; width: 26%; min-width: 120px; border-radius: 26px; padding: 8px; background: #080707; border: 1px solid rgba(255,255,255,.15)">
-<div data-picture-slot style="width: 100%; aspect-ratio: 9 / 19; border-radius: 20px; background: #2A2626; display: flex; align-items: center; justify-content: center; text-align: center; font-size: 12px; color: #B5ADA8; padding: 8px; box-sizing: border-box">Capture mobile Yutys</div>
+<div class="lift" style="position: absolute; right: 0; bottom: 0; width: 27%; min-width: 120px; border-radius: 26px; padding: 8px; background: #080707; border: 1px solid rgba(255,255,255,.15); transform: rotate(4deg)">
+<div data-picture-slot style="width: 100%; aspect-ratio: 9 / 19; border-radius: 20px; background: #2A2626; display: flex; align-items: center; justify-content: center; text-align: center; font-size: 13px; color: #B5ADA8; padding: 8px; box-sizing: border-box">Capture mobile</div>
 </div>
-</div>
-<div style="flex: 1 1 380px; min-width: 0; display: flex; flex-direction: column; gap: 20px">
-<span style="font-size: 14px; font-weight: 700; letter-spacing: 3px; color: #FF8AAE">02 — L'APPLICATION QUE JE DÉVELOPPE</span>
-<h2 style="margin: 0; font-family: Anton, sans-serif; font-weight: 400; font-size: clamp(56px, 6vw, 88px); line-height: .9">YUTYS</h2>
-<p style="margin: 0; font-size: 18px; line-height: 1.6; color: #E9E4E1">Une plateforme de repas faits maison qui relie cuisiniers amateurs, clients et livreurs : portefeuille intégré, commandes, livraisons et notifications en temps réel.</p>
-<ul style="list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px">
-<li style="padding: 7px 14px; border-radius: 999px; border: 1px solid rgba(255,255,255,.25); font-size: 13px; font-weight: 500">Next.js 16</li>
-<li style="padding: 7px 14px; border-radius: 999px; border: 1px solid rgba(255,255,255,.25); font-size: 13px; font-weight: 500">Django REST</li>
-<li style="padding: 7px 14px; border-radius: 999px; border: 1px solid rgba(255,255,255,.25); font-size: 13px; font-weight: 500">PostgreSQL</li>
-<li style="padding: 7px 14px; border-radius: 999px; border: 1px solid rgba(255,255,255,.25); font-size: 13px; font-weight: 500">WebSocket</li>
-<li style="padding: 7px 14px; border-radius: 999px; border: 1px solid rgba(255,255,255,.25); font-size: 13px; font-weight: 500">Docker</li>
-</ul>
-<a href="Fiche.dc.html" style="align-self: flex-start; display: inline-flex; align-items: center; gap: 10px; padding: 16px 26px; border-radius: 999px; background: #CD0043; color: #FFFFFF; font-weight: 600; font-size: 16px">Lire l'étude de cas <span aria-hidden="true">→</span></a>
+<span aria-hidden="true" style="position: absolute; left: -14px; bottom: 30px; width: 46px; height: 46px; background: #FBCB9A; transform: rotate(45deg)"></span>
 </div>
 </div>
 </section>
 
 <section style="background: #FFFFFF; color: #0E0D0D">
-<div style="max-width: 1280px; margin: 0 auto; padding: clamp(72px, 9vw, 120px) clamp(20px, 4vw, 48px); display: flex; flex-direction: column; gap: 40px">
+<div style="max-width: 1280px; margin: 0 auto; padding: clamp(88px, 10vw, 140px) clamp(20px, 4vw, 48px); display: flex; flex-direction: column; gap: 44px">
 <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 20px">
 <div style="display: flex; flex-direction: column; gap: 14px">
 <span style="font-size: 14px; font-weight: 700; letter-spacing: 3px; color: #CD0043">03 — ILS M'ONT FAIT CONFIANCE</span>
-<h2 style="margin: 0; font-family: Anton, sans-serif; font-weight: 400; font-size: clamp(44px, 5vw, 72px); line-height: .95">7 SITES LIVRÉS POUR DES ÉCOLES, ONG ET ENTREPRISES</h2>
+<h2 style="margin: 0; font-family: Anton, sans-serif; font-weight: 400; font-size: clamp(48px, 5.6vw, 84px); line-height: 1.08">7 SITES LIVRÉS<br>POUR DES ÉCOLES, ONG<br>ET ENTREPRISES.</h2>
 </div>
 <a href="Projets.dc.html" style="font-weight: 600; font-size: 16px; border-bottom: 2px solid #0E0D0D; padding-bottom: 4px">Toutes les réalisations →</a>
 </div>
-<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 24px">
-<a href="Fiche.dc.html" class="lift" style="display: flex; flex-direction: column; gap: 16px">
-<div data-picture-slot style="width: 100%; aspect-ratio: 16 / 10; border-radius: 16px; background: #FCE7D2; display: flex; align-items: center; justify-content: center; font-size: 13px; color: #5B4D47">Capture Be Bright</div>
-<div style="display: flex; justify-content: space-between; gap: 12px"><span style="font-weight: 700; font-size: 20px">Be Bright Bilingual Academy</span><span style="font-size: 13px; color: #5B4D47; white-space: nowrap">Éducation</span></div>
+<div style="display: flex; flex-direction: column; border-bottom: 1px solid #E9E4E1">
+<a href="Fiche.dc.html" class="ligne" style="display: grid; grid-template-columns: 64px minmax(0, 1fr) 300px 48px; align-items: center; gap: 28px; padding: 26px 0; border-top: 1px solid #E9E4E1">
+<span style="font-family: Anton, sans-serif; font-size: 28px; color: #CD0043">01</span>
+<div style="display: flex; flex-direction: column; gap: 8px; min-width: 0"><span class="ligne-titre" style="font-family: Anton, sans-serif; font-size: clamp(34px, 3.4vw, 52px); line-height: 1; text-transform: uppercase">Be Bright Academy</span><span style="display: flex; flex-wrap: wrap; align-items: center; gap: 14px; font-size: 15px; color: #5B4D47"><span>Éducation · École bilingue</span><span style="display: inline-flex; align-items: center; gap: 6px; font-weight: 600; color: #2F6B2F"><span style="width: 8px; height: 8px; border-radius: 50%; background: #2F6B2F"></span>En ligne</span></span><span style="font-size: 16px; color: #5B4D47">Le site officiel d'une école bilingue.</span></div>
+<div data-picture-slot style="width: 100%; aspect-ratio: 16 / 10; border-radius: 14px; background: #FCE7D2; display: flex; align-items: center; justify-content: center; font-size: 13px; color: #5B4D47">Capture Be Bright</div>
+<span aria-hidden="true" class="ligne-fleche" style="width: 48px; height: 48px; border-radius: 999px; border: 1.5px solid #0E0D0D; display: flex; align-items: center; justify-content: center; font-size: 20px">→</span>
 </a>
-<a href="Fiche.dc.html" class="lift" style="display: flex; flex-direction: column; gap: 16px">
-<div data-picture-slot style="width: 100%; aspect-ratio: 16 / 10; border-radius: 16px; background: #FCE7D2; display: flex; align-items: center; justify-content: center; font-size: 13px; color: #5B4D47">Capture Divine Care</div>
-<div style="display: flex; justify-content: space-between; gap: 12px"><span style="font-weight: 700; font-size: 20px">Divine Care Foundation</span><span style="font-size: 13px; color: #5B4D47; white-space: nowrap">ONG</span></div>
+<a href="Fiche.dc.html" class="ligne" style="display: grid; grid-template-columns: 64px minmax(0, 1fr) 300px 48px; align-items: center; gap: 28px; padding: 26px 0; border-top: 1px solid #E9E4E1">
+<span style="font-family: Anton, sans-serif; font-size: 28px; color: #CD0043">02</span>
+<div style="display: flex; flex-direction: column; gap: 8px; min-width: 0"><span class="ligne-titre" style="font-family: Anton, sans-serif; font-size: clamp(34px, 3.4vw, 52px); line-height: 1; text-transform: uppercase">Divine Care Foundation</span><span style="display: flex; flex-wrap: wrap; align-items: center; gap: 14px; font-size: 15px; color: #5B4D47"><span>ONG · Humanitaire</span><span style="display: inline-flex; align-items: center; gap: 6px; font-weight: 600; color: #2F6B2F"><span style="width: 8px; height: 8px; border-radius: 50%; background: #2F6B2F"></span>En ligne</span></span><span style="font-size: 16px; color: #5B4D47">Le site d'une fondation humanitaire, pensé pour mobiliser.</span></div>
+<div data-picture-slot style="width: 100%; aspect-ratio: 16 / 10; border-radius: 14px; background: #FCE7D2; display: flex; align-items: center; justify-content: center; font-size: 13px; color: #5B4D47">Capture Divine Care</div>
+<span aria-hidden="true" class="ligne-fleche" style="width: 48px; height: 48px; border-radius: 999px; border: 1.5px solid #0E0D0D; display: flex; align-items: center; justify-content: center; font-size: 20px">→</span>
 </a>
-<a href="Fiche.dc.html" class="lift" style="display: flex; flex-direction: column; gap: 16px">
-<div data-picture-slot style="width: 100%; aspect-ratio: 16 / 10; border-radius: 16px; background: #FCE7D2; display: flex; align-items: center; justify-content: center; font-size: 13px; color: #5B4D47">Capture Sidess</div>
-<div style="display: flex; justify-content: space-between; gap: 12px"><span style="font-weight: 700; font-size: 20px">Sidess Luxury Shop</span><span style="font-size: 13px; color: #5B4D47; white-space: nowrap">Parfumerie</span></div>
+<a href="Fiche.dc.html" class="ligne" style="display: grid; grid-template-columns: 64px minmax(0, 1fr) 300px 48px; align-items: center; gap: 28px; padding: 26px 0; border-top: 1px solid #E9E4E1">
+<span style="font-family: Anton, sans-serif; font-size: 28px; color: #CD0043">03</span>
+<div style="display: flex; flex-direction: column; gap: 8px; min-width: 0"><span class="ligne-titre" style="font-family: Anton, sans-serif; font-size: clamp(34px, 3.4vw, 52px); line-height: 1; text-transform: uppercase">Sidess Luxury Shop</span><span style="display: flex; flex-wrap: wrap; align-items: center; gap: 14px; font-size: 15px; color: #5B4D47"><span>E-commerce · Parfumerie</span><span style="display: inline-flex; align-items: center; gap: 6px; font-weight: 600; color: #2F6B2F"><span style="width: 8px; height: 8px; border-radius: 50%; background: #2F6B2F"></span>En ligne</span></span><span style="font-size: 16px; color: #5B4D47">Haute parfumerie et fragrances de luxe.</span></div>
+<div data-picture-slot style="width: 100%; aspect-ratio: 16 / 10; border-radius: 14px; background: #FCE7D2; display: flex; align-items: center; justify-content: center; font-size: 13px; color: #5B4D47">Capture Sidess</div>
+<span aria-hidden="true" class="ligne-fleche" style="width: 48px; height: 48px; border-radius: 999px; border: 1.5px solid #0E0D0D; display: flex; align-items: center; justify-content: center; font-size: 20px">→</span>
 </a>
 </div>
 </div>
 </section>
 
 <section style="background: #FBCB9A; color: #0E0D0D">
-<div style="max-width: 1280px; margin: 0 auto; padding: 56px clamp(20px, 4vw, 48px); display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 32px">
-<div style="display: flex; flex-direction: column; gap: 6px"><span style="font-family: Anton, sans-serif; font-size: 64px; line-height: 1">8</span><span style="font-size: 15px; font-weight: 600">projets livrés, dont 1 application</span></div>
-<div style="display: flex; flex-direction: column; gap: 6px"><span style="font-family: Anton, sans-serif; font-size: 64px; line-height: 1">230 KO</span><span style="font-size: 15px; font-weight: 600">par page sur ce site</span></div>
-<div style="display: flex; flex-direction: column; gap: 6px"><span style="font-family: Anton, sans-serif; font-size: 64px; line-height: 1">A+</span><span style="font-size: 15px; font-weight: 600">note d'empreinte carbone</span></div>
-<div style="display: flex; flex-direction: column; gap: 6px"><span style="font-family: Anton, sans-serif; font-size: 64px; line-height: 1">100</span><span style="font-size: 15px; font-weight: 600">score de performance mobile</span></div>
+<div style="max-width: 1280px; margin: 0 auto; padding: 64px clamp(20px, 4vw, 48px); display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 32px 0">
+<div style="display: flex; flex-direction: column; gap: 8px; padding-right: 24px; border-right: 1px solid rgba(14,13,13,.18)"><span style="font-family: Anton, sans-serif; font-size: clamp(64px, 6vw, 88px); line-height: 1">8</span><span style="font-size: 15px; font-weight: 600">projets livrés, dont 1 application</span></div>
+<div style="display: flex; flex-direction: column; gap: 8px; padding: 0 24px; border-right: 1px solid rgba(14,13,13,.18)"><span style="font-family: Anton, sans-serif; font-size: clamp(64px, 6vw, 88px); line-height: 1">246 KO</span><span style="font-size: 15px; font-weight: 600">par page sur ce site</span></div>
+<div style="display: flex; flex-direction: column; gap: 8px; padding: 0 24px; border-right: 1px solid rgba(14,13,13,.18)"><span style="font-family: Anton, sans-serif; font-size: clamp(64px, 6vw, 88px); line-height: 1">A+</span><span style="font-size: 15px; font-weight: 600">note d'empreinte carbone</span></div>
+<div style="display: flex; flex-direction: column; gap: 8px; padding-left: 24px"><span style="font-family: Anton, sans-serif; font-size: clamp(64px, 6vw, 88px); line-height: 1">0</span><span style="font-size: 15px; font-weight: 600">traceur ou cookie sur ce site</span></div>
 </div>
 </section>
 
-<section style="background: #0E0D0D; position: relative; overflow: hidden">
-<div style="max-width: 1280px; margin: 0 auto; padding: clamp(88px, 11vw, 150px) clamp(20px, 4vw, 48px) 56px; display: flex; flex-direction: column; gap: 32px; align-items: flex-start">
-<span style="font-size: 14px; font-weight: 700; letter-spacing: 3px; color: #FF8AAE">04 — ET MAINTENANT ?</span>
-<p style="margin: 0; font-family: Anton, sans-serif; font-size: clamp(64px, 10vw, 150px); line-height: .88">CONSTRUISONS<br><span style="color: #CD0043">LA SUITE.</span></p>
-<a href="Contact.dc.html" style="display: inline-flex; align-items: center; gap: 10px; padding: 18px 30px; border-radius: 999px; background: #CD0043; color: #FFFFFF; font-weight: 600; font-size: 17px">Démarrer un projet <span aria-hidden="true">→</span></a>
+<section style="position: relative; overflow: hidden; background: radial-gradient(ellipse 60% 90% at 78% 40%, #B0003C 0%, #8E0033 45%, #5E0022 100%); color: #FCE7D2">
+<div style="position: relative; max-width: 1280px; margin: 0 auto; padding: clamp(96px, 11vw, 160px) clamp(20px, 4vw, 48px) clamp(80px, 9vw, 120px); display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 40px">
+<div style="display: flex; flex-direction: column; gap: 28px">
+<span style="font-size: 14px; font-weight: 700; letter-spacing: 3px">04 — ET MAINTENANT ?</span>
+<p style="margin: 0; font-family: Anton, sans-serif; font-size: clamp(72px, 11vw, 168px); line-height: .92; color: #FBCB9A">CONSTRUISONS<br>LA SUITE.</p>
+<div style="display: flex; flex-wrap: wrap; gap: 12px">
+<a href="Contact.dc.html" style="display: inline-flex; align-items: center; gap: 10px; padding: 18px 30px; border-radius: 999px; background: #FBCB9A; color: #0E0D0D; font-weight: 600; font-size: 17px">Démarrer un projet <span aria-hidden="true">→</span></a>
+<a href="https://wa.me/237692854104" style="display: inline-flex; align-items: center; padding: 18px 30px; border-radius: 999px; border: 1.5px solid rgba(252,231,210,.5); font-weight: 600; font-size: 17px">Écrire sur WhatsApp</a>
 </div>
-<footer style="max-width: 1280px; margin: 0 auto; padding: 28px clamp(20px, 4vw, 48px) 40px; border-top: 1px solid rgba(255,255,255,.14); display: flex; flex-wrap: wrap; justify-content: space-between; gap: 16px; font-size: 14px; color: #B5ADA8">
-<span>© 2026 Mounir · Douala, Cameroun</span>
-<a href="#" style="display: inline-flex; align-items: center; gap: 8px"><span style="width: 8px; height: 8px; background: #CD0043; transform: rotate(45deg); display: inline-block"></span>Site écoconçu · ≈ 0,025 g CO₂e par visite</a>
-</footer>
+</div>
+<svg class="badge" width="150" height="150" viewBox="0 0 150 150" role="img" aria-label="Développeur, entrepreneur, Douala">
+<circle cx="75" cy="75" r="73" fill="none" stroke="#FBCB9A" stroke-width="1.5"></circle>
+<defs><path id="rondfin" d="M75 75 m-54 0 a54 54 0 1 1 108 0 a54 54 0 1 1 -108 0"></path></defs>
+<text font-family="Geist, sans-serif" font-size="12" font-weight="700" fill="#FCE7D2"><textPath href="#rondfin" textLength="336" lengthAdjust="spacing">DÉVELOPPEUR · ENTREPRENEUR · DOUALA ·</textPath></text>
+<rect x="64" y="64" width="22" height="22" fill="#FBCB9A" transform="rotate(45 75 75)"></rect>
+</svg>
+</div>
 </section>
+<footer style="background: #0E0D0D"><div style="max-width: 1280px; margin: 0 auto; padding: 28px clamp(20px, 4vw, 48px) 36px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 16px; font-size: 14px; color: #B5ADA8">
+<span>© 2026 Mounir · Douala, Cameroun</span>
+<a href="#" style="display: inline-flex; align-items: center; gap: 8px"><span style="width: 8px; height: 8px; background: #CD0043; transform: rotate(45deg); display: inline-block"></span>Site écoconçu · ≈ 0,026 g CO₂e par visite</a>
+</div></footer>
 </div>
 </x-dc>
 <script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":3800}}'>
