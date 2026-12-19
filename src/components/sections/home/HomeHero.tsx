@@ -14,7 +14,10 @@ export default function HomeHero() {
   return (
     <section className="fond-framboise overflow-hidden [--lueur-pos:50%_34%] [--lueur-taille:90%_60%] lg:[--lueur-pos:34%_62%] lg:[--lueur-taille:55%_75%]">
       <div className="relative mx-auto flex max-w-340 flex-col px-5 pt-15 md:px-12 md:pt-18 lg:min-h-215 lg:pt-24">
-        {/* Portrait + badge. En desktop, ce bloc devient statique : ils se placent par rapport au conteneur. */}
+        {/* Portrait + badge. En desktop, ce bloc devient statique : ils se placent par rapport au conteneur.
+            Position du portrait en desktop : il recule vers la gauche quand le nom grandit (au-delà de 1440 px),
+            pour que le nom ne passe jamais sur le visage ; il atteint le bord du conteneur à 1600 px (les réseaux
+            tombent alors dans la zone transparente de l'image). Hauteur bornée à 58vw entre 1024 et 1300 px. */}
         <div className="relative -mx-5 h-100 md:-mx-12 md:h-130 lg:static lg:mx-0 lg:h-auto">
           <Image
             src="/me/portrait_couleur_detoure.webp"
@@ -24,7 +27,7 @@ export default function HomeHero() {
             priority
             quality={75}
             sizes="(min-width: 1024px) 800px, (min-width: 768px) 528px, 400px"
-            className="absolute bottom-0 left-1/2 h-98 w-auto max-w-none -translate-x-[46%] mask-r-from-72% mask-r-to-98% md:h-128 lg:left-[clamp(20px,6vw,110px)] lg:h-[min(88%,780px,58vw)] lg:translate-x-0"
+            className="absolute bottom-0 left-1/2 h-98 w-auto max-w-none translate-x-[-46%] mask-r-from-72% mask-r-to-98% md:h-128 lg:left-[clamp(0px,calc(9vw_-_34px),calc((1600px_-_100vw)_*_0.6))] lg:h-[min(88%,780px,58vw)] lg:translate-x-0"
           />
           <RoundBadge
             id="hero"
