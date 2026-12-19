@@ -130,8 +130,8 @@ Règles impératives :
 | Fichier | Problème |
 |---|---|
 | `data/sustainability.ts` | `LIGHTHOUSE = null` depuis le redesign : relancer PageSpeed Insights (mobile) sur la version en ligne et renseigner les 4 scores. |
-| `data/sustainability.ts` | Poids de l'accueil v2 (299 Ko) estimé le 2026-12-19 : écart mesuré en local appliqué aux valeurs de production. Remesurer toutes les pages en production après déploiement (`scripts/measure-weight.mjs`). |
-| `PhoneFrame` | prévu pour une capture mobile de Yutys, masqué tant qu'elle n'existe pas. |
+| `data/sustainability.ts` | Poids de l'accueil v2 (293 Ko) estimé le 2026-12-19 : écart mesuré en local appliqué aux valeurs de production. Remesurer toutes les pages en production après déploiement (`scripts/measure-weight.mjs`). |
+| `PhoneFrame` | prévu pour une capture mobile de Yutys, masqué tant qu'elle n'existe pas. Pas de capture prévue pour l'instant (décision du 2026-12-19) : laisser le cadre masqué, sans mention « à venir ». |
 | Global | Pas de CV PDF (en attente d'une version **sans les numéros des références**). |
 
 ---
